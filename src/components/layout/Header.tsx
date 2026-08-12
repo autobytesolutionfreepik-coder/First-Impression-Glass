@@ -47,11 +47,11 @@ export function Header() {
           <div className="flex items-center justify-between w-full">
             {/* Left Column: Logo */}
             <div className="flex items-center justify-start flex-shrink-0">
-              <Link href="/" className="inline-flex items-center">
+              <Link href="/" className="inline-flex items-center py-1">
                 <img
                   src="/Images/First-impression-logo.png"
                   alt="First Impression Glass"
-                  className="h-10 sm:h-12 md:h-14 w-auto object-contain object-left"
+                  className="h-14 sm:h-16 md:h-20 w-auto object-contain object-left"
                 />
               </Link>
             </div>
