@@ -1,193 +1,166 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
-import { Phone, Mail, MapPin, ExternalLink, ShieldCheck, Star } from "lucide-react";
+import Image from "next/image";
+import { Phone, Mail, MapPin, Facebook, Linkedin, Twitter } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { Container } from "./Container";
 
 export function Footer() {
-  return (
-    <footer className="bg-brand-slate text-brand-sand pt-16 pb-8 border-t border-brand-champagne/20 relative overflow-hidden">
-      {/* Background Subtle Overlay */}
-      <div className="absolute inset-0 bg-dot-pattern opacity-5 pointer-events-none" />
+  const scrollToTop = () => {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
 
-      <Container className="relative z-10">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-brand-sand/10">
-          {/* Column 1: Brand Info */}
-          <div className="space-y-5 lg:col-span-1">
-            <Link href="/" className="flex items-center space-x-3 group">
-              <div className="w-10 h-10 rounded bg-brand-champagne text-brand-slate flex items-center justify-center font-serif font-bold text-xl border border-brand-sand/40">
-                F
-              </div>
-              <div className="flex flex-col">
-                <span className="font-serif text-lg font-bold tracking-tight text-brand-sand">
-                  FIRST IMPRESSION
-                </span>
-                <span className="text-[10px] tracking-widest uppercase font-semibold text-brand-champagne">
-                  Glass, Inc.
-                </span>
+  return (
+    <footer className="bg-white text-gray-700 pt-16 pb-8 border-t border-gray-200">
+      <Container>
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 pb-12">
+          {/* Column 1: Brand Info (Figma Screenshot 5) */}
+          <div className="lg:col-span-4 space-y-4">
+            <Link href="/" className="inline-block">
+              <div className="relative h-12 w-52">
+                <Image
+                  src="/Images/First-impression-logo.png"
+                  alt="First Impression Glass"
+                  fill
+                  className="object-contain object-left"
+                />
               </div>
             </Link>
 
-            <p className="text-xs text-brand-sand/75 leading-relaxed">
-              {siteConfig.description}
+            <p className="text-xs text-gray-500 leading-relaxed max-w-sm">
+              Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since 1966,
             </p>
 
-            <div className="pt-2">
+            {/* Social Icons */}
+            <div className="flex items-center space-x-3 pt-2">
               <a
-                href={siteConfig.contact.googleReviewsUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center space-x-2 px-3 py-2 rounded bg-white/5 hover:bg-white/10 border border-brand-champagne/30 text-xs text-brand-sand transition"
+                href="#"
+                className="w-8 h-8 rounded-full bg-gray-900 text-white flex items-center justify-center hover:bg-[#0055b8] transition text-xs"
+                aria-label="Facebook"
               >
-                <div className="flex text-amber-400">
-                  {[...Array(5)].map((_, i) => (
-                    <Star key={i} className="w-3 h-3 fill-amber-400 stroke-amber-400" />
-                  ))}
-                </div>
-                <span className="font-medium text-xs">5.0 Google Reviews</span>
-                <ExternalLink className="w-3 h-3 text-brand-champagne ml-1" />
+                <Facebook className="w-4 h-4" />
+              </a>
+              <a
+                href="#"
+                className="w-8 h-8 rounded-full bg-gray-900 text-white flex items-center justify-center hover:bg-[#0055b8] transition text-xs"
+                aria-label="LinkedIn"
+              >
+                <Linkedin className="w-4 h-4" />
+              </a>
+              <a
+                href="#"
+                className="w-8 h-8 rounded-full bg-gray-900 text-white flex items-center justify-center hover:bg-[#0055b8] transition text-xs"
+                aria-label="Twitter"
+              >
+                <Twitter className="w-4 h-4" />
               </a>
             </div>
           </div>
 
-          {/* Column 2: Quick Links */}
-          <div className="space-y-4">
-            <h4 className="font-serif text-sm font-semibold text-brand-champagne uppercase tracking-wider">
-              Quick Navigation
+          {/* Column 2: NAVIGATION */}
+          <div className="lg:col-span-2 space-y-4">
+            <h4 className="text-xs font-extrabold text-gray-900 uppercase tracking-wider">
+              NAVIGATION
             </h4>
-            <ul className="space-y-2.5 text-xs text-brand-sand/80">
+            <ul className="space-y-3 text-xs text-gray-600 font-medium">
               <li>
-                <Link href="/" className="hover:text-brand-champagne transition">
-                  Home Overview
+                <Link href="/" className="hover:text-[#0055b8] transition">
+                  Home
                 </Link>
               </li>
               <li>
-                <Link href="/products" className="hover:text-brand-champagne transition">
-                  Products & Catalogue
+                <Link href="/products" className="hover:text-[#0055b8] transition">
+                  Products
                 </Link>
               </li>
               <li>
-                <Link href="/gallery" className="hover:text-brand-champagne transition">
-                  Project Gallery & Before/After
+                <Link href="/products" className="hover:text-[#0055b8] transition">
+                  Services
                 </Link>
               </li>
               <li>
-                <Link href="/about" className="hover:text-brand-champagne transition">
-                  Company Heritage & Journey
-                </Link>
-              </li>
-              <li>
-                <Link href="/reviews" className="hover:text-brand-champagne transition">
-                  Client Reviews & Video Tours
-                </Link>
-              </li>
-              <li>
-                <Link href="/faqs" className="hover:text-brand-champagne transition">
-                  Frequently Asked Questions
+                <Link href="/gallery" className="hover:text-[#0055b8] transition">
+                  Gallery
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 3: Core Products */}
-          <div className="space-y-4">
-            <h4 className="font-serif text-sm font-semibold text-brand-champagne uppercase tracking-wider">
-              Core Products
+          {/* Column 3: RESOURCES */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4 className="text-xs font-extrabold text-gray-900 uppercase tracking-wider">
+              RESOURCES
             </h4>
-            <ul className="space-y-2.5 text-xs text-brand-sand/80">
+            <ul className="space-y-3 text-xs text-gray-600 font-medium">
               <li>
-                <Link href="/products/glass-blocks" className="hover:text-brand-champagne transition">
-                  Structural Glass Blocks
+                <Link href="/about" className="hover:text-[#0055b8] transition">
+                  About
                 </Link>
               </li>
               <li>
-                <Link href="/products/custom-glass-showers" className="hover:text-brand-champagne transition">
-                  Frameless Shower Enclosures
+                <Link href="/contact" className="hover:text-[#0055b8] transition">
+                  Contact
                 </Link>
               </li>
               <li>
-                <Link href="/products/architectural-glass-walls" className="hover:text-brand-champagne transition">
-                  Acoustic Glass Walls
+                <Link href="/privacy" className="hover:text-[#0055b8] transition">
+                  Privacy Policy
                 </Link>
               </li>
               <li>
-                <Link href="/products/glass-flooring-steps" className="hover:text-brand-champagne transition">
-                  Glass Flooring & Stairs
-                </Link>
-              </li>
-              <li>
-                <Link href="/products/bullet-resistant-glass" className="hover:text-brand-champagne transition">
-                  Bullet-Resistant Glass
+                <Link href="/terms" className="hover:text-[#0055b8] transition">
+                  Terms of Service
                 </Link>
               </li>
             </ul>
           </div>
 
-          {/* Column 4: Contact & Service Areas */}
-          <div className="space-y-4">
-            <h4 className="font-serif text-sm font-semibold text-brand-champagne uppercase tracking-wider">
-              Texas Headquarters
+          {/* Column 4: CONTACT */}
+          <div className="lg:col-span-3 space-y-4">
+            <h4 className="text-xs font-extrabold text-gray-900 uppercase tracking-wider">
+              CONTACT
             </h4>
-            <ul className="space-y-3 text-xs text-brand-sand/80">
-              <li className="flex items-start space-x-2.5">
-                <MapPin className="w-4 h-4 text-brand-champagne shrink-0 mt-0.5" />
+            <ul className="space-y-3 text-xs text-gray-600 font-medium">
+              <li className="flex items-start space-x-3">
+                <MapPin className="w-4 h-4 text-gray-500 shrink-0 mt-0.5" />
                 <span>{siteConfig.contact.address.full}</span>
               </li>
-              <li className="flex items-center space-x-2.5">
-                <Phone className="w-4 h-4 text-brand-champagne shrink-0" />
-                <a
-                  href={`tel:${siteConfig.contact.phoneClean}`}
-                  className="hover:text-brand-champagne transition font-medium"
-                >
+              <li className="flex items-center space-x-3">
+                <Phone className="w-4 h-4 text-gray-500 shrink-0" />
+                <a href={`tel:${siteConfig.contact.phoneClean}`} className="hover:text-[#0055b8] transition">
                   {siteConfig.contact.phone}
                 </a>
               </li>
-              <li className="flex items-center space-x-2.5">
-                <Mail className="w-4 h-4 text-brand-champagne shrink-0" />
-                <a
-                  href={`mailto:${siteConfig.contact.email}`}
-                  className="hover:text-brand-champagne transition"
-                >
+              <li className="flex items-center space-x-3">
+                <Mail className="w-4 h-4 text-gray-500 shrink-0" />
+                <a href={`mailto:${siteConfig.contact.email}`} className="hover:text-[#0055b8] transition">
                   {siteConfig.contact.email}
                 </a>
               </li>
-              <li className="pt-1 flex items-center space-x-2 text-[11px] text-brand-champagne">
-                <ShieldCheck className="w-4 h-4" />
-                <span>Licensed, Bonded & Insured Glaziers</span>
-              </li>
             </ul>
-
-            <div className="pt-2 flex space-x-3">
-              <Link
-                href="/estimate"
-                className="w-full text-center py-2 px-3 rounded bg-brand-champagne text-brand-slate font-semibold text-xs hover:bg-brand-champagne-light transition"
-              >
-                Free Estimate
-              </Link>
-              <Link
-                href="/contact"
-                className="w-full text-center py-2 px-3 rounded bg-white/10 text-brand-sand font-semibold text-xs hover:bg-white/20 transition border border-white/20"
-              >
-                Contact Us
-              </Link>
-            </div>
           </div>
         </div>
 
-        {/* Bottom copyright */}
-        <div className="pt-8 flex flex-col md:flex-row items-center justify-between text-xs text-brand-sand/60 space-y-4 md:space-y-0">
-          <p>
-            &copy; {new Date().getFullYear()} {siteConfig.name} All rights reserved.
-          </p>
-          <div className="flex items-center space-x-6">
-            <Link href="/privacy" className="hover:text-brand-sand transition">
+        {/* Bottom copyright bar */}
+        <div className="pt-6 border-t border-gray-200 flex flex-col sm:flex-row items-center justify-between text-xs text-gray-500 space-y-3 sm:space-y-0">
+          <p>© 2026 Autobyte Solution. All rights reserved.</p>
+          
+          <button
+            onClick={scrollToTop}
+            className="hover:text-[#0055b8] transition underline font-medium"
+          >
+            Back to Top
+          </button>
+
+          <div className="flex items-center space-x-2">
+            <Link href="/privacy" className="hover:text-[#0055b8] transition">
               Privacy Policy
             </Link>
-            <Link href="/terms" className="hover:text-brand-sand transition">
-              Terms of Service
-            </Link>
-            <Link href="/sitemap" className="hover:text-brand-sand transition">
-              Sitemap
+            <span>|</span>
+            <Link href="/terms" className="hover:text-[#0055b8] transition">
+              Terms & Conditions
             </Link>
           </div>
         </div>
@@ -195,3 +168,4 @@ export function Footer() {
     </footer>
   );
 }
+

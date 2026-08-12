@@ -2,8 +2,9 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Phone, Menu, Calculator, ArrowRight } from "lucide-react";
+import { ChevronDown, Menu } from "lucide-react";
 import { siteConfig } from "@/lib/site-config";
 import { Container } from "./Container";
 import { MobileNav } from "./MobileNav";
@@ -11,16 +12,18 @@ import { cn } from "@/lib/utils";
 
 const NAV_LINKS = [
   { name: "Home", href: "/" },
-  { name: "Products", href: "/products" },
-  { name: "Gallery", href: "/gallery" },
   { name: "About", href: "/about" },
+  { name: "Products", href: "/products", hasDropdown: true },
+  { name: "Gallery", href: "/gallery" },
   { name: "Reviews", href: "/reviews" },
   { name: "FAQs", href: "/faqs" },
+  { name: "Contact", href: "/contact" },
 ];
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [productsOpen, setProductsOpen] = useState(false);
   const pathname = usePathname();
 
   useEffect(() => {
@@ -33,107 +36,127 @@ export function Header() {
 
   return (
     <>
-      {/* Top Banner */}
-      <div className="bg-brand-slate text-brand-sand py-2 px-4 text-xs font-medium text-center flex items-center justify-between border-b border-white/10">
-        <Container className="flex items-center justify-between">
-          <div className="hidden md:flex items-center space-x-6 text-brand-sand/80">
-            <span>Texas Premier Architectural Glazing Specialist</span>
-            <span className="text-brand-champagne">•</span>
-            <span>20+ Years Excellence</span>
-          </div>
-          <div className="flex items-center justify-between w-full md:w-auto space-x-4 mx-auto md:mx-0">
-            <a
-              href={`tel:${siteConfig.contact.phoneClean}`}
-              className="flex items-center space-x-2 text-brand-champagne hover:text-white transition font-semibold"
-            >
-              <Phone className="w-3.5 h-3.5" />
-              <span>Call Direct: {siteConfig.contact.phone}</span>
-            </a>
-            <Link
-              href="/contact"
-              className="hidden sm:inline-flex items-center space-x-1 text-brand-sand/90 hover:text-brand-champagne transition underline text-xs"
-            >
-              <span>Schedule On-Site Inspection</span>
-              <ArrowRight className="w-3 h-3" />
-            </Link>
-          </div>
-        </Container>
-      </div>
-
-      {/* Sticky Main Header */}
+      {/* Sticky Main Header - Figma Clean White Style */}
       <header
         className={cn(
-          "sticky top-0 z-40 transition-all duration-300",
-          isScrolled
-            ? "glass-nav py-3 shadow-sm border-b border-brand-border"
-            : "bg-brand-sand/90 backdrop-blur-md py-4 border-b border-brand-border/40"
+          "sticky top-0 z-50 bg-white border-b border-gray-200 transition-all duration-300",
+          isScrolled ? "shadow-md py-2.5" : "py-3.5"
         )}
       >
-        <Container className="flex items-center justify-between">
-          {/* Logo */}
-          <Link href="/" className="flex items-center space-x-3 group">
-            <div className="w-10 h-10 rounded bg-brand-slate text-brand-champagne flex items-center justify-center font-serif font-bold text-xl border border-brand-champagne/40 shadow-sm group-hover:border-brand-champagne transition duration-300">
-              F
+        <Container className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center justify-between w-full">
+            {/* Left Column: Logo */}
+            <div className="flex items-center justify-start flex-shrink-0">
+              <Link href="/" className="inline-flex items-center">
+                <img
+                  src="/Images/First-impression-logo.png"
+                  alt="First Impression Glass"
+                  className="h-10 sm:h-12 md:h-14 w-auto object-contain object-left"
+                />
+              </Link>
             </div>
-            <div className="flex flex-col">
-              <span className="font-serif text-lg sm:text-xl font-bold tracking-tight text-brand-slate leading-tight group-hover:text-brand-champagne transition duration-300">
-                FIRST IMPRESSION
-              </span>
-              <span className="text-[10px] tracking-widest uppercase font-semibold text-brand-slate/60">
-                Glass, Inc.
-              </span>
+
+            {/* Middle Column: Perfectly Centered Desktop Navigation */}
+            <nav className="hidden lg:flex items-center justify-center space-x-7 px-4">
+              {NAV_LINKS.map((link) => {
+                const isActive = pathname === link.href;
+
+                if (link.hasDropdown) {
+                  return (
+                    <div
+                      key={link.href}
+                      className="relative group/dropdown"
+                      onMouseEnter={() => setProductsOpen(true)}
+                      onMouseLeave={() => setProductsOpen(false)}
+                    >
+                      <Link
+                        href={link.href}
+                        className={cn(
+                          "text-sm font-medium transition duration-200 flex items-center space-x-1 py-2",
+                          isActive
+                            ? "text-[#0055b8] font-bold"
+                            : "text-gray-700 hover:text-[#0055b8]"
+                        )}
+                      >
+                        <span>{link.name}</span>
+                        <ChevronDown className="w-4 h-4 text-gray-500 group-hover/dropdown:text-[#0055b8] transition" />
+                      </Link>
+
+                      {/* Products Dropdown */}
+                      {productsOpen && (
+                        <div className="absolute top-full left-1/2 -translate-x-1/2 w-60 bg-white shadow-xl rounded-lg py-2 border border-gray-100 transition-all duration-200 z-50">
+                          <Link
+                            href="/products"
+                            className="block px-4 py-2.5 text-xs font-semibold text-gray-800 hover:bg-blue-50 hover:text-[#0055b8]"
+                          >
+                            All Glass Block Products
+                          </Link>
+                          <Link
+                            href="/products/glass-blocks-windows"
+                            className="block px-4 py-2.5 text-xs font-medium text-gray-600 hover:bg-blue-50 hover:text-[#0055b8]"
+                          >
+                            Glass Blocks For Windows
+                          </Link>
+                          <Link
+                            href="/products/diy-glass-blocks"
+                            className="block px-4 py-2.5 text-xs font-medium text-gray-600 hover:bg-blue-50 hover:text-[#0055b8]"
+                          >
+                            DIY Glass Blocks
+                          </Link>
+                          <Link
+                            href="/products/architectural-glass"
+                            className="block px-4 py-2.5 text-xs font-medium text-gray-600 hover:bg-blue-50 hover:text-[#0055b8]"
+                          >
+                            Thick Architectural Glass
+                          </Link>
+                          <Link
+                            href="/configurator"
+                            className="block px-4 py-2.5 text-xs font-semibold text-[#0055b8] bg-blue-50/50 hover:bg-blue-100/60"
+                          >
+                            Interactive Visual Configurator
+                          </Link>
+                        </div>
+                      )}
+                    </div>
+                  );
+                }
+
+                return (
+                  <Link
+                    key={link.href}
+                    href={link.href}
+                    className={cn(
+                      "text-sm font-medium transition duration-200 py-1",
+                      isActive
+                        ? "text-[#0055b8] font-bold"
+                        : "text-gray-700 hover:text-[#0055b8]"
+                    )}
+                  >
+                    {link.name}
+                  </Link>
+                );
+              })}
+            </nav>
+
+            {/* Right Column: CTA Call Us Button */}
+            <div className="hidden lg:flex items-center justify-end flex-shrink-0">
+              <a
+                href={`tel:${siteConfig.contact.phoneClean}`}
+                className="inline-flex items-center justify-center px-6 py-2.5 rounded-md bg-[#0055b8] text-white font-semibold text-sm hover:bg-[#004294] transition shadow-sm"
+              >
+                Call Us
+              </a>
             </div>
-          </Link>
 
-          {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center space-x-8">
-            {NAV_LINKS.map((link) => {
-              const isActive = pathname === link.href;
-              return (
-                <Link
-                  key={link.href}
-                  href={link.href}
-                  className={cn(
-                    "text-sm font-medium transition duration-200 relative py-1",
-                    isActive
-                      ? "text-brand-slate font-semibold"
-                      : "text-brand-slate/80 hover:text-brand-slate"
-                  )}
-                >
-                  {link.name}
-                  {isActive && (
-                    <span className="absolute bottom-0 left-0 w-full h-0.5 bg-brand-champagne rounded-full" />
-                  )}
-                </Link>
-              );
-            })}
-          </nav>
-
-          {/* Desktop Action CTAs */}
-          <div className="hidden lg:flex items-center space-x-4">
-            <Link
-              href="/estimate"
-              className="inline-flex items-center space-x-2 text-xs font-semibold px-4 py-2.5 rounded bg-brand-stone text-brand-slate hover:bg-brand-stone/80 border border-brand-border transition"
+            {/* Mobile Menu Button */}
+            <button
+              onClick={() => setMobileMenuOpen(true)}
+              className="lg:hidden p-2 text-gray-700 hover:bg-gray-100 rounded-md transition"
+              aria-label="Open menu"
             >
-              <Calculator className="w-3.5 h-3.5 text-brand-champagne" />
-              <span>Instant Estimate</span>
-            </Link>
-            <Link
-              href="/contact"
-              className="inline-flex items-center space-x-2 text-xs font-semibold px-5 py-2.5 rounded bg-brand-slate text-brand-sand hover:bg-brand-slate-light transition shadow-sm border border-brand-champagne/20"
-            >
-              <span>Book Consultation</span>
-            </Link>
+              <Menu className="w-6 h-6" />
+            </button>
           </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(true)}
-            className="lg:hidden p-2 text-brand-slate hover:bg-brand-stone/60 rounded-md transition"
-            aria-label="Open menu"
-          >
-            <Menu className="w-6 h-6" />
-          </button>
         </Container>
       </header>
 
@@ -145,3 +168,4 @@ export function Header() {
     </>
   );
 }
+
