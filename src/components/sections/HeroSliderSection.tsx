@@ -94,13 +94,13 @@ export function HeroSliderSection() {
       </div>
 
       {/* Center Real HTML Selectable Content */}
-      <div className="relative z-10 w-full h-full flex flex-col items-center justify-center text-center px-4 sm:px-8 max-w-5xl mx-auto space-y-5">
+      <div className="relative z-10 w-full h-full flex flex-col items-center justify-center text-center px-4 sm:px-8 max-w-6xl mx-auto space-y-6">
         <motion.h1
           key={`title-${active.id}`}
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="font-['Jost'] text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight text-white uppercase leading-[1.15] max-w-4xl drop-shadow-lg select-text"
+          className="font-['Jost'] text-3xl sm:text-5xl lg:text-[67px] font-bold tracking-normal text-white uppercase leading-tight sm:leading-[75px] max-w-5xl text-center drop-shadow-lg select-text"
         >
           {active.title}
         </motion.h1>
@@ -110,7 +110,7 @@ export function HeroSliderSection() {
           initial={{ opacity: 0, y: 15 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-xs sm:text-sm font-['Montserrat'] tracking-[0.18em] text-white/95 uppercase font-medium drop-shadow select-text"
+          className="font-['Jost'] text-sm sm:text-xl lg:text-[24px] font-medium tracking-normal text-white/95 uppercase leading-normal sm:leading-[36px] max-w-3xl text-center drop-shadow select-text"
         >
           {active.subtitle}
         </motion.p>
