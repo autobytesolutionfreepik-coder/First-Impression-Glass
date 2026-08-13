@@ -8,7 +8,7 @@ import { ChevronLeft, ChevronRight, MessageCircle, Phone } from "lucide-react";
 const HERO_SLIDES = [
   {
     id: 1,
-    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80",
+    image: "/Images/Hero-image.png",
     badge: "SEVES GLASS BLOCK DISTRIBUTOR",
     title: "COMMERCIAL AND RESIDENTIAL GLASS BLOCK SOLUTIONS",
     subtitle: "RESIDENTIAL GLASS BLOCKS WORK · RED OAK, TX",
@@ -17,7 +17,7 @@ const HERO_SLIDES = [
   },
   {
     id: 2,
-    image: "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=2000&q=80",
+    image: "/Images/Hero-image-1.png",
     badge: "SEVES GLASS BLOCK DISTRIBUTOR",
     title: "CUSTOM ARCHITECTURAL GLASS BLOCK WINDOWS",
     subtitle: "COMMERCIAL GLASS INSTALLATIONS · DALLAS, TX",
@@ -26,10 +26,19 @@ const HERO_SLIDES = [
   },
   {
     id: 3,
-    image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=2000&q=80",
+    image: "/Images/Hero-image-2.png",
     badge: "SEVES GLASS BLOCK DISTRIBUTOR",
     title: "BESPOKE GLASS BLOCK SHOWER & PARTITION WALLS",
     subtitle: "CUSTOM RESIDENTIAL GLAZING · AUSTIN, TX",
+    buttonText: "Get Started",
+    buttonLink: "/estimate",
+  },
+  {
+    id: 4,
+    image: "/Images/Hero-image-3.png",
+    badge: "SEVES GLASS BLOCK DISTRIBUTOR",
+    title: "PREMIUM STRUCTURAL GLASS BLOCK INSTALLATIONS",
+    subtitle: "LUXURY ARCHITECTURAL GLAZING · HOUSTON, TX",
     buttonText: "Get Started",
     buttonLink: "/estimate",
   },

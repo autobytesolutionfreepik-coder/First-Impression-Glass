@@ -13,7 +13,7 @@ export function HeroSection() {
       {/* Background Architectural Image */}
       <div className="absolute inset-0 z-0">
         <img
-          src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80"
+          src="/Images/Hero-image.png"
           alt="Architectural Glass Block Wall Design"
           className="w-full h-full object-cover opacity-25 filter brightness-90"
         />

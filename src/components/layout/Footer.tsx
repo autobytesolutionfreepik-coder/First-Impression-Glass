@@ -19,14 +19,11 @@ export function Footer() {
           {/* Column 1: Brand Info (Figma Screenshot 5) */}
           <div className="lg:col-span-4 space-y-4">
             <Link href="/" className="inline-block">
-              <div className="relative h-12 w-52">
-                <Image
-                  src="/Images/First-impression-logo.png"
-                  alt="First Impression Glass"
-                  fill
-                  className="object-contain object-left"
-                />
-              </div>
+              <img
+                src="/Images/First-impression-logo.png"
+                alt="First Impression Glass"
+                className="h-14 sm:h-16 md:h-20 w-auto object-contain object-left"
+              />
             </Link>
 
             <p className="text-xs text-gray-500 leading-relaxed max-w-sm">
