@@ -8,45 +8,53 @@ import { Section } from "../layout/Section";
 export function StairsAndThickGlassSection() {
   return (
     <>
-      {/* Feature Band 2: Glass Stairs matching Image 5 */}
-      <div className="relative w-full py-24 sm:py-32 bg-slate-900 text-white overflow-hidden">
-        {/* Background Staircase Image */}
+      {/* Feature Band 2: Glass Stairs (100% Exact Figma Specs matching /Images/glass-stairs.png) */}
+      <div className="relative w-full max-w-[1920px] mx-auto min-h-[597px] flex items-center justify-start text-white overflow-hidden select-text">
+        {/* Background Staircase Image with 50% Black Overlay */}
         <div className="absolute inset-0 z-0">
           <img
-            src="https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=2000&q=80"
+            src="/Images/glass-stairs.png"
             alt="Custom Glass Stairs and Flooring"
-            className="w-full h-full object-cover filter brightness-75"
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-slate-950/40" />
+          {/* #000000 overlay with 0.5 opacity */}
+          <div className="absolute inset-0 bg-black/50" />
         </div>
 
-        <Container className="relative z-10">
-          <div className="max-w-xl">
-            {/* Dark Translucent Card Overlay matching Image 5 */}
-            <div className="bg-slate-950/80 backdrop-blur-md p-8 sm:p-10 rounded-xs border border-white/10 space-y-4 shadow-2xl">
-              <span className="text-xs font-mono tracking-[0.2em] text-slate-300 uppercase font-medium block">
-                DURABLE AND STYLISH GLASS
-              </span>
+        {/* Content Box Overlay (1067px width, 417px height, 45px left offset, 90px top offset, #0606068C bg) */}
+        <div className="relative z-10 w-full px-4 sm:px-8 lg:px-0 py-12 lg:py-0">
+          <div className="w-full lg:w-[950px] max-w-[1067px] lg:min-h-[417px] bg-[#0606068C] p-6 sm:p-8 lg:pt-[44px] lg:pb-[44px] lg:px-[50px] lg:ml-[45px] flex flex-col justify-center shadow-2xl">
+            {/* Top Sub-heading: Montserrat 400 18px 27px leading 3.6px tracking UPPERCASE */}
+            <span className="font-['Montserrat'] font-normal text-xs sm:text-base lg:text-[18px] leading-relaxed lg:leading-[27px] tracking-[3.6px] uppercase text-white block mb-2">
+              DURABLE AND STYLISH GLASS
+            </span>
 
-              <h2 className="text-3xl sm:text-4xl font-extrabold text-white tracking-tight uppercase">
-                GLASS STAIRS
-              </h2>
+            {/* Main Title: Jost 700 40px 54px leading UPPERCASE */}
+            <h2 className="font-['Jost'] font-bold text-3xl sm:text-4xl lg:text-[40px] leading-tight lg:leading-[54px] tracking-normal uppercase text-white mb-4">
+              GLASS STAIRS
+            </h2>
 
-              <p className="text-xs text-slate-300 leading-relaxed font-light">
-                First Impression Glass specializes in custom glass flooring and stairs designed to meet your unique project requirements. Our structural glass and glass brick pavers offer endless possibilities for beauty, privacy, and functionality. Choose from clear, textured, or frosted glass options. For commercial applications, we provide slip-resistant glass frit on the top surface to ensure safety.
+            {/* Description Text: Montserrat 400 18px 27px leading 908px width */}
+            <div className="font-['Montserrat'] font-normal text-sm sm:text-base lg:text-[18px] leading-relaxed lg:leading-[27px] text-white max-w-[908px] space-y-4 mb-6 sm:mb-8">
+              <p>
+                First Impression Glass specializes in custom glass flooring and stairs designed to meet your unique project requirements. Our structural glass and glass brick pavers offer endless possibilities for beauty, privacy, and functionality.
               </p>
+              <p>
+                Choose from clear, textured, or frosted glass options. For commercial applications, we provide slip-resistant glass frit on the top surface to ensure safety.
+              </p>
+            </div>
 
-              <div className="pt-2">
-                <Link
-                  href="/estimate"
-                  className="inline-block px-8 py-3 border border-white/60 hover:bg-white hover:text-slate-950 text-white font-semibold text-xs tracking-wider uppercase transition duration-200 rounded-xs"
-                >
-                  Free Estimate
-                </Link>
-              </div>
+            {/* Free Estimate Button */}
+            <div>
+              <Link
+                href="/estimate"
+                className="inline-block px-8 py-3 border border-white hover:bg-white hover:text-black text-white font-['Jost'] font-bold text-sm tracking-wider uppercase transition duration-200"
+              >
+                Free Estimate
+              </Link>
             </div>
           </div>
-        </Container>
+        </div>
       </div>
 
       {/* Feature Band 3: Thick Glass matching Image 5 */}

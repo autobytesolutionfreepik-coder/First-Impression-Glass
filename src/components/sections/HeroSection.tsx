@@ -15,10 +15,10 @@ export function HeroSection() {
         <img
           src="/Images/Hero-image.png"
           alt="Architectural Glass Block Wall Design"
-          className="w-full h-full object-cover opacity-25 filter brightness-90"
+          className="w-full h-full object-cover opacity-0 filter brightness-100"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-brand-slate via-brand-slate/80 to-transparent" />
-        <div className="absolute inset-0 bg-dot-pattern opacity-10" />
+        <div className="absolute inset-0 bg-gradient-to-t from-brand-slate via-brand-slate/10 to-transparent" />
+        <div className="absolute inset-0 bg-dot-pattern opacity-0" />
       </div>
 
       <Container className="relative z-10">
