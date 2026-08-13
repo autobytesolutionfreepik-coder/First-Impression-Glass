@@ -8,6 +8,9 @@ import {
   CheckCircle2,
   Send,
   Quote,
+  ShieldCheck,
+  Camera,
+  ChevronDown,
 } from "lucide-react";
 
 const GLASS_SHADOW =
@@ -554,34 +557,52 @@ export default function ReviewsPage() {
         </div>
       </section>
 
-      {/* SECTION 6: SHARE YOUR EXPERIENCE FORM */}
-      <section className="py-16 lg:py-24 bg-white border-t border-gray-200">
-        <div className="w-full max-w-[1728px] mx-auto px-4 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-            <div className="lg:col-span-5 space-y-6">
-              <h2 className="font-['Jost'] font-bold text-3xl sm:text-4xl uppercase text-[#004AAD]">
+      {/* SECTION 6: SHARE YOUR EXPERIENCE FORM (Figma specs: inner: 1680x961.5px, pt: 2px, pb: 8px, gap: 144px, content: 768x425.88px, gap: 17px, form: 768x951.5px, p: 60px, bg: #FFFFFFBF, border: 1.5px #34495E1A, blur: 24px) */}
+      <section className="w-full min-h-[961.5px] pt-[2px] pb-[8px] px-4 sm:px-12 lg:px-[120px] bg-[#FAFAFA] border-t border-gray-200 flex items-center">
+        <div className="w-full max-w-[2160px] xl:w-[1680px] min-h-[961.5px] mx-auto flex flex-col lg:flex-row items-center gap-12 lg:gap-[144px]">
+          {/* Left Content Column (768px width, 425.88px height, 17px gap) */}
+          <div className="w-full max-w-[768px] min-h-[425.88px] flex flex-col justify-center gap-[17px]">
+            <div className="space-y-4">
+              <h2 className="font-['Jost'] font-bold text-3xl sm:text-4xl lg:text-[42px] leading-tight uppercase text-[#004AAD]">
                 SHARE YOUR EXPERIENCE
               </h2>
               <p className="font-['Montserrat'] font-normal text-xs sm:text-sm text-gray-600 leading-relaxed">
-                We take immense pride in every structural glazing and custom glass installation. Please share your project experience to help future clients.
+                Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled
               </p>
-              <div className="space-y-3 pt-2">
-                <div className="flex items-center space-x-3 text-xs sm:text-sm font-['Montserrat'] text-gray-700">
-                  <CheckCircle2 className="w-4 h-4 text-[#004AAD] shrink-0" />
-                  <span>Verified Client Testimonial</span>
-                </div>
-                <div className="flex items-center space-x-3 text-xs sm:text-sm font-['Montserrat'] text-gray-700">
-                  <CheckCircle2 className="w-4 h-4 text-[#004AAD] shrink-0" />
-                  <span>Featured in Architectural Showcase</span>
-                </div>
-                <div className="flex items-center space-x-3 text-xs sm:text-sm font-['Montserrat'] text-gray-700">
-                  <CheckCircle2 className="w-4 h-4 text-[#004AAD] shrink-0" />
-                  <span>Direct Engineering Feedback</span>
-                </div>
-              </div>
             </div>
 
-            <div className="lg:col-span-7 bg-[#F8F9FA] p-8 sm:p-10 border border-gray-200/80 shadow-lg">
+            {/* 2 Circular Badge Points */}
+            <div className="space-y-5 pt-2">
+              {/* Badge 1 */}
+              <div className="flex items-center space-x-4">
+                <div className="w-10 h-10 rounded-full bg-[#EAF2FF] flex items-center justify-center text-[#004AAD] shrink-0">
+                  <ShieldCheck className="w-5 h-5 stroke-[2.2]" />
+                </div>
+                <span className="font-['Jost'] font-bold text-sm sm:text-base text-gray-800">
+                  Verified client submissions only
+                </span>
+              </div>
+
+              {/* Badge 2 */}
+              <div className="flex items-center space-x-4">
+                <div className="w-10 h-10 rounded-full bg-[#EAF2FF] flex items-center justify-center text-[#004AAD] shrink-0">
+                  <Camera className="w-5 h-5 stroke-[2.2]" />
+                </div>
+                <span className="font-['Jost'] font-bold text-sm sm:text-base text-gray-800">
+                  Opportunity to feature your project
+                </span>
+              </div>
+            </div>
+          </div>
+
+          {/* Right Form Card (768px width, 951.5px height, 60px padding, #FFFFFFBF bg, 1.5px border, 24px blur) */}
+          <div
+            className="w-full max-w-[768px] min-h-[751.5px] p-6 sm:p-[60px] bg-[#FFFFFFBF] border-[1.5px] border-[#34495E1A] backdrop-blur-[24px] rounded-none flex flex-col justify-center"
+            style={{
+              boxShadow:
+                "0px 18px 36px 0px rgba(26, 43, 60, 0.05), 0px 6px 18px 0px rgba(26, 43, 60, 0.03)",
+            }}
+          >
               {submitted ? (
                 <div className="p-8 text-center space-y-3 bg-emerald-50 border border-emerald-200">
                   <CheckCircle2 className="w-10 h-10 text-emerald-600 mx-auto" />
@@ -594,87 +615,117 @@ export default function ReviewsPage() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmit} className="space-y-6">
+                  {/* Row 1: Full Name & Project Location */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div className="space-y-1.5">
-                      <label className="font-['Montserrat'] font-light text-[10px] text-gray-500 uppercase block tracking-wider">
-                        Full Name
+                    <div className="space-y-2">
+                      <label className="font-['Montserrat'] font-semibold text-[11px] text-gray-500 uppercase block tracking-wider">
+                        FULL NAME
                       </label>
                       <input
                         type="text"
                         required
-                        placeholder="John Doe"
+                        placeholder="Enter your name"
                         value={formData.fullName}
                         onChange={(e) =>
                           setFormData({ ...formData, fullName: e.target.value })
                         }
-                        className="w-full bg-white border border-gray-200 text-sm p-3.5 focus:outline-none focus:border-[#004AAD] transition"
+                        className="w-full bg-[#F8F9FA] border border-transparent text-sm p-4 text-gray-800 placeholder-gray-400 focus:outline-none focus:bg-white focus:border-[#004AAD] transition"
                       />
                     </div>
-                    <div className="space-y-1.5">
-                      <label className="font-['Montserrat'] font-light text-[10px] text-gray-500 uppercase block tracking-wider">
-                        Project Location
+
+                    <div className="space-y-2">
+                      <label className="font-['Montserrat'] font-semibold text-[11px] text-gray-500 uppercase block tracking-wider">
+                        PROJECT LOCATION
                       </label>
                       <input
                         type="text"
                         required
-                        placeholder="Malibu, CA"
+                        placeholder="City, State"
                         value={formData.location}
                         onChange={(e) =>
                           setFormData({ ...formData, location: e.target.value })
                         }
-                        className="w-full bg-white border border-gray-200 text-sm p-3.5 focus:outline-none focus:border-[#004AAD] transition"
+                        className="w-full bg-[#F8F9FA] border border-transparent text-sm p-4 text-gray-800 placeholder-gray-400 focus:outline-none focus:bg-white focus:border-[#004AAD] transition"
                       />
                     </div>
                   </div>
 
-                  <div className="space-y-1.5">
-                    <label className="font-['Montserrat'] font-light text-[10px] text-gray-500 uppercase block tracking-wider">
-                      Rating
+                  {/* Row 2: Service Provided Dropdown */}
+                  <div className="space-y-2">
+                    <label className="font-['Montserrat'] font-semibold text-[11px] text-gray-500 uppercase block tracking-wider">
+                      SERVICE PROVIDED
                     </label>
-                    <div className="flex items-center space-x-2 bg-white p-3 border border-gray-200 w-fit">
+                    <div className="relative">
+                      <select
+                        value={formData.service}
+                        onChange={(e) =>
+                          setFormData({ ...formData, service: e.target.value })
+                        }
+                        className="w-full bg-[#F8F9FA] border border-transparent text-sm p-4 pr-10 text-gray-800 appearance-none focus:outline-none focus:bg-white focus:border-[#004AAD] transition cursor-pointer"
+                      >
+                        <option value="Structural Glazing">Structural Glazing</option>
+                        <option value="Triple-Pane Insulated Glass">Triple-Pane Insulated Glass</option>
+                        <option value="Frameless Glass Walls">Frameless Glass Walls</option>
+                        <option value="Glass Steps & Flooring">Glass Steps & Flooring</option>
+                        <option value="Custom Shower Enclosures">Custom Shower Enclosures</option>
+                      </select>
+                      <ChevronDown className="w-4 h-4 text-gray-400 absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none" />
+                    </div>
+                  </div>
+
+                  {/* Row 3: Rating Star Picker */}
+                  <div className="space-y-2">
+                    <label className="font-['Montserrat'] font-semibold text-[11px] text-gray-500 uppercase block tracking-wider">
+                      RATING
+                    </label>
+                    <div className="flex items-center space-x-2 pt-1">
                       {[1, 2, 3, 4, 5].map((star) => (
-                        <Star
+                        <button
+                          type="button"
                           key={star}
                           onClick={() => setUserRating(star)}
-                          className={`w-6 h-6 cursor-pointer transition ${
-                            star <= userRating
-                              ? "fill-[#004AAD] stroke-[#004AAD]"
-                              : "text-gray-300"
-                          }`}
-                        />
+                          className="focus:outline-none"
+                        >
+                          <Star
+                            className={`w-5 h-5 transition ${
+                              star <= userRating
+                                ? "fill-[#004AAD] text-[#004AAD]"
+                                : "text-[#004AAD] fill-none stroke-[1.5]"
+                            }`}
+                          />
+                        </button>
                       ))}
                     </div>
                   </div>
 
-                  <div className="space-y-1.5">
-                    <label className="font-['Montserrat'] font-light text-[10px] text-gray-500 uppercase block tracking-wider">
-                      Your Review
+                  {/* Row 4: Your Review Textarea */}
+                  <div className="space-y-2">
+                    <label className="font-['Montserrat'] font-semibold text-[11px] text-gray-500 uppercase block tracking-wider">
+                      YOUR REVIEW
                     </label>
                     <textarea
-                      rows={4}
+                      rows={5}
                       required
-                      placeholder="Share your experience working with First Impression Glass..."
+                      placeholder="Describe your experience with our team and products..."
                       value={formData.review}
                       onChange={(e) =>
                         setFormData({ ...formData, review: e.target.value })
                       }
-                      className="w-full bg-white border border-gray-200 text-sm p-3.5 focus:outline-none focus:border-[#004AAD] transition"
+                      className="w-full bg-[#F8F9FA] border border-transparent text-sm p-4 text-gray-800 placeholder-gray-400 focus:outline-none focus:bg-white focus:border-[#004AAD] transition resize-none"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full py-4 bg-[#004AAD] hover:bg-[#003888] text-white font-['Jost'] font-bold text-sm tracking-wider uppercase transition shadow-md flex items-center justify-center space-x-2"
+                    className="w-full py-4 bg-[#004AAD] hover:bg-[#003888] text-white font-['Jost'] font-bold text-sm tracking-wider uppercase transition shadow-md block text-center"
                   >
-                    <span>Submit Reviews</span>
-                    <Send className="w-4 h-4" />
+                    Submit Reviews
                   </button>
                 </form>
               )}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
     </div>
   );
 }
