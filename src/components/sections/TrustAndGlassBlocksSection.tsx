@@ -66,48 +66,44 @@ export function TrustAndGlassBlocksSection() {
         </div>
       </div>
 
-      {/* Feature Band 1: Premier Glass Blocks */}
-      <Section className="bg-white py-16 sm:py-24 relative overflow-hidden">
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left Amber Golden Glass Wall Image */}
-            <div className="lg:col-span-7">
-              <div className="relative aspect-[4/3] rounded-xs overflow-hidden shadow-2xl border border-slate-200">
-                <img
-                  src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80"
-                  alt="Amber Glass Blocks Wall Facade"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+      {/* Feature Band 1: Premier Glass Blocks (100% Exact Figma Specs with /Images/Glass-block.png) */}
+      <Section className="bg-white py-16 sm:py-24 relative overflow-hidden select-text">
+        <div className="w-full max-w-[1820px] mx-auto px-4 sm:px-8 lg:px-12">
+          <div className="flex flex-col lg:flex-row items-center justify-center relative">
+            {/* Left Image: Glass-block.png (Width 918px, Height 560px) */}
+            <div className="w-full lg:w-[918px] h-[350px] sm:h-[450px] lg:h-[560px] shrink-0 relative overflow-hidden shadow-lg border border-slate-200/80">
+              <img
+                src="/Images/Glass-block.png"
+                alt="Architectural Glass Block Wall Design"
+                className="w-full h-full object-cover"
+              />
             </div>
 
-            {/* Right Overlapping White Card */}
-            <div className="lg:col-span-5 lg:-ml-16 z-10">
-              <div className="bg-white p-8 sm:p-10 rounded-xs shadow-2xl border border-slate-100 space-y-4">
-                <span className="text-xs font-mono tracking-[0.2em] text-slate-500 uppercase font-medium block">
-                  PREMIER GLASS
-                </span>
+            {/* Right Overlapping White Card (Width 960px, Height 419px, Shadow 0px 3px 11px rgba(0,0,0,0.25)) */}
+            <div className="w-full lg:w-[920px] bg-white p-8 sm:p-10 lg:p-12 shadow-[0px_3px_11px_rgba(0,0,0,0.25)] border border-slate-100 -mt-12 lg:mt-0 lg:-ml-28 z-10 shrink-0">
+              <span className="font-['Montserrat'] font-light text-xs sm:text-base lg:text-[18px] leading-relaxed lg:leading-[27px] tracking-[3.6px] uppercase text-[#666666] block mb-2">
+                PREMIER GLASS
+              </span>
 
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#004AAD] tracking-tight uppercase">
-                  GLASS BLOCKS
-                </h2>
+              <h2 className="font-['Jost'] font-bold text-3xl sm:text-4xl lg:text-[40px] leading-tight lg:leading-[54px] tracking-normal uppercase text-[#004AAD] mb-4">
+                GLASS BLOCKS
+              </h2>
 
-                <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                  For over 20 years, we have been the premier distributor of Pittsburgh Corning glass blocks in North Texas, meeting the building needs of our clients. Pittsburgh Corning offers a wide range of glass block patterns and sizes, and our expert team is here to help you build with this unique and versatile product. On our website, you can explore various glass block shower layouts, pricing for glass block windows, and other features. You can also view genuine videos of installed glass blocks to see the privacy levels and get an accurate representation of your chosen block pattern.
-                </p>
+              <p className="font-['Montserrat'] font-light text-sm sm:text-base lg:text-[18px] leading-relaxed lg:leading-[27px] tracking-normal text-[#555555] mb-6 max-w-4xl">
+                For over 20 years, we have been the premier distributor of Pittsburgh Corning glass blocks in North Texas, meeting the building needs of our clients. Pittsburgh Corning offers a wide range of glass block patterns and sizes, and our expert team is here to help you build with this unique and versatile product. On our website, you can explore various glass block shower layouts, pricing for glass block windows, and other features. You can also view genuine videos of installed glass blocks to see the privacy levels and get an accurate representation of your chosen block pattern.
+              </p>
 
-                <div className="pt-2">
-                  <Link
-                    href="/contact"
-                    className="inline-block px-8 py-3 bg-[#004AAD] hover:bg-[#003A88] text-white font-semibold text-xs tracking-wider uppercase transition rounded-xs shadow-md"
-                  >
-                    Contact Us
-                  </Link>
-                </div>
+              <div>
+                <Link
+                  href="/contact"
+                  className="inline-block px-8 py-3.5 bg-[#004AAD] hover:bg-[#003888] text-white font-['Jost'] font-bold text-xs sm:text-sm tracking-wider uppercase transition shadow-md"
+                >
+                  Contact Us
+                </Link>
               </div>
             </div>
           </div>
-        </Container>
+        </div>
       </Section>
     </>
   );
