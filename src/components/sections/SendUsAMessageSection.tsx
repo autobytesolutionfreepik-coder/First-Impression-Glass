@@ -23,7 +23,7 @@ export function SendUsAMessageSection() {
   };
 
   return (
-    <section className="py-16 md:py-24 bg-[#F3F4F6]">
+    <section className="py-16 md:py-24 bg-[#F3F3F3]">
       <Container>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-12 items-center">
           {/* Left Column - Form (Figma Screenshot 5) */}
