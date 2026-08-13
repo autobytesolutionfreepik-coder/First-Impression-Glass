@@ -210,7 +210,7 @@ export default function ProductsPage() {
       </section>
 
       {/* SECTION 4: BESPOKE CUSTOMIZATION (Figma Screenshot 1 Bottom) */}
-      <section className="py-16 lg:py-24 bg-[#F3F3F3]">
+      <section className="py-16 lg:py-24 bg-[#F5F5F5]">
         <div className="w-full max-w-[1728px] mx-auto px-4 sm:px-8 lg:px-12 space-y-12">
           {/* Header Row */}
           <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
@@ -234,75 +234,63 @@ export default function ProductsPage() {
             </a>
           </div>
 
-          {/* 4 Feature Cards Grid */}
+          {/* 4 Feature Cards Grid (Figma Screenshot 1 Bottom: White cards on Light Grey bg) */}
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 xl:gap-8">
             {/* Card 1: GLASS COLORS */}
-            <div
-              className="bg-[#F3F3F3] backdrop-blur-[19.2px] border border-black/10 flex flex-col justify-start items-center text-center gap-4 p-8 sm:p-10 lg:p-[49.38px] min-h-[340px] xl:min-h-[378.88px] transition hover:-translate-y-1"
-              style={{ boxShadow: GLASS_SHADOW }}
-            >
-              <div className="w-16 h-16 bg-[#004AAD]/10 flex items-center justify-center shrink-0">
-                <Palette className="w-8 h-8 text-[#004AAD]" />
+            <div className="bg-white border border-gray-200/60 shadow-sm flex flex-col justify-start items-center text-center gap-4 p-8 sm:p-10 transition hover:-translate-y-1 hover:shadow-md">
+              <div className="w-14 h-14 bg-[#E8F1FF] flex items-center justify-center shrink-0 rounded-md">
+                <Palette className="w-7 h-7 text-[#004AAD]" />
               </div>
               <div className="space-y-3">
-                <h3 className="font-['Jost'] font-bold text-[22px] sm:text-[25px] leading-[32px] sm:leading-[46.15px] tracking-normal uppercase text-gray-900">
+                <h3 className="font-['Jost'] font-bold text-xl sm:text-[22px] leading-snug tracking-wide uppercase text-gray-900">
                   GLASS COLORS
                 </h3>
-                <p className="font-['Inter'] font-normal text-base sm:text-[18px] leading-[24px] sm:leading-[25.9px] tracking-normal text-gray-600">
+                <p className="font-['Inter'] font-normal text-xs sm:text-sm leading-relaxed text-gray-500">
                   Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been
                 </p>
               </div>
             </div>
 
             {/* Card 2: PATTERNS */}
-            <div
-              className="bg-[#F3F3F3] backdrop-blur-[19.2px] border border-black/10 flex flex-col justify-start items-center text-center gap-4 p-8 sm:p-10 lg:p-[49.38px] min-h-[340px] xl:min-h-[378.88px] transition hover:-translate-y-1"
-              style={{ boxShadow: GLASS_SHADOW }}
-            >
-              <div className="w-16 h-16 bg-[#004AAD]/10 flex items-center justify-center shrink-0">
-                <Layers className="w-8 h-8 text-[#004AAD]" />
+            <div className="bg-white border border-gray-200/60 shadow-sm flex flex-col justify-start items-center text-center gap-4 p-8 sm:p-10 transition hover:-translate-y-1 hover:shadow-md">
+              <div className="w-14 h-14 bg-[#E8F1FF] flex items-center justify-center shrink-0 rounded-md">
+                <Layers className="w-7 h-7 text-[#004AAD]" />
               </div>
               <div className="space-y-3">
-                <h3 className="font-['Jost'] font-bold text-[22px] sm:text-[25px] leading-[32px] sm:leading-[46.15px] tracking-normal uppercase text-gray-900">
+                <h3 className="font-['Jost'] font-bold text-xl sm:text-[22px] leading-snug tracking-wide uppercase text-gray-900">
                   PATTERNS
                 </h3>
-                <p className="font-['Inter'] font-normal text-base sm:text-[18px] leading-[24px] sm:leading-[25.9px] tracking-normal text-gray-600">
+                <p className="font-['Inter'] font-normal text-xs sm:text-sm leading-relaxed text-gray-500">
                   Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been
                 </p>
               </div>
             </div>
 
             {/* Card 3: TEXTURES */}
-            <div
-              className="bg-[#F3F3F3] backdrop-blur-[19.2px] border border-black/10 flex flex-col justify-start items-center text-center gap-4 p-8 sm:p-10 lg:p-[49.38px] min-h-[340px] xl:min-h-[378.88px] transition hover:-translate-y-1"
-              style={{ boxShadow: GLASS_SHADOW }}
-            >
-              <div className="w-16 h-16 bg-[#004AAD]/10 flex items-center justify-center shrink-0">
-                <Grid3x3 className="w-8 h-8 text-[#004AAD]" />
+            <div className="bg-white border border-gray-200/60 shadow-sm flex flex-col justify-start items-center text-center gap-4 p-8 sm:p-10 transition hover:-translate-y-1 hover:shadow-md">
+              <div className="w-14 h-14 bg-[#E8F1FF] flex items-center justify-center shrink-0 rounded-md">
+                <Grid3x3 className="w-7 h-7 text-[#004AAD]" />
               </div>
               <div className="space-y-3">
-                <h3 className="font-['Jost'] font-bold text-[22px] sm:text-[25px] leading-[32px] sm:leading-[46.15px] tracking-normal uppercase text-gray-900">
+                <h3 className="font-['Jost'] font-bold text-xl sm:text-[22px] leading-snug tracking-wide uppercase text-gray-900">
                   TEXTURES
                 </h3>
-                <p className="font-['Inter'] font-normal text-base sm:text-[18px] leading-[24px] sm:leading-[25.9px] tracking-normal text-gray-600">
+                <p className="font-['Inter'] font-normal text-xs sm:text-sm leading-relaxed text-gray-500">
                   Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been
                 </p>
               </div>
             </div>
 
             {/* Card 4: COATINGS */}
-            <div
-              className="bg-[#F3F3F3] backdrop-blur-[19.2px] border border-black/10 flex flex-col justify-start items-center text-center gap-4 p-8 sm:p-10 lg:p-[49.38px] min-h-[340px] xl:min-h-[378.88px] transition hover:-translate-y-1"
-              style={{ boxShadow: GLASS_SHADOW }}
-            >
-              <div className="w-16 h-16 bg-[#004AAD]/10 flex items-center justify-center shrink-0">
-                <ShieldCheck className="w-8 h-8 text-[#004AAD]" />
+            <div className="bg-white border border-gray-200/60 shadow-sm flex flex-col justify-start items-center text-center gap-4 p-8 sm:p-10 transition hover:-translate-y-1 hover:shadow-md">
+              <div className="w-14 h-14 bg-[#E8F1FF] flex items-center justify-center shrink-0 rounded-md">
+                <ShieldCheck className="w-7 h-7 text-[#004AAD]" />
               </div>
               <div className="space-y-3">
-                <h3 className="font-['Jost'] font-bold text-[22px] sm:text-[25px] leading-[32px] sm:leading-[46.15px] tracking-normal uppercase text-gray-900">
+                <h3 className="font-['Jost'] font-bold text-xl sm:text-[22px] leading-snug tracking-wide uppercase text-gray-900">
                   COATINGS
                 </h3>
-                <p className="font-['Inter'] font-normal text-base sm:text-[18px] leading-[24px] sm:leading-[25.9px] tracking-normal text-gray-600">
+                <p className="font-['Inter'] font-normal text-xs sm:text-sm leading-relaxed text-gray-500">
                   Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been
                 </p>
               </div>

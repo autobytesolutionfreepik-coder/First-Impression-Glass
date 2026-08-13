@@ -1,120 +1,344 @@
-import React from "react";
-import { Phone, Mail, MapPin, Clock, Calendar, ShieldCheck } from "lucide-react";
-import { Container } from "@/components/layout/Container";
-import { Section } from "@/components/layout/Section";
-import { BookingForm } from "@/components/forms/BookingForm";
-import { siteConfig } from "@/lib/site-config";
+"use client";
 
-export const dynamic = "force-dynamic";
-
-export const metadata = {
-  title: "Contact & Consultation | First Impression Glass",
-  description:
-    "Schedule an on-site consultation or submit architectural blueprints for a formal structural glass proposal.",
-};
+import React, { useState } from "react";
+import {
+  Phone,
+  Mail,
+  Clock,
+  MapPin,
+  UploadCloud,
+  CheckCircle2,
+  AlertTriangle,
+  Send,
+} from "lucide-react";
 
 export default function ContactPage() {
+  const [formData, setFormData] = useState({
+    fullName: "",
+    email: "",
+    phone: "",
+    service: "Structural Frameless Glass",
+    details: "",
+  });
+  const [submitted, setSubmitted] = useState(false);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    setSubmitted(true);
+  };
+
   return (
-    <>
-      {/* Header */}
-      <div className="bg-brand-slate text-brand-sand py-16 relative overflow-hidden border-b border-brand-champagne/20">
-        <div className="absolute inset-0 bg-dot-pattern opacity-10" />
-        <Container className="relative z-10 text-center space-y-4 max-w-3xl">
-          <div className="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-brand-champagne/15 text-brand-champagne text-xs font-semibold border border-brand-champagne/30">
-            <Calendar className="w-3.5 h-3.5" />
-            <span>Consultation & Survey Request</span>
-          </div>
-          <h1 className="font-serif text-4xl sm:text-5xl font-bold">
-            Schedule Your <span className="gold-gradient-text">On-Site Survey</span>
+    <div className="w-full bg-white text-gray-900 select-text overflow-x-hidden">
+      {/* SECTION 1: HERO BANNER (Figma Screenshot 4 Top) */}
+      <section className="relative w-full min-h-[50vh] flex items-center justify-center py-20 bg-black text-white overflow-hidden">
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-70 filter brightness-90"
+          style={{ backgroundImage: `url('/Images/contact-glass-room.png')` }}
+          aria-hidden="true"
+        />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/75" />
+
+        <div className="relative z-10 w-full max-w-[1728px] mx-auto px-4 sm:px-8 lg:px-12 text-center space-y-4">
+          <span className="font-['Montserrat'] font-medium text-xs sm:text-sm tracking-[3px] uppercase text-white/90 block">
+            BESPOKE ARCHITECTURAL GLASS
+          </span>
+          <h1 className="font-['Jost'] font-bold text-3xl sm:text-5xl lg:text-[52px] leading-tight text-white uppercase max-w-5xl mx-auto drop-shadow-md">
+            LET&apos;S TALK ABOUT YOUR GLASS PROJECT
           </h1>
-          <p className="text-xs sm:text-base text-brand-sand/80 font-light">
-            Connect with our Senior Glazing Project Specialists. Upload architectural drawings or request a field measurement.
+          <p className="font-['Montserrat'] font-normal text-xs sm:text-sm lg:text-[15px] leading-relaxed text-white/80 max-w-xl mx-auto">
+            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when designers
           </p>
-        </Container>
-      </div>
+        </div>
+      </section>
 
-      <Section padded className="bg-brand-sand">
-        <Container className="space-y-16">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
-            {/* Form Column */}
-            <div className="lg:col-span-7">
-              <BookingForm />
-            </div>
-
-            {/* Business Contact Cards Sidebar */}
-            <div className="lg:col-span-5 space-y-6">
-              <div className="glass-card rounded-2xl p-6 sm:p-8 border border-brand-border space-y-6 shadow-lg">
-                <h3 className="font-serif text-xl font-bold text-brand-slate border-b border-brand-border pb-3">
-                  Texas Headquarters
-                </h3>
-
-                <ul className="space-y-4 text-xs sm:text-sm text-brand-slate">
-                  <li className="flex items-start space-x-3">
-                    <div className="p-2 rounded bg-brand-stone text-brand-champagne shrink-0 border border-brand-border">
-                      <MapPin className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <span className="font-bold block">Office & Design Studio</span>
-                      <span className="text-brand-slate/75">{siteConfig.contact.address.full}</span>
-                    </div>
-                  </li>
-
-                  <li className="flex items-start space-x-3">
-                    <div className="p-2 rounded bg-brand-stone text-brand-champagne shrink-0 border border-brand-border">
-                      <Phone className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <span className="font-bold block">Direct Telephone</span>
-                      <a
-                        href={`tel:${siteConfig.contact.phoneClean}`}
-                        className="text-brand-champagne hover:underline font-semibold"
-                      >
-                        {siteConfig.contact.phone}
-                      </a>
-                    </div>
-                  </li>
-
-                  <li className="flex items-start space-x-3">
-                    <div className="p-2 rounded bg-brand-stone text-brand-champagne shrink-0 border border-brand-border">
-                      <Mail className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <span className="font-bold block">Email Inquiries</span>
-                      <a
-                        href={`mailto:${siteConfig.contact.email}`}
-                        className="text-brand-champagne hover:underline"
-                      >
-                        {siteConfig.contact.email}
-                      </a>
-                    </div>
-                  </li>
-
-                  <li className="flex items-start space-x-3">
-                    <div className="p-2 rounded bg-brand-stone text-brand-champagne shrink-0 border border-brand-border">
-                      <Clock className="w-5 h-5" />
-                    </div>
-                    <div>
-                      <span className="font-bold block">Business Hours</span>
-                      <span className="text-brand-slate/75">{siteConfig.contact.hours}</span>
-                    </div>
-                  </li>
-                </ul>
-              </div>
-
-              {/* Security & License Card */}
-              <div className="glass-card-dark rounded-2xl p-6 border border-brand-champagne/30 space-y-3">
-                <div className="flex items-center space-x-2 text-brand-champagne text-xs font-semibold">
-                  <ShieldCheck className="w-4 h-4" />
-                  <span>Licensed & Insured Glaziers</span>
-                </div>
-                <p className="text-xs text-brand-sand/80 leading-relaxed font-light">
-                  All installations are fully insured and executed by licensed master glaziers in accordance with Texas Building Safety Code requirements.
+      {/* SECTION 2: FORM & SERVICE AREA SIDEBAR (Figma Screenshot 4 Bottom) */}
+      <section className="py-16 lg:py-24 bg-[#F8F9FA]">
+        <div className="w-full max-w-[1728px] mx-auto px-4 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            {/* Left Column (8 cols): START YOUR CONSULTATION Form */}
+            <div className="lg:col-span-8 bg-white p-8 sm:p-12 shadow-xl border border-gray-200/80 rounded-none space-y-6">
+              <div className="space-y-2">
+                <h2 className="font-['Jost'] font-bold text-2xl sm:text-3xl uppercase text-gray-900">
+                  START YOUR CONSULTATION
+                </h2>
+                <p className="font-['Montserrat'] font-normal text-xs sm:text-sm text-gray-500">
+                  Fill out the details below and a structural glass specialist will reach out within 24 hours.
                 </p>
               </div>
+
+              {submitted ? (
+                <div className="p-10 text-center space-y-4 bg-emerald-50 border border-emerald-200">
+                  <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto" />
+                  <h3 className="font-['Jost'] font-bold text-2xl uppercase text-emerald-900">
+                    Consultation Request Received!
+                  </h3>
+                  <p className="font-['Montserrat'] text-xs sm:text-sm text-emerald-700 max-w-md mx-auto">
+                    Thank you. A Senior Glazing Specialist has been assigned to your inquiry and will review your specifications shortly.
+                  </p>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmit} className="space-y-6">
+                  {/* Row 1: Name & Email */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-1.5">
+                      <label className="font-['Montserrat'] font-light text-[10px] text-gray-500 uppercase block tracking-wider">
+                        Full Name
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        placeholder="John Doe"
+                        value={formData.fullName}
+                        onChange={(e) =>
+                          setFormData({ ...formData, fullName: e.target.value })
+                        }
+                        className="w-full bg-[#F9F9F9] border border-gray-200 text-sm p-3.5 focus:outline-none focus:border-[#004AAD] transition"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="font-['Montserrat'] font-light text-[10px] text-gray-500 uppercase block tracking-wider">
+                        Email Address
+                      </label>
+                      <input
+                        type="email"
+                        required
+                        placeholder="john@example.com"
+                        value={formData.email}
+                        onChange={(e) =>
+                          setFormData({ ...formData, email: e.target.value })
+                        }
+                        className="w-full bg-[#F9F9F9] border border-gray-200 text-sm p-3.5 focus:outline-none focus:border-[#004AAD] transition"
+                      />
+                    </div>
+                  </div>
+
+                  {/* Row 2: Phone & Service */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div className="space-y-1.5">
+                      <label className="font-['Montserrat'] font-light text-[10px] text-gray-500 uppercase block tracking-wider">
+                        Phone Number
+                      </label>
+                      <input
+                        type="tel"
+                        required
+                        placeholder="(555) 000-0000"
+                        value={formData.phone}
+                        onChange={(e) =>
+                          setFormData({ ...formData, phone: e.target.value })
+                        }
+                        className="w-full bg-[#F9F9F9] border border-gray-200 text-sm p-3.5 focus:outline-none focus:border-[#004AAD] transition"
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <label className="font-['Montserrat'] font-light text-[10px] text-gray-500 uppercase block tracking-wider">
+                        Service Interested In
+                      </label>
+                      <select
+                        value={formData.service}
+                        onChange={(e) =>
+                          setFormData({ ...formData, service: e.target.value })
+                        }
+                        className="w-full bg-[#F9F9F9] border border-gray-200 text-sm p-3.5 focus:outline-none focus:border-[#004AAD] transition"
+                      >
+                        <option value="Structural Frameless Glass">
+                          Structural Frameless Glass
+                        </option>
+                        <option value="Custom Glass Blocks">Custom Glass Blocks</option>
+                        <option value="Glass Stairs & Flooring">
+                          Glass Stairs &amp; Flooring
+                        </option>
+                        <option value="Frameless Shower Enclosures">
+                          Frameless Shower Enclosures
+                        </option>
+                        <option value="Bullet-Resistant Glass">
+                          Bullet-Resistant Glass
+                        </option>
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Row 3: Project Details */}
+                  <div className="space-y-1.5">
+                    <label className="font-['Montserrat'] font-light text-[10px] text-gray-500 uppercase block tracking-wider">
+                      Project Details
+                    </label>
+                    <textarea
+                      rows={4}
+                      placeholder="Tell us about the scope, timeline, and aesthetic goals..."
+                      value={formData.details}
+                      onChange={(e) =>
+                        setFormData({ ...formData, details: e.target.value })
+                      }
+                      className="w-full bg-[#F9F9F9] border border-gray-200 text-sm p-3.5 focus:outline-none focus:border-[#004AAD] transition"
+                    />
+                  </div>
+
+                  {/* Upload Box */}
+                  <div className="space-y-1.5">
+                    <label className="font-['Montserrat'] font-light text-[10px] text-gray-500 uppercase block tracking-wider">
+                      Upload Photos / Architectural Plans
+                    </label>
+                    <div className="border-2 border-dashed border-gray-300 p-6 text-center bg-[#F9F9F9] hover:bg-gray-100/80 transition cursor-pointer space-y-2">
+                      <UploadCloud className="w-8 h-8 text-[#004AAD] mx-auto" />
+                      <div className="font-['Montserrat'] text-xs text-gray-600">
+                        Drop files here or{" "}
+                        <span className="text-[#004AAD] font-semibold underline">
+                          browse
+                        </span>
+                      </div>
+                      <span className="font-['Montserrat'] text-[10px] text-gray-400 block">
+                        PDF, JPG, or PNG (Max 50MB)
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Submit Button */}
+                  <button
+                    type="submit"
+                    className="w-full py-4 bg-[#004AAD] hover:bg-[#003888] text-white font-['Jost'] font-bold text-sm tracking-wider uppercase transition shadow-md flex items-center justify-center space-x-2"
+                  >
+                    <span>Submit Project Inquiry</span>
+                    <Send className="w-4 h-4" />
+                  </button>
+                </form>
+              )}
+            </div>
+
+            {/* Right Column (4 cols): Sidebars */}
+            <div className="lg:col-span-4 space-y-6">
+              {/* Card 1: SERVICE AREA COVERAGE (Dark Navy) */}
+              <div className="bg-[#09182B] p-8 text-white space-y-6 rounded-none shadow-xl border border-blue-900/50">
+                <div className="space-y-2">
+                  <h3 className="font-['Jost'] font-bold text-lg uppercase tracking-wider text-white">
+                    SERVICE AREA COVERAGE
+                  </h3>
+                  <p className="font-['Montserrat'] font-normal text-xs text-white/70 leading-relaxed">
+                    We provide elite architectural glass services across major metropolitan hubs and coastal developments.
+                  </p>
+                </div>
+
+                <div className="space-y-3 pt-2">
+                  <div className="flex items-center space-x-3">
+                    <CheckCircle2 className="w-4 h-4 text-[#004AAD] sm:text-blue-400 shrink-0" />
+                    <span className="font-['Montserrat'] font-medium text-xs sm:text-sm text-white/90">
+                      San Francisco Bay Area
+                    </span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <CheckCircle2 className="w-4 h-4 text-[#004AAD] sm:text-blue-400 shrink-0" />
+                    <span className="font-['Montserrat'] font-medium text-xs sm:text-sm text-white/90">
+                      Greater Los Angeles &amp; OC
+                    </span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <CheckCircle2 className="w-4 h-4 text-[#004AAD] sm:text-blue-400 shrink-0" />
+                    <span className="font-['Montserrat'] font-medium text-xs sm:text-sm text-white/90">
+                      Seattle &amp; Pacific Northwest
+                    </span>
+                  </div>
+                  <div className="flex items-center space-x-3">
+                    <CheckCircle2 className="w-4 h-4 text-[#004AAD] sm:text-blue-400 shrink-0" />
+                    <span className="font-['Montserrat'] font-medium text-xs sm:text-sm text-white/90">
+                      South Florida Coastal Region
+                    </span>
+                  </div>
+                </div>
+
+                <div className="border-t border-white/10 pt-4 space-y-1">
+                  <span className="font-['Jost'] font-bold text-xs sm:text-sm text-blue-400 uppercase block">
+                    Nationwide Commercial Projects
+                  </span>
+                  <p className="font-['Montserrat'] font-normal text-xs text-white/70 leading-relaxed">
+                    For large-scale commercial developments exceeding 50,000 sq ft, we offer nationwide consultancy and installation services.
+                  </p>
+                </div>
+              </div>
+
+              {/* Card 2: EMERGENCY STRUCTURAL SUPPORT (Light Pink / Red Accent) */}
+              <div className="bg-[#FEE2E2] border-l-4 border-red-600 p-6 space-y-3 shadow-md">
+                <div className="flex items-center space-x-2 text-red-900">
+                  <AlertTriangle className="w-5 h-5 text-red-600 shrink-0" />
+                  <span className="font-['Jost'] font-bold text-sm uppercase tracking-wider">
+                    EMERGENCY STRUCTURAL SUPPORT
+                  </span>
+                </div>
+                <p className="font-['Montserrat'] font-normal text-xs text-red-800 leading-relaxed">
+                  If you have an urgent structural glass failure or security breach, our rapid response team is available 24/7.
+                </p>
+                <a
+                  href="tel:18005550911"
+                  className="font-['Jost'] font-bold text-xs sm:text-sm text-red-900 hover:underline block pt-1"
+                >
+                  Call Emergency Dispatch (800) 555-0911
+                </a>
+              </div>
             </div>
           </div>
-        </Container>
-      </Section>
-    </>
+        </div>
+      </section>
+
+      {/* SECTION 3: CONTACT INFO 4-CARD ROW (Figma Screenshot 5) */}
+      <section className="py-16 bg-[#F8F9FA] border-t border-gray-200">
+        <div className="w-full max-w-[1728px] mx-auto px-4 sm:px-8 lg:px-12">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Card 1: PHONE */}
+            <div className="bg-[#F3F3F3] border border-gray-200/80 p-8 text-center space-y-3 rounded-none shadow-sm hover:shadow-md transition">
+              <div className="w-12 h-12 rounded-full bg-white mx-auto flex items-center justify-center text-[#004AAD] shadow-sm mb-2">
+                <Phone className="w-5 h-5" />
+              </div>
+              <h4 className="font-['Jost'] font-bold text-sm text-gray-900 uppercase tracking-wider">
+                PHONE
+              </h4>
+              <div className="font-['Montserrat'] font-normal text-xs text-gray-600 space-y-0.5">
+                <p>+1 (800) 555-0198</p>
+                <p>+1 (415) 555-0123</p>
+              </div>
+            </div>
+
+            {/* Card 2: EMAIL */}
+            <div className="bg-[#F3F3F3] border border-gray-200/80 p-8 text-center space-y-3 rounded-none shadow-sm hover:shadow-md transition">
+              <div className="w-12 h-12 rounded-full bg-white mx-auto flex items-center justify-center text-[#004AAD] shadow-sm mb-2">
+                <Mail className="w-5 h-5" />
+              </div>
+              <h4 className="font-['Jost'] font-bold text-sm text-gray-900 uppercase tracking-wider">
+                EMAIL
+              </h4>
+              <div className="font-['Montserrat'] font-normal text-xs text-gray-600 space-y-0.5">
+                <p>inquiry@firstglass.com</p>
+                <p>quotes@firstglass.com</p>
+              </div>
+            </div>
+
+            {/* Card 3: BUSINESS HOURS */}
+            <div className="bg-[#F3F3F3] border border-gray-200/80 p-8 text-center space-y-3 rounded-none shadow-sm hover:shadow-md transition">
+              <div className="w-12 h-12 rounded-full bg-white mx-auto flex items-center justify-center text-[#004AAD] shadow-sm mb-2">
+                <Clock className="w-5 h-5" />
+              </div>
+              <h4 className="font-['Jost'] font-bold text-sm text-gray-900 uppercase tracking-wider">
+                BUSINESS HOURS
+              </h4>
+              <div className="font-['Montserrat'] font-normal text-xs text-gray-600 space-y-0.5">
+                <p>Mon-Fri: 8AM - 6PM</p>
+                <p>Sat: 9AM - 2PM</p>
+              </div>
+            </div>
+
+            {/* Card 4: LOCATION */}
+            <div className="bg-[#F3F3F3] border border-gray-200/80 p-8 text-center space-y-3 rounded-none shadow-sm hover:shadow-md transition">
+              <div className="w-12 h-12 rounded-full bg-white mx-auto flex items-center justify-center text-[#004AAD] shadow-sm mb-2">
+                <MapPin className="w-5 h-5" />
+              </div>
+              <h4 className="font-['Jost'] font-bold text-sm text-gray-900 uppercase tracking-wider">
+                LOCATION
+              </h4>
+              <div className="font-['Montserrat'] font-normal text-xs text-gray-600 space-y-0.5">
+                <p>1200 Precision Way</p>
+                <p>San Francisco, CA 94103</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
   );
 }
