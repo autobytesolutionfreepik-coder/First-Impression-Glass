@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { Plus, Minus } from "lucide-react";
-import { Container } from "@/components/layout/Container";
 
 const FAQS_DATA = [
   {
@@ -30,38 +29,40 @@ export function FaqsAccordionSection() {
   };
 
   return (
-    <section className="py-16 md:py-24 bg-white">
-      <Container className="max-w-4xl">
-        <h2 className="text-2xl sm:text-3xl font-extrabold text-[#0055b8] text-center tracking-tight uppercase mb-12">
+    <section className="relative w-full py-16 lg:py-24 bg-white text-gray-900 select-text overflow-hidden">
+      <div className="relative z-10 w-full max-w-[1920px] mx-auto px-4 sm:px-8">
+        {/* Title: FREQUENTLY ASKED QUESTIONS */}
+        <h2 className="font-['Jost'] font-bold text-3xl sm:text-4xl lg:text-[40px] leading-tight text-[#004AAD] tracking-wide text-center uppercase mb-10 lg:mb-12">
           FREQUENTLY ASKED QUESTIONS
         </h2>
 
-        <div className="space-y-3">
+        {/* FAQs Accordion Container (Width 1567px, Height 241px, Left 177px) */}
+        <div className="w-full lg:w-[1567px] max-w-[1567px] mx-auto min-h-[241px] space-y-4">
           {FAQS_DATA.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
               <div
                 key={index}
-                className="bg-[#F3F4F6] rounded-md overflow-hidden transition border border-gray-200/60"
+                className="bg-[#F4F4F4] hover:bg-[#EAEAEA] transition rounded-none overflow-hidden"
               >
                 <button
                   onClick={() => toggleFaq(index)}
-                  className="w-full px-6 py-4 flex items-center justify-between text-left focus:outline-none group"
+                  className="w-full px-6 sm:px-8 py-5 flex items-center justify-between text-left focus:outline-none group cursor-pointer"
                 >
-                  <span className="text-xs sm:text-sm font-bold text-[#0055b8] uppercase tracking-wide group-hover:text-[#004294] transition">
+                  <span className="font-['Jost'] font-bold text-sm sm:text-base lg:text-[18px] text-[#004AAD] uppercase tracking-wide transition">
                     {faq.question}
                   </span>
-                  <div className="text-blue-600 flex-shrink-0 ml-4">
+                  <div className="text-[#004AAD] flex-shrink-0 ml-4">
                     {isOpen ? (
-                      <Minus className="w-5 h-5 text-[#0055b8]" />
+                      <Minus className="w-6 h-6 text-[#004AAD] stroke-[2.5]" />
                     ) : (
-                      <Plus className="w-5 h-5 text-[#0055b8]" />
+                      <Plus className="w-6 h-6 text-[#004AAD] stroke-[2.5]" />
                     )}
                   </div>
                 </button>
 
                 {isOpen && (
-                  <div className="px-6 pb-5 pt-1 text-gray-700 text-sm leading-relaxed border-t border-gray-200/40">
+                  <div className="px-6 sm:px-8 pb-6 pt-2 font-['Montserrat'] font-normal text-sm sm:text-base text-gray-700 leading-relaxed border-t border-gray-200/60">
                     {faq.answer}
                   </div>
                 )}
@@ -69,7 +70,7 @@ export function FaqsAccordionSection() {
             );
           })}
         </div>
-      </Container>
+      </div>
     </section>
   );
 }
