@@ -42,11 +42,14 @@ const TIMELINE = [
   },
 ];
 
+const GLASS_SHADOW =
+  "0px 28.8px 57.6px 0px rgba(26, 43, 60, 0.04), 0px 14.4px 28.8px 0px rgba(26, 43, 60, 0.05), 0px 4.8px 14.4px 0px rgba(26, 43, 60, 0.03)";
+
 export default function AboutPage() {
   return (
-    <div className="w-full bg-white text-gray-900 select-text overflow-hidden">
+    <div className="w-full bg-white text-gray-900 select-text overflow-x-hidden">
       {/* SECTION 1: HERO BANNER (Figma Screenshot 1) */}
-      <section className="relative w-full min-h-[85vh] flex items-center justify-center py-24 bg-black text-white overflow-hidden">
+      <section className="relative w-full min-h-[80vh] flex items-center justify-center py-20 lg:py-28 bg-black text-white overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-70 filter brightness-90"
           style={{ backgroundImage: `url('/Images/contact-glass-room.png')` }}
@@ -54,8 +57,8 @@ export default function AboutPage() {
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/60" />
 
-        <div className="relative z-10 w-full max-w-[1920px] mx-auto px-6 sm:px-12 text-center space-y-6">
-          <h1 className="font-['Jost'] font-bold text-3xl sm:text-5xl lg:text-[60px] leading-tight lg:leading-[72px] tracking-wide text-white uppercase max-w-5xl mx-auto drop-shadow-lg">
+        <div className="relative z-10 w-full max-w-[1728px] mx-auto px-4 sm:px-8 lg:px-12 text-center space-y-6">
+          <h1 className="font-['Jost'] font-bold text-3xl sm:text-5xl lg:text-[56px] leading-tight lg:leading-[68px] tracking-wide text-white uppercase max-w-5xl mx-auto drop-shadow-lg">
             OVER 40 YEARS OF GLASS EXCELLENCE
           </h1>
           <p className="font-['Montserrat'] font-normal text-sm sm:text-base lg:text-[18px] leading-relaxed text-white/90 max-w-2xl mx-auto">
@@ -81,9 +84,9 @@ export default function AboutPage() {
 
       {/* SECTION 2: HERITAGE / ARTISTRY MEETS INTEGRITY (Figma Screenshot 2) */}
       <section className="py-16 lg:py-24 bg-white">
-        <div className="w-full max-w-[1920px] mx-auto px-6 sm:px-12 lg:px-[100px] flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-[64px]">
+        <div className="w-full max-w-[1728px] mx-auto px-4 sm:px-8 lg:px-12 flex flex-col lg:flex-row items-center justify-between gap-12 lg:gap-16">
           {/* Left Column: Craftsmanship Image */}
-          <div className="w-full lg:w-[650px] h-[400px] sm:h-[500px] lg:h-[580px] relative shrink-0 rounded-sm overflow-hidden shadow-2xl border border-gray-100">
+          <div className="w-full lg:w-1/2 h-[380px] sm:h-[480px] lg:h-[560px] relative shrink-0 rounded-sm overflow-hidden shadow-2xl border border-gray-100">
             <Image
               src="/Images/thick.png"
               alt="Artistry Meets Integrity - Master Glaziers at Work"
@@ -94,11 +97,11 @@ export default function AboutPage() {
           </div>
 
           {/* Right Column: Content */}
-          <div className="w-full lg:w-[750px] space-y-6 shrink-0">
-            <span className="font-['Montserrat'] font-light text-xs sm:text-base lg:text-[18px] leading-relaxed tracking-[3.6px] uppercase text-[#666666] block">
+          <div className="w-full lg:w-1/2 space-y-6">
+            <span className="font-['Montserrat'] font-light text-xs sm:text-sm lg:text-[16px] leading-relaxed tracking-[3.6px] uppercase text-[#666666] block">
               OUR HERITAGE
             </span>
-            <h2 className="font-['Jost'] font-bold text-3xl sm:text-4xl lg:text-[40px] leading-tight lg:leading-[54px] uppercase text-[#004AAD]">
+            <h2 className="font-['Jost'] font-bold text-3xl sm:text-4xl lg:text-[40px] leading-tight lg:leading-[52px] uppercase text-[#004AAD]">
               ARTISTRY MEETS INTEGRITY
             </h2>
 
@@ -143,9 +146,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* SECTION 3: THE DIFFERENCE / WHY ARCHITECTS TRUST US (Figma Screenshot 3) */}
-      <section className="py-16 lg:py-24 bg-[#F8F9FA]">
-        <div className="w-full max-w-[1920px] mx-auto px-6 sm:px-12 lg:px-[100px]">
+      {/* SECTION 3: THE DIFFERENCE / WHY ARCHITECTS TRUST US */}
+      <section className="py-16 lg:py-24 bg-[#F3F3F3]">
+        <div className="w-full max-w-[1728px] mx-auto px-4 sm:px-8 lg:px-12">
           <div className="text-center mb-12 space-y-2">
             <span className="font-['Montserrat'] font-light text-xs sm:text-base leading-relaxed tracking-[3.6px] uppercase text-[#666666] block">
               THE DIFFERENCE
@@ -155,50 +158,67 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white p-8 shadow-sm hover:shadow-xl transition border border-gray-100 flex flex-col justify-between h-[260px]">
-              <Clock className="w-6 h-6 text-[#004AAD]" />
+          {/* Fluid Cards Grid */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 xl:gap-8">
+            {/* Card 1 */}
+            <div
+              className="bg-[#F3F3F3] backdrop-blur-[19.2px] border border-black/10 flex flex-col justify-start gap-6 p-8 sm:p-10 lg:p-[49.38px] min-h-[340px] xl:min-h-[378.88px] transition hover:-translate-y-1"
+              style={{ boxShadow: GLASS_SHADOW }}
+            >
+              <Clock className="w-8 h-8 text-[#004AAD] shrink-0" />
               <div className="space-y-3">
-                <h3 className="font-['Jost'] font-bold text-base uppercase text-gray-900">
+                <h3 className="font-['Jost'] font-bold text-[22px] sm:text-[25px] leading-[32px] sm:leading-[46.15px] tracking-normal uppercase text-gray-900">
                   40+ YEARS EXPERIENCE
                 </h3>
-                <p className="font-['Montserrat'] font-normal text-xs text-gray-500 leading-relaxed">
+                <p className="font-['Inter'] font-normal text-base sm:text-[18px] leading-[24px] sm:leading-[25.9px] tracking-normal text-gray-600">
                   Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
                 </p>
               </div>
             </div>
 
-            <div className="bg-white p-8 shadow-sm hover:shadow-xl transition border border-gray-100 flex flex-col justify-between h-[260px]">
-              <ShieldCheck className="w-6 h-6 text-[#004AAD]" />
+            {/* Card 2 */}
+            <div
+              className="bg-[#F3F3F3] backdrop-blur-[19.2px] border border-black/10 flex flex-col justify-start gap-6 p-8 sm:p-10 lg:p-[49.38px] min-h-[340px] xl:min-h-[378.88px] transition hover:-translate-y-1"
+              style={{ boxShadow: GLASS_SHADOW }}
+            >
+              <ShieldCheck className="w-8 h-8 text-[#004AAD] shrink-0" />
               <div className="space-y-3">
-                <h3 className="font-['Jost'] font-bold text-base uppercase text-gray-900">
+                <h3 className="font-['Jost'] font-bold text-[22px] sm:text-[25px] leading-[32px] sm:leading-[46.15px] tracking-normal uppercase text-gray-900">
                   LICENSED & INSURED
                 </h3>
-                <p className="font-['Montserrat'] font-normal text-xs text-gray-500 leading-relaxed">
+                <p className="font-['Inter'] font-normal text-base sm:text-[18px] leading-[24px] sm:leading-[25.9px] tracking-normal text-gray-600">
                   Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
                 </p>
               </div>
             </div>
 
-            <div className="bg-white p-8 shadow-sm hover:shadow-xl transition border border-gray-100 flex flex-col justify-between h-[260px]">
-              <Palette className="w-6 h-6 text-[#004AAD]" />
+            {/* Card 3 */}
+            <div
+              className="bg-[#F3F3F3] backdrop-blur-[19.2px] border border-black/10 flex flex-col justify-start gap-6 p-8 sm:p-10 lg:p-[49.38px] min-h-[340px] xl:min-h-[378.88px] transition hover:-translate-y-1"
+              style={{ boxShadow: GLASS_SHADOW }}
+            >
+              <Palette className="w-8 h-8 text-[#004AAD] shrink-0" />
               <div className="space-y-3">
-                <h3 className="font-['Jost'] font-bold text-base uppercase text-gray-900">
+                <h3 className="font-['Jost'] font-bold text-[22px] sm:text-[25px] leading-[32px] sm:leading-[46.15px] tracking-normal uppercase text-gray-900">
                   ARTISTIC GLASS EXPERTS
                 </h3>
-                <p className="font-['Montserrat'] font-normal text-xs text-gray-500 leading-relaxed">
+                <p className="font-['Inter'] font-normal text-base sm:text-[18px] leading-[24px] sm:leading-[25.9px] tracking-normal text-gray-600">
                   Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
                 </p>
               </div>
             </div>
 
-            <div className="bg-white p-8 shadow-sm hover:shadow-xl transition border border-gray-100 flex flex-col justify-between h-[260px]">
-              <CheckCircle2 className="w-6 h-6 text-[#004AAD]" />
+            {/* Card 4 */}
+            <div
+              className="bg-[#F3F3F3] backdrop-blur-[19.2px] border border-black/10 flex flex-col justify-start gap-6 p-8 sm:p-10 lg:p-[49.38px] min-h-[340px] xl:min-h-[378.88px] transition hover:-translate-y-1"
+              style={{ boxShadow: GLASS_SHADOW }}
+            >
+              <CheckCircle2 className="w-8 h-8 text-[#004AAD] shrink-0" />
               <div className="space-y-3">
-                <h3 className="font-['Jost'] font-bold text-base uppercase text-gray-900">
+                <h3 className="font-['Jost'] font-bold text-[22px] sm:text-[25px] leading-[32px] sm:leading-[46.15px] tracking-normal uppercase text-gray-900">
                   QUALITY GUARANTEED
                 </h3>
-                <p className="font-['Montserrat'] font-normal text-xs text-gray-500 leading-relaxed">
+                <p className="font-['Inter'] font-normal text-base sm:text-[18px] leading-[24px] sm:leading-[25.9px] tracking-normal text-gray-600">
                   Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
                 </p>
               </div>
@@ -207,18 +227,18 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* SECTION 4: OUR JOURNEY TIMELINE (Figma Screenshot 4) */}
+      {/* SECTION 4: OUR JOURNEY TIMELINE */}
       <section className="py-16 lg:py-24 bg-white">
-        <div className="w-full max-w-[1920px] mx-auto px-6 sm:px-12 lg:px-[100px]">
+        <div className="w-full max-w-[1415px] mx-auto px-4 sm:px-8 lg:px-12">
           <h2 className="font-['Jost'] font-bold text-3xl sm:text-4xl lg:text-[40px] leading-tight uppercase text-[#004AAD] text-center mb-16">
             OUR JOURNEY
           </h2>
 
           <div className="relative max-w-4xl mx-auto">
-            {/* Central Vertical Line */}
-            <div className="absolute left-1/2 -translate-x-1/2 top-0 bottom-0 w-[1px] bg-gray-200 hidden md:block" />
+            {/* Continuous Vertical Line Connecting All Dots */}
+            <div className="absolute left-1/2 -translate-x-1/2 top-4 bottom-4 w-[2px] bg-gray-200 hidden md:block" />
 
-            <div className="space-y-12">
+            <div className="space-y-16">
               {TIMELINE.map((item, idx) => {
                 const isEven = idx % 2 === 0;
                 return (
@@ -228,27 +248,29 @@ export default function AboutPage() {
                       isEven ? "md:flex-row" : "md:flex-row-reverse"
                     }`}
                   >
+                    {/* Content Column */}
                     <div
-                      className={`w-full md:w-1/2 px-6 ${
+                      className={`w-full md:w-1/2 px-6 sm:px-10 ${
                         isEven ? "md:text-right" : "md:text-left"
                       } space-y-2`}
                     >
-                      <span className="font-['Jost'] font-bold text-2xl text-gray-300 block">
+                      <span className="font-['Jost'] font-medium text-4xl sm:text-[50px] leading-tight text-gray-200/90 block select-none">
                         {item.year}
                       </span>
-                      <h3 className="font-['Jost'] font-bold text-lg text-[#004AAD] uppercase">
+                      <h3 className="font-['Jost'] font-bold text-lg sm:text-xl text-[#004AAD] uppercase">
                         {item.title}
                       </h3>
-                      <p className="font-['Montserrat'] font-normal text-xs text-gray-500 max-w-xs inline-block">
+                      <p className="font-['Inter'] font-normal text-sm sm:text-base leading-[28px] sm:leading-[30.2px] text-gray-600 max-w-sm inline-block">
                         {item.desc}
                       </p>
                     </div>
 
                     {/* Timeline Node Dot */}
-                    <div className="relative z-10 my-4 md:my-0">
-                      <div className="w-4 h-4 rounded-full bg-[#004AAD] border-2 border-white shadow-md" />
+                    <div className="relative z-10 my-4 md:my-0 flex items-center justify-center shrink-0">
+                      <div className="w-4 h-4 rounded-full bg-[#004AAD] border-2 border-white shadow-md ring-4 ring-[#004AAD]/10" />
                     </div>
 
+                    {/* Empty Opposite Column for symmetry */}
                     <div className="w-full md:w-1/2 px-6 hidden md:block" />
                   </div>
                 );
@@ -258,9 +280,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* SECTION 5: OUR METHODOLOGY / PRECISION IN EVERY STEP (Figma Screenshot 5) */}
-      <section className="py-16 lg:py-24 bg-[#F8F9FA]">
-        <div className="w-full max-w-[1920px] mx-auto px-6 sm:px-12 lg:px-[100px]">
+      {/* SECTION 5: OUR METHODOLOGY / PRECISION IN EVERY STEP */}
+      <section className="py-16 lg:py-24 bg-[#F3F3F3]">
+        <div className="w-full max-w-[1728px] mx-auto px-4 sm:px-8 lg:px-12">
           <div className="text-center mb-12 space-y-2">
             <span className="font-['Montserrat'] font-light text-xs sm:text-base leading-relaxed tracking-[3.6px] uppercase text-[#666666] block">
               OUR METHODOLOGY
@@ -270,62 +292,78 @@ export default function AboutPage() {
             </h2>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            <div className="bg-white p-8 shadow-sm hover:shadow-xl transition border border-gray-100 relative overflow-hidden flex flex-col justify-between h-[250px]">
-              <span className="absolute top-4 right-6 font-serif font-bold text-4xl text-gray-200/80 select-none">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-6 xl:gap-8">
+            {/* Step 01 */}
+            <div
+              className="bg-[#F3F3F3] backdrop-blur-[19.2px] border border-black/10 flex flex-col justify-start gap-6 relative overflow-hidden p-8 sm:p-10 lg:p-[49.38px] min-h-[340px] xl:min-h-[378.88px] transition hover:-translate-y-1"
+              style={{ boxShadow: GLASS_SHADOW }}
+            >
+              <span className="absolute top-4 right-6 font-['Playfair_Display'] font-medium text-[92.6px] leading-[92.6px] tracking-normal text-black/10 select-none pointer-events-none">
                 01
               </span>
-              <MessageSquare className="w-6 h-6 text-[#004AAD]" />
+              <MessageSquare className="w-8 h-8 text-[#004AAD] shrink-0" />
               <div className="space-y-3 relative z-10">
-                <h3 className="font-['Jost'] font-bold text-base uppercase text-gray-900">
+                <h3 className="font-['Jost'] font-bold text-[22px] sm:text-[25px] leading-[32px] sm:leading-[46.15px] tracking-normal uppercase text-gray-900">
                   CONSULTATION
                 </h3>
-                <p className="font-['Montserrat'] font-normal text-xs text-gray-500 leading-relaxed">
+                <p className="font-['Inter'] font-normal text-base sm:text-[18px] leading-[24px] sm:leading-[25.9px] tracking-normal text-gray-600">
                   Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
                 </p>
               </div>
             </div>
 
-            <div className="bg-white p-8 shadow-sm hover:shadow-xl transition border border-gray-100 relative overflow-hidden flex flex-col justify-between h-[250px]">
-              <span className="absolute top-4 right-6 font-serif font-bold text-4xl text-gray-200/80 select-none">
+            {/* Step 02 */}
+            <div
+              className="bg-[#F3F3F3] backdrop-blur-[19.2px] border border-black/10 flex flex-col justify-start gap-6 relative overflow-hidden p-8 sm:p-10 lg:p-[49.38px] min-h-[340px] xl:min-h-[378.88px] transition hover:-translate-y-1"
+              style={{ boxShadow: GLASS_SHADOW }}
+            >
+              <span className="absolute top-4 right-6 font-['Playfair_Display'] font-medium text-[92.6px] leading-[92.6px] tracking-normal text-black/10 select-none pointer-events-none">
                 02
               </span>
-              <Compass className="w-6 h-6 text-[#004AAD]" />
+              <Compass className="w-8 h-8 text-[#004AAD] shrink-0" />
               <div className="space-y-3 relative z-10">
-                <h3 className="font-['Jost'] font-bold text-base uppercase text-gray-900">
+                <h3 className="font-['Jost'] font-bold text-[22px] sm:text-[25px] leading-[32px] sm:leading-[46.15px] tracking-normal uppercase text-gray-900">
                   DESIGN
                 </h3>
-                <p className="font-['Montserrat'] font-normal text-xs text-gray-500 leading-relaxed">
+                <p className="font-['Inter'] font-normal text-base sm:text-[18px] leading-[24px] sm:leading-[25.9px] tracking-normal text-gray-600">
                   Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
                 </p>
               </div>
             </div>
 
-            <div className="bg-white p-8 shadow-sm hover:shadow-xl transition border border-gray-100 relative overflow-hidden flex flex-col justify-between h-[250px]">
-              <span className="absolute top-4 right-6 font-serif font-bold text-4xl text-gray-200/80 select-none">
+            {/* Step 03 */}
+            <div
+              className="bg-[#F3F3F3] backdrop-blur-[19.2px] border border-black/10 flex flex-col justify-start gap-6 relative overflow-hidden p-8 sm:p-10 lg:p-[49.38px] min-h-[340px] xl:min-h-[378.88px] transition hover:-translate-y-1"
+              style={{ boxShadow: GLASS_SHADOW }}
+            >
+              <span className="absolute top-4 right-6 font-['Playfair_Display'] font-medium text-[92.6px] leading-[92.6px] tracking-normal text-black/10 select-none pointer-events-none">
                 03
               </span>
-              <Factory className="w-6 h-6 text-[#004AAD]" />
+              <Factory className="w-8 h-8 text-[#004AAD] shrink-0" />
               <div className="space-y-3 relative z-10">
-                <h3 className="font-['Jost'] font-bold text-base uppercase text-gray-900">
+                <h3 className="font-['Jost'] font-bold text-[22px] sm:text-[25px] leading-[32px] sm:leading-[46.15px] tracking-normal uppercase text-gray-900">
                   FABRICATION
                 </h3>
-                <p className="font-['Montserrat'] font-normal text-xs text-gray-500 leading-relaxed">
+                <p className="font-['Inter'] font-normal text-base sm:text-[18px] leading-[24px] sm:leading-[25.9px] tracking-normal text-gray-600">
                   Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
                 </p>
               </div>
             </div>
 
-            <div className="bg-white p-8 shadow-sm hover:shadow-xl transition border border-gray-100 relative overflow-hidden flex flex-col justify-between h-[250px]">
-              <span className="absolute top-4 right-6 font-serif font-bold text-4xl text-gray-200/80 select-none">
+            {/* Step 04 */}
+            <div
+              className="bg-[#F3F3F3] backdrop-blur-[19.2px] border border-black/10 flex flex-col justify-start gap-6 relative overflow-hidden p-8 sm:p-10 lg:p-[49.38px] min-h-[340px] xl:min-h-[378.88px] transition hover:-translate-y-1"
+              style={{ boxShadow: GLASS_SHADOW }}
+            >
+              <span className="absolute top-4 right-6 font-['Playfair_Display'] font-medium text-[92.6px] leading-[92.6px] tracking-normal text-black/10 select-none pointer-events-none">
                 04
               </span>
-              <Wrench className="w-6 h-6 text-[#004AAD]" />
+              <Wrench className="w-8 h-8 text-[#004AAD] shrink-0" />
               <div className="space-y-3 relative z-10">
-                <h3 className="font-['Jost'] font-bold text-base uppercase text-gray-900">
+                <h3 className="font-['Jost'] font-bold text-[22px] sm:text-[25px] leading-[32px] sm:leading-[46.15px] tracking-normal uppercase text-gray-900">
                   INSTALLATION
                 </h3>
-                <p className="font-['Montserrat'] font-normal text-xs text-gray-500 leading-relaxed">
+                <p className="font-['Inter'] font-normal text-base sm:text-[18px] leading-[24px] sm:leading-[25.9px] tracking-normal text-gray-600">
                   Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
                 </p>
               </div>
@@ -334,9 +372,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      {/* SECTION 6: AREAS WE SERVE & CALL TO ACTION (Figma Screenshot 6) */}
+      {/* SECTION 6: AREAS WE SERVE & CALL TO ACTION */}
       <section className="py-16 lg:py-24 bg-white">
-        <div className="w-full max-w-[1920px] mx-auto px-6 sm:px-12 lg:px-[100px] space-y-20">
+        <div className="w-full max-w-[1728px] mx-auto px-4 sm:px-8 lg:px-12 space-y-20">
           {/* Areas We Serve Row */}
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             {/* Left Column: Locations List */}
@@ -396,7 +434,10 @@ export default function AboutPage() {
           </div>
 
           {/* Call To Action Box */}
-          <div className="w-full max-w-5xl mx-auto bg-[#F4F4F4] p-10 sm:p-14 text-center space-y-4 rounded-sm border border-gray-200/80 shadow-sm">
+          <div
+            className="w-full max-w-[1728px] mx-auto bg-[#F3F3F3] backdrop-blur-[19.2px] border border-[#34495E1A] p-8 sm:p-14 text-center space-y-4 rounded-sm"
+            style={{ boxShadow: GLASS_SHADOW }}
+          >
             <h2 className="font-['Jost'] font-bold text-2xl sm:text-4xl uppercase text-[#004AAD]">
               LET&apos;S BUILD SOMETHING BEAUTIFUL TOGETHER
             </h2>
