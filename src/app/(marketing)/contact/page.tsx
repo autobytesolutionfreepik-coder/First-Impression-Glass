@@ -51,17 +51,23 @@ export default function ContactPage() {
         </div>
       </section>
 
-      {/* SECTION 2: FORM & SERVICE AREA SIDEBAR (Figma Screenshot 4 Bottom) */}
-      <section className="py-16 lg:py-24 bg-[#F8F9FA]">
+      {/* SECTION 2: FORM & SERVICE AREA SIDEBAR (Fixed layout gaps with natural tight spacing) */}
+      <section className="py-16 lg:py-24 bg-[#FAFAFA] border-t border-gray-200">
         <div className="w-full max-w-[1728px] mx-auto px-4 sm:px-8 lg:px-12">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* Left Column (8 cols): START YOUR CONSULTATION Form */}
-            <div className="lg:col-span-8 bg-white p-8 sm:p-12 shadow-xl border border-gray-200/80 rounded-none space-y-6">
+          <div className="flex flex-col lg:flex-row items-start justify-between gap-10 lg:gap-12">
+            {/* Left Form Card (966.53px max-width, 60px/98px padding, #FFFFFFBF bg, 1.54px border, 24.68px blur) */}
+            <div
+              className="w-full lg:max-w-[966.53px] p-6 sm:p-12 lg:p-[70px] bg-[#FFFFFFBF] border-[1.54px] border-[#1A2B3C14] backdrop-blur-[24.68px] rounded-none space-y-8"
+              style={{
+                boxShadow:
+                  "0px 18.51px 37.02px 0px rgba(26, 43, 60, 0.05), 0px 6.17px 18.51px 0px rgba(26, 43, 60, 0.03)",
+              }}
+            >
               <div className="space-y-2">
-                <h2 className="font-['Jost'] font-bold text-2xl sm:text-3xl uppercase text-gray-900">
+                <h2 className="font-['Jost'] font-bold text-3xl sm:text-[36px] uppercase tracking-tight text-[#041627]">
                   START YOUR CONSULTATION
                 </h2>
-                <p className="font-['Montserrat'] font-normal text-xs sm:text-sm text-gray-500">
+                <p className="font-['Montserrat'] font-normal text-xs sm:text-sm text-gray-500 leading-relaxed">
                   Fill out the details below and a structural glass specialist will reach out within 24 hours.
                 </p>
               </div>
@@ -80,8 +86,8 @@ export default function ContactPage() {
                 <form onSubmit={handleSubmit} className="space-y-6">
                   {/* Row 1: Name & Email */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div className="space-y-1.5">
-                      <label className="font-['Montserrat'] font-light text-[10px] text-gray-500 uppercase block tracking-wider">
+                    <div className="space-y-2">
+                      <label className="font-['Montserrat'] font-semibold text-[11px] text-gray-500 uppercase block tracking-wider">
                         Full Name
                       </label>
                       <input
@@ -92,11 +98,11 @@ export default function ContactPage() {
                         onChange={(e) =>
                           setFormData({ ...formData, fullName: e.target.value })
                         }
-                        className="w-full bg-[#F9F9F9] border border-gray-200 text-sm p-3.5 focus:outline-none focus:border-[#004AAD] transition"
+                        className="w-full bg-[#F8F9FA] border border-gray-200/80 text-sm p-4 text-gray-800 placeholder-gray-400 focus:outline-none focus:bg-white focus:border-[#004AAD] transition"
                       />
                     </div>
-                    <div className="space-y-1.5">
-                      <label className="font-['Montserrat'] font-light text-[10px] text-gray-500 uppercase block tracking-wider">
+                    <div className="space-y-2">
+                      <label className="font-['Montserrat'] font-semibold text-[11px] text-gray-500 uppercase block tracking-wider">
                         Email Address
                       </label>
                       <input
@@ -107,15 +113,15 @@ export default function ContactPage() {
                         onChange={(e) =>
                           setFormData({ ...formData, email: e.target.value })
                         }
-                        className="w-full bg-[#F9F9F9] border border-gray-200 text-sm p-3.5 focus:outline-none focus:border-[#004AAD] transition"
+                        className="w-full bg-[#F8F9FA] border border-gray-200/80 text-sm p-4 text-gray-800 placeholder-gray-400 focus:outline-none focus:bg-white focus:border-[#004AAD] transition"
                       />
                     </div>
                   </div>
 
                   {/* Row 2: Phone & Service */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-                    <div className="space-y-1.5">
-                      <label className="font-['Montserrat'] font-light text-[10px] text-gray-500 uppercase block tracking-wider">
+                    <div className="space-y-2">
+                      <label className="font-['Montserrat'] font-semibold text-[11px] text-gray-500 uppercase block tracking-wider">
                         Phone Number
                       </label>
                       <input
@@ -126,11 +132,11 @@ export default function ContactPage() {
                         onChange={(e) =>
                           setFormData({ ...formData, phone: e.target.value })
                         }
-                        className="w-full bg-[#F9F9F9] border border-gray-200 text-sm p-3.5 focus:outline-none focus:border-[#004AAD] transition"
+                        className="w-full bg-[#F8F9FA] border border-gray-200/80 text-sm p-4 text-gray-800 placeholder-gray-400 focus:outline-none focus:bg-white focus:border-[#004AAD] transition"
                       />
                     </div>
-                    <div className="space-y-1.5">
-                      <label className="font-['Montserrat'] font-light text-[10px] text-gray-500 uppercase block tracking-wider">
+                    <div className="space-y-2">
+                      <label className="font-['Montserrat'] font-semibold text-[11px] text-gray-500 uppercase block tracking-wider">
                         Service Interested In
                       </label>
                       <select
@@ -138,7 +144,7 @@ export default function ContactPage() {
                         onChange={(e) =>
                           setFormData({ ...formData, service: e.target.value })
                         }
-                        className="w-full bg-[#F9F9F9] border border-gray-200 text-sm p-3.5 focus:outline-none focus:border-[#004AAD] transition"
+                        className="w-full bg-[#F8F9FA] border border-gray-200/80 text-sm p-4 text-gray-800 focus:outline-none focus:bg-white focus:border-[#004AAD] transition cursor-pointer"
                       >
                         <option value="Structural Frameless Glass">
                           Structural Frameless Glass
@@ -158,8 +164,8 @@ export default function ContactPage() {
                   </div>
 
                   {/* Row 3: Project Details */}
-                  <div className="space-y-1.5">
-                    <label className="font-['Montserrat'] font-light text-[10px] text-gray-500 uppercase block tracking-wider">
+                  <div className="space-y-2">
+                    <label className="font-['Montserrat'] font-semibold text-[11px] text-gray-500 uppercase block tracking-wider">
                       Project Details
                     </label>
                     <textarea
@@ -169,17 +175,17 @@ export default function ContactPage() {
                       onChange={(e) =>
                         setFormData({ ...formData, details: e.target.value })
                       }
-                      className="w-full bg-[#F9F9F9] border border-gray-200 text-sm p-3.5 focus:outline-none focus:border-[#004AAD] transition"
+                      className="w-full bg-[#F8F9FA] border border-gray-200/80 text-sm p-4 text-gray-800 placeholder-gray-400 focus:outline-none focus:bg-white focus:border-[#004AAD] transition resize-none"
                     />
                   </div>
 
                   {/* Upload Box */}
-                  <div className="space-y-1.5">
-                    <label className="font-['Montserrat'] font-light text-[10px] text-gray-500 uppercase block tracking-wider">
+                  <div className="space-y-2">
+                    <label className="font-['Montserrat'] font-semibold text-[11px] text-gray-500 uppercase block tracking-wider">
                       Upload Photos / Architectural Plans
                     </label>
-                    <div className="border-2 border-dashed border-gray-300 p-6 text-center bg-[#F9F9F9] hover:bg-gray-100/80 transition cursor-pointer space-y-2">
-                      <UploadCloud className="w-8 h-8 text-[#004AAD] mx-auto" />
+                    <div className="border-2 border-dashed border-gray-300 p-8 text-center bg-[#F8F9FA] hover:bg-gray-100/80 transition cursor-pointer space-y-3">
+                      <UploadCloud className="w-8 h-8 text-gray-400 mx-auto" />
                       <div className="font-['Montserrat'] text-xs text-gray-600">
                         Drop files here or{" "}
                         <span className="text-[#004AAD] font-semibold underline">
@@ -195,79 +201,99 @@ export default function ContactPage() {
                   {/* Submit Button */}
                   <button
                     type="submit"
-                    className="w-full py-4 bg-[#004AAD] hover:bg-[#003888] text-white font-['Jost'] font-bold text-sm tracking-wider uppercase transition shadow-md flex items-center justify-center space-x-2"
+                    className="w-full py-4.5 bg-[#004AAD] hover:bg-[#003888] text-white font-['Jost'] font-bold text-sm tracking-wider uppercase transition shadow-md flex items-center justify-center space-x-2"
                   >
                     <span>Submit Project Inquiry</span>
-                    <Send className="w-4 h-4" />
+                    <span className="text-xs">▷</span>
                   </button>
                 </form>
               )}
             </div>
 
-            {/* Right Column (4 cols): Sidebars */}
-            <div className="lg:col-span-4 space-y-6">
-              {/* Card 1: SERVICE AREA COVERAGE (Dark Navy) */}
-              <div className="bg-[#09182B] p-8 text-white space-y-6 rounded-none shadow-xl border border-blue-900/50">
-                <div className="space-y-2">
-                  <h3 className="font-['Jost'] font-bold text-lg uppercase tracking-wider text-white">
+            {/* Right Column Container (662.18px max-width, tight gap spacing) */}
+            <div className="w-full lg:max-w-[662.18px] shrink-0 space-y-8">
+              {/* Right Card 1: SERVICE AREA COVERAGE (662.18px max-width, #041627 bg, tight padding) */}
+              <div
+                className="w-full p-6 sm:p-[48px] bg-[#041627] text-white space-y-8 rounded-none backdrop-blur-[24.68px]"
+                style={{
+                  boxShadow:
+                    "0px 18.51px 37.02px 0px rgba(26, 43, 60, 0.05), 0px 6.17px 18.51px 0px rgba(26, 43, 60, 0.03)",
+                }}
+              >
+                <div className="space-y-3">
+                  <h3 className="font-['Jost'] font-bold text-xl sm:text-2xl uppercase tracking-wider text-white">
                     SERVICE AREA COVERAGE
                   </h3>
-                  <p className="font-['Montserrat'] font-normal text-xs text-white/70 leading-relaxed">
+                  <p className="font-['Montserrat'] font-normal text-xs sm:text-sm text-white/70 leading-relaxed">
                     We provide elite architectural glass services across major metropolitan hubs and coastal developments.
                   </p>
                 </div>
 
-                <div className="space-y-3 pt-2">
-                  <div className="flex items-center space-x-3">
-                    <CheckCircle2 className="w-4 h-4 text-[#004AAD] sm:text-blue-400 shrink-0" />
-                    <span className="font-['Montserrat'] font-medium text-xs sm:text-sm text-white/90">
+                <div className="space-y-4 pt-2">
+                  <div className="flex items-center space-x-4">
+                    <div className="w-6 h-6 rounded-full bg-[#004AAD]/30 border border-[#004AAD] flex items-center justify-center shrink-0">
+                      <CheckCircle2 className="w-4 h-4 text-sky-400" />
+                    </div>
+                    <span className="font-['Jost'] font-medium text-sm sm:text-base text-white">
                       San Francisco Bay Area
                     </span>
                   </div>
-                  <div className="flex items-center space-x-3">
-                    <CheckCircle2 className="w-4 h-4 text-[#004AAD] sm:text-blue-400 shrink-0" />
-                    <span className="font-['Montserrat'] font-medium text-xs sm:text-sm text-white/90">
+
+                  <div className="flex items-center space-x-4">
+                    <div className="w-6 h-6 rounded-full bg-[#004AAD]/30 border border-[#004AAD] flex items-center justify-center shrink-0">
+                      <CheckCircle2 className="w-4 h-4 text-sky-400" />
+                    </div>
+                    <span className="font-['Jost'] font-medium text-sm sm:text-base text-white">
                       Greater Los Angeles &amp; OC
                     </span>
                   </div>
-                  <div className="flex items-center space-x-3">
-                    <CheckCircle2 className="w-4 h-4 text-[#004AAD] sm:text-blue-400 shrink-0" />
-                    <span className="font-['Montserrat'] font-medium text-xs sm:text-sm text-white/90">
+
+                  <div className="flex items-center space-x-4">
+                    <div className="w-6 h-6 rounded-full bg-[#004AAD]/30 border border-[#004AAD] flex items-center justify-center shrink-0">
+                      <CheckCircle2 className="w-4 h-4 text-sky-400" />
+                    </div>
+                    <span className="font-['Jost'] font-medium text-sm sm:text-base text-white">
                       Seattle &amp; Pacific Northwest
                     </span>
                   </div>
-                  <div className="flex items-center space-x-3">
-                    <CheckCircle2 className="w-4 h-4 text-[#004AAD] sm:text-blue-400 shrink-0" />
-                    <span className="font-['Montserrat'] font-medium text-xs sm:text-sm text-white/90">
+
+                  <div className="flex items-center space-x-4">
+                    <div className="w-6 h-6 rounded-full bg-[#004AAD]/30 border border-[#004AAD] flex items-center justify-center shrink-0">
+                      <CheckCircle2 className="w-4 h-4 text-sky-400" />
+                    </div>
+                    <span className="font-['Jost'] font-medium text-sm sm:text-base text-white">
                       South Florida Coastal Region
                     </span>
                   </div>
                 </div>
 
-                <div className="border-t border-white/10 pt-4 space-y-1">
-                  <span className="font-['Jost'] font-bold text-xs sm:text-sm text-blue-400 uppercase block">
+                <div className="border-t border-white/10 pt-6 space-y-2">
+                  <span className="font-['Jost'] font-bold text-sm sm:text-base text-[#38BDF8] uppercase block">
                     Nationwide Commercial Projects
                   </span>
-                  <p className="font-['Montserrat'] font-normal text-xs text-white/70 leading-relaxed">
+                  <p className="font-['Montserrat'] font-normal text-xs sm:text-sm text-white/70 leading-relaxed">
                     For large-scale commercial developments exceeding 50,000 sq ft, we offer nationwide consultancy and installation services.
                   </p>
                 </div>
               </div>
 
-              {/* Card 2: EMERGENCY STRUCTURAL SUPPORT (Light Pink / Red Accent) */}
-              <div className="bg-[#FEE2E2] border-l-4 border-red-600 p-6 space-y-3 shadow-md">
-                <div className="flex items-center space-x-2 text-red-900">
-                  <AlertTriangle className="w-5 h-5 text-red-600 shrink-0" />
-                  <span className="font-['Jost'] font-bold text-sm uppercase tracking-wider">
-                    EMERGENCY STRUCTURAL SUPPORT
-                  </span>
+              {/* Right Card 2: EMERGENCY STRUCTURAL SUPPORT (662.18px max-width, #FFDAD6 bg, 12.34px border-left) */}
+              <div className="w-full p-6 sm:p-[40px] bg-[#FFDAD6] border-l-[12.34px] border-[#BA1A1A] space-y-6">
+                <div className="flex items-start space-x-3.5 text-[#410E0B]">
+                  <AlertTriangle className="w-6 h-6 text-[#BA1A1A] shrink-0 mt-0.5" />
+                  <div className="space-y-2">
+                    <span className="font-['Jost'] font-bold text-base sm:text-lg uppercase tracking-wider block text-[#410E0B]">
+                      EMERGENCY STRUCTURAL SUPPORT
+                    </span>
+                    <p className="font-['Montserrat'] font-normal text-xs sm:text-sm text-[#410E0B]/80 leading-relaxed">
+                      If you have an urgent structural glass failure or security breach, our rapid response team is available 24/7.
+                    </p>
+                  </div>
                 </div>
-                <p className="font-['Montserrat'] font-normal text-xs text-red-800 leading-relaxed">
-                  If you have an urgent structural glass failure or security breach, our rapid response team is available 24/7.
-                </p>
+
                 <a
                   href="tel:18005550911"
-                  className="font-['Jost'] font-bold text-xs sm:text-sm text-red-900 hover:underline block pt-1"
+                  className="font-['Jost'] font-bold text-sm sm:text-base text-[#BA1A1A] hover:underline block pt-1"
                 >
                   Call Emergency Dispatch (800) 555-0911
                 </a>
