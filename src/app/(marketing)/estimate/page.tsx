@@ -1,8 +1,10 @@
 import React, { Suspense } from "react";
-import { Calculator, ShieldCheck, Award, Clock } from "lucide-react";
+import { Calculator, ShieldCheck, Clock } from "lucide-react";
 import { Container } from "@/components/layout/Container";
 import { Section } from "@/components/layout/Section";
 import { EstimateForm } from "@/components/forms/EstimateForm";
+
+export const dynamic = "force-dynamic";
 
 export const metadata = {
   title: "Free Estimate Proposal | First Impression Glass",
@@ -50,7 +52,7 @@ export default function EstimatePage() {
             <div className="lg:col-span-4 space-y-6">
               <div className="glass-card-dark rounded-2xl p-6 sm:p-8 border border-brand-champagne/40 space-y-6 shadow-2xl">
                 <h3 className="font-serif text-xl font-bold text-brand-sand border-b border-white/10 pb-3">
-                  What's Included in Your Proposal?
+                  What&apos;s Included in Your Proposal?
                 </h3>
 
                 <ul className="space-y-4 text-xs text-brand-sand/80">

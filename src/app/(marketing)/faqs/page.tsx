@@ -120,7 +120,7 @@ export default function FaqsPage() {
             <div className="lg:col-span-8 space-y-4">
               {filteredFaqs.length === 0 ? (
                 <div className="p-8 text-center glass-card rounded-2xl border border-brand-border text-brand-slate/70 text-xs">
-                  No matching questions found for "{searchQuery}". Try a different keyword or contact our support team.
+                  No matching questions found for &quot;{searchQuery}&quot;. Try a different keyword or contact our support team.
                 </div>
               ) : (
                 filteredFaqs.map((faq) => {

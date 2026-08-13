@@ -63,7 +63,7 @@ export function TestimonialSlider() {
 
             <div className="space-y-6">
               <p className="font-serif text-lg sm:text-2xl text-brand-sand italic leading-relaxed">
-                "{current.comment}"
+                &ldquo;{current.comment}&rdquo;
               </p>
 
               <div className="flex flex-col sm:flex-row sm:items-center justify-between pt-6 border-t border-white/10 gap-4">

@@ -122,7 +122,7 @@ export default function ReviewsPage() {
                     </div>
 
                     <p className="font-serif text-sm sm:text-base text-brand-slate italic leading-relaxed">
-                      "{rev.comment}"
+                      &ldquo;{rev.comment}&rdquo;
                     </p>
                   </div>
 

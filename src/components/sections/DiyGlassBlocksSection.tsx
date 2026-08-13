@@ -32,7 +32,7 @@ export function DiyGlassBlocksSection() {
             </p>
 
             <p className="text-gray-300 text-sm sm:text-base leading-relaxed">
-              Detailed guidance and support from their skilled staff help you through every step of the process. Whether you're looking to add a decorative touch or enhance privacy, these glass block windows offer versatile solutions. The durable construction of the blocks ensures long-lasting beauty and functionality. With First Impression Glass, you can achieve professional-looking results that transform your space.
+              Detailed guidance and support from their skilled staff help you through every step of the process. Whether you&apos;re looking to add a decorative touch or enhance privacy, these glass block windows offer versatile solutions. The durable construction of the blocks ensures long-lasting beauty and functionality. With First Impression Glass, you can achieve professional-looking results that transform your space.
             </p>
 
             <div className="pt-2">

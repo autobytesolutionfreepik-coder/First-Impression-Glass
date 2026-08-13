@@ -65,7 +65,7 @@ export function StairsAndThickGlassSection() {
                 </h2>
 
                 <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                  We create stunning horizontal glass solutions using fused multi-layered glass. Available in clear, bronze, grey, and starfire (low-iron, very clear glass), our textured glass ranges from 1/2" to 3/4" and can be tempered for added strength. For extra thickness, we stack 1/2" glass layers to the desired measurement. All four hues are currently available, with blue and green options potentially coming soon. Each piece is polished to a clean finish for a sleek, professional look.
+                  We create stunning horizontal glass solutions using fused multi-layered glass. Available in clear, bronze, grey, and starfire (low-iron, very clear glass), our textured glass ranges from 1/2&quot; to 3/4&quot; and can be tempered for added strength. For extra thickness, we stack 1/2&quot; glass layers to the desired measurement. All four hues are currently available, with blue and green options potentially coming soon. Each piece is polished to a clean finish for a sleek, professional look.
                 </p>
 
                 <div className="pt-2">

@@ -5,6 +5,8 @@ import { Section } from "@/components/layout/Section";
 import { BookingForm } from "@/components/forms/BookingForm";
 import { siteConfig } from "@/lib/site-config";
 
+export const dynamic = "force-dynamic";
+
 export const metadata = {
   title: "Contact & Consultation | First Impression Glass",
   description:
