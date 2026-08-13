@@ -80,7 +80,7 @@ export function TrustAndGlassBlocksSection() {
             </div>
 
             {/* Right Overlapping White Card (Width 960px, Height 419px, Shadow 0px 3px 11px rgba(0,0,0,0.25)) */}
-            <div className="w-full lg:w-[920px] bg-white p-8 sm:p-10 lg:p-12 shadow-[0px_3px_11px_rgba(0,0,0,0.25)] border border-slate-100 -mt-12 lg:mt-0 lg:-ml-28 z-10 shrink-0">
+            <div className="w-full lg:w-[920px] bg-white p-8 sm:p-10 lg:p-12 shadow-[1px_10px_41px_rgba(0,0,0,0.75)] border border-slate-100 -mt-12 lg:mt-0 lg:-ml-28 z-10 shrink-0">
               <span className="font-['Montserrat'] font-light text-xs sm:text-base lg:text-[18px] leading-relaxed lg:leading-[27px] tracking-[3.6px] uppercase text-[#666666] block mb-2">
                 PREMIER GLASS
               </span>

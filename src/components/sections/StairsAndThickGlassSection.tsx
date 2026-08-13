@@ -4,6 +4,7 @@ import React from "react";
 import Link from "next/link";
 import { Container } from "../layout/Container";
 import { Section } from "../layout/Section";
+import Image from "next/image";
 
 export function StairsAndThickGlassSection() {
   return (
@@ -57,49 +58,48 @@ export function StairsAndThickGlassSection() {
         </div>
       </div>
 
-      {/* Feature Band 3: Thick Glass matching Image 5 */}
-      <Section className="bg-white py-16 sm:py-24 relative overflow-hidden">
-        <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-            {/* Left Overlapping White Card matching Image 5 */}
-            <div className="lg:col-span-5 z-10 lg:order-1">
-              <div className="bg-white p-8 sm:p-10 rounded-xs shadow-2xl border border-slate-100 space-y-4">
-                <span className="text-xs font-mono tracking-[0.2em] text-slate-500 uppercase font-medium block">
-                  INNOVATIVE MULTI-LAYERED GLASS
-                </span>
+      {/* Feature Band 3: Thick Glass (100% Exact Figma Specs with 95px left space, 960px card, 918px image) */}
+      <section className="relative py-12 md:py-20 bg-white overflow-hidden w-full select-text">
+        <div className="w-full max-w-[1920px] mx-auto">
+          <div className="flex flex-col lg:flex-row items-center justify-between relative w-full lg:pl-[95px]">
+            {/* Left Overlapping White Card (Width 960px, Height 419px, Left 95px, Overlap 53px) */}
+            <div className="w-full lg:w-[820px] max-w-[960px] lg:min-h-[419px] bg-white p-8 sm:p-10 lg:p-12 shadow-[10px_10px_41px_rgba(0,0,0,0.75)] border border-slate-100 mb-6 lg:mb-0 lg:-mr-[53px] z-10 shrink-0 flex flex-col justify-center">
+              <span className="font-['Montserrat'] font-light text-xs sm:text-base lg:text-[18px] leading-relaxed lg:leading-[27px] tracking-[3.6px] uppercase text-[#666666] block mb-2">
+                INNOVATIVE MULTI-LAYERED GLASS
+              </span>
 
-                <h2 className="text-3xl sm:text-4xl font-extrabold text-[#004AAD] tracking-tight uppercase">
-                  THICK GLASS
-                </h2>
+              <h2 className="font-['Jost'] font-bold text-3xl sm:text-4xl lg:text-[40px] leading-tight lg:leading-[54px] tracking-normal uppercase text-[#004AAD] mb-4">
+                THICK GLASS
+              </h2>
 
-                <p className="text-xs text-slate-600 leading-relaxed font-normal">
-                  We create stunning horizontal glass solutions using fused multi-layered glass. Available in clear, bronze, grey, and starfire (low-iron, very clear glass), our textured glass ranges from 1/2&quot; to 3/4&quot; and can be tempered for added strength. For extra thickness, we stack 1/2&quot; glass layers to the desired measurement. All four hues are currently available, with blue and green options potentially coming soon. Each piece is polished to a clean finish for a sleek, professional look.
-                </p>
+              <p className="font-['Montserrat'] font-light text-sm sm:text-base lg:text-[18px] leading-relaxed lg:leading-[27px] tracking-normal text-[#555555] mb-6 max-w-4xl">
+                We create stunning horizontal glass solutions using fused multi-layered glass. Available in clear, bronze, grey, and starfire (low-iron, very clear glass), our textured glass ranges from 1/2&quot; to 3/4&quot; and can be tempered for added strength. For extra thickness, we stack 1/2&quot; glass layers to the desired measurement. All four hues are currently available, with blue and green options potentially coming soon. Each piece is polished to a clean finish for a sleek, professional look.
+              </p>
 
-                <div className="pt-2">
-                  <Link
-                    href="/contact"
-                    className="inline-block px-8 py-3 bg-[#004AAD] hover:bg-[#003A88] text-white font-semibold text-xs tracking-wider uppercase transition rounded-xs shadow-md"
-                  >
-                    Contact Us
-                  </Link>
-                </div>
+              <div>
+                <Link
+                  href="/contact"
+                  className="inline-block px-8 py-3.5 bg-[#004AAD] hover:bg-[#003888] text-white font-['Jost'] font-bold text-xs sm:text-sm tracking-wider uppercase transition shadow-md"
+                >
+                  Contact Us
+                </Link>
               </div>
             </div>
 
-            {/* Right Multi-Layered Stacked Thick Glass Image matching Image 5 */}
-            <div className="lg:col-span-7 lg:order-2 lg:-ml-16">
-              <div className="relative aspect-[4/3] rounded-xs overflow-hidden shadow-2xl border border-slate-200">
-                <img
-                  src="https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80"
-                  alt="Innovative Multi-layered Stacked Thick Glass"
-                  className="w-full h-full object-cover"
-                />
-              </div>
+            {/* Right Image: Stacked Thick Glass (Width 918px, Height 560px, Right Edge at 1920px) */}
+            <div className="w-full lg:w-[938px] max-w-[938px] h-[350px] sm:h-[450px] lg:h-[560px] shrink-0 relative overflow-hidden shadow-lg border border-slate-200/80">
+              <Image
+                src="/Images/thick.png"
+                alt="Innovative Multi-layered Stacked Thick Glass"
+                fill
+                className="object-cover object-center"
+                sizes="(max-width: 1024px) 100vw, 918px"
+                priority
+              />
             </div>
           </div>
-        </Container>
-      </Section>
+        </div>
+      </section>
     </>
   );
 }
