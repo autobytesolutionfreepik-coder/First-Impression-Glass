@@ -8,7 +8,7 @@ import { ChevronLeft, ChevronRight, MessageCircle, Phone } from "lucide-react";
 const HERO_SLIDES = [
   {
     id: 1,
-    image: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2000&q=80",
+    image: "/Images/Hero-image.png",
     badge: "SEVES GLASS BLOCK DISTRIBUTOR",
     title: "COMMERCIAL AND RESIDENTIAL GLASS BLOCK SOLUTIONS",
     subtitle: "RESIDENTIAL GLASS BLOCKS WORK · RED OAK, TX",
@@ -17,7 +17,7 @@ const HERO_SLIDES = [
   },
   {
     id: 2,
-    image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2000&q=80",
+    image: "/Images/Hero-image-1.png",
     badge: "SEVES GLASS BLOCK DISTRIBUTOR",
     title: "CUSTOM ARCHITECTURAL GLASS BLOCK WINDOWS",
     subtitle: "COMMERCIAL GLASS INSTALLATIONS · DALLAS, TX",
@@ -26,7 +26,7 @@ const HERO_SLIDES = [
   },
   {
     id: 3,
-    image: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=2000&q=80",
+    image: "/Images/Hero-image-2.png",
     badge: "SEVES GLASS BLOCK DISTRIBUTOR",
     title: "BESPOKE GLASS BLOCK SHOWER & PARTITION WALLS",
     subtitle: "CUSTOM RESIDENTIAL GLAZING · AUSTIN, TX",
@@ -35,7 +35,7 @@ const HERO_SLIDES = [
   },
   {
     id: 4,
-    image: "https://images.unsplash.com/photo-1600566753376-12c8ab7fb75b?auto=format&fit=crop&w=2000&q=80",
+    image: "/Images/Hero-image-3.png",
     badge: "SEVES GLASS BLOCK DISTRIBUTOR",
     title: "PREMIUM STRUCTURAL GLASS BLOCK INSTALLATIONS",
     subtitle: "LUXURY ARCHITECTURAL GLAZING · HOUSTON, TX",
@@ -46,6 +46,14 @@ const HERO_SLIDES = [
 
 export function HeroSliderSection() {
   const [currentSlide, setCurrentSlide] = useState(0);
+
+  // Preload all slider images so there is zero delay/lag when switching slides
+  useEffect(() => {
+    HERO_SLIDES.forEach((slide) => {
+      const img = new Image();
+      img.src = slide.image;
+    });
+  }, []);
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -66,23 +74,21 @@ export function HeroSliderSection() {
 
   return (
     <section className="relative w-full h-[85vh] min-h-[620px] max-h-[880px] bg-black text-white overflow-hidden select-text">
-      {/* Background Clean Slider Images */}
-      <AnimatePresence mode="wait">
+      {/* Background Clean Slider Images (Smooth Cross-Fade without black screen gap) */}
+      <AnimatePresence initial={false}>
         <motion.div
           key={active.id}
-          initial={{ opacity: 0, scale: 1.04 }}
-          animate={{ opacity: 1, scale: 1 }}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          transition={{ duration: 0.8, ease: "easeOut" }}
+          transition={{ duration: 0.6, ease: "easeInOut" }}
           className="absolute inset-0 z-0"
         >
           <img
             src={active.image}
             alt={active.title}
-            className="w-full h-full object-cover filter brightness-[0.65]"
+            className="w-full h-full object-cover"
           />
-          {/* Subtle gradient overlay to enhance text readability */}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/35 to-black/50" />
         </motion.div>
       </AnimatePresence>
 
@@ -93,33 +99,33 @@ export function HeroSliderSection() {
         </div>
       </div>
 
-      {/* Center Real HTML Selectable Content */}
+      {/* Center Real HTML Selectable Content (Synchronized fade with background image) */}
       <div className="relative z-10 w-full h-full flex flex-col items-center justify-center text-center px-4 sm:px-8 max-w-6xl mx-auto space-y-6">
         <motion.h1
           key={`title-${active.id}`}
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.1 }}
-          className="font-['Jost'] text-3xl sm:text-5xl lg:text-[67px] font-bold tracking-normal text-white uppercase leading-tight sm:leading-[75px] max-w-5xl text-center drop-shadow-lg select-text"
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="font-['Jost'] text-3xl sm:text-5xl lg:text-[67px] font-bold tracking-normal text-white uppercase leading-tight sm:leading-[75px] max-w-[1176px] text-center drop-shadow-[-1px_0px_18px_rgba(0,0,0,1)] [text-shadow:-1px_0px_1px_rgba(0,0,0,1)] select-text"
         >
           {active.title}
         </motion.h1>
 
         <motion.p
           key={`sub-${active.id}`}
-          initial={{ opacity: 0, y: 15 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="font-['Jost'] text-sm sm:text-xl lg:text-[24px] font-medium tracking-normal text-white/95 uppercase leading-normal sm:leading-[36px] max-w-3xl text-center drop-shadow select-text"
+          transition={{ duration: 0.5, ease: "easeOut" }}
+          className="font-['Jost'] text-sm sm:text-xl lg:text-[24px] font-medium tracking-normal text-white uppercase leading-normal sm:leading-[36px] max-w-[570px] text-center drop-shadow-[0px_0px_18px_rgba(0,0,0,1)] [text-shadow:0px_0px_2.1px_rgba(0,0,0,1)] select-text"
         >
           {active.subtitle}
         </motion.p>
 
         <motion.div
           key={`btn-${active.id}`}
-          initial={{ opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 8 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
+          transition={{ duration: 0.5, ease: "easeOut" }}
           className="pt-3"
         >
           <Link
