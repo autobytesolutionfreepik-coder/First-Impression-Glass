@@ -7,7 +7,7 @@ import Link from "next/link";
 export function GlassBlocksForWindowsSection() {
   return (
     <section className="relative py-12 md:py-20 bg-white overflow-hidden w-full">
-      <div className="w-full max-w-[1536px] mx-auto flex flex-col lg:flex-row items-center justify-between">
+      <div className="w-full max-w-[1936px] mx-auto flex flex-col lg:flex-row items-center justify-between">
         
         {/* Left Side: Large Image pinned flush to left screen edge */}
         <div className="relative w-full lg:w-[58%] h-[380px] sm:h-[480px] lg:h-[540px] flex-shrink-0 shadow-lg">
