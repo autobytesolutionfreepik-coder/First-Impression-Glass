@@ -60,18 +60,24 @@ const PATTERNS = [
 
 
 const BLOCK_SIZES = [
-  { id: "8x8", label: "8×8", val: 8 },
-  { id: "6x6", label: "6×6", val: 6 },
-  { id: "4x8", label: "4×8", val: 4 },
-  { id: "12x12", label: "12×12", val: 12 },
+  { id: "8x8", label: "8×8", val: 8, defaultW: 48, defaultH: 48 },
+  { id: "6x6", label: "6×6", val: 6, defaultW: 36, defaultH: 36 },
+  { id: "4x8", label: "4×8", val: 4, defaultW: 32, defaultH: 48 },
+  { id: "12x12", label: "12×12", val: 12, defaultW: 48, defaultH: 48 },
 ];
 
 export function ConfiguratorSection() {
   const [selectedStyleObj, setSelectedStyleObj] = useState(PATTERNS[0]);
-  const [selectedSize, setSelectedSize] = useState(BLOCK_SIZES[1]); // default 6x6 matching Image 3
-  const [width, setWidth] = useState(48);
-  const [height, setHeight] = useState(72);
+  const [selectedSize, setSelectedSize] = useState(BLOCK_SIZES[1]); // default 6x6
+  const [width, setWidth] = useState(36);
+  const [height, setHeight] = useState(36);
   const [viewMode, setViewMode] = useState<"real" | "3d" | "room">("real");
+
+  const handleSelectSize = (size: typeof BLOCK_SIZES[number]) => {
+    setSelectedSize(size);
+    setWidth(size.defaultW);
+    setHeight(size.defaultH);
+  };
 
   const cols = useMemo(() => Math.max(1, Math.floor(width / selectedSize.val)), [width, selectedSize]);
   const rows = useMemo(() => Math.max(1, Math.floor(height / selectedSize.val)), [height, selectedSize]);
@@ -140,7 +146,7 @@ export function ConfiguratorSection() {
                   return (
                     <button
                       key={size.id}
-                      onClick={() => setSelectedSize(size)}
+                      onClick={() => handleSelectSize(size)}
                       className={`px-5 py-2.5 rounded-xs font-['Jost'] font-bold text-xs transition border ${
                         isSelected
                           ? "bg-[#004AAD] text-white border-[#004AAD] shadow-md"
@@ -304,7 +310,7 @@ export function ConfiguratorSection() {
                   <span className="font-['Montserrat'] text-xs text-slate-600 font-normal">
                     {viewMode === "room" ? "Architectural Office Installation: " : "Realistic Wall Preview: "}
                     <strong className="text-slate-900 font-bold font-['Jost'] text-sm">
-                      {cols}×{rows} Grid Configuration
+                      {cols}×{rows} Grid Configuration ({width}"×{height}" Wall • {selectedSize.label} Blocks)
                     </strong>
                   </span>
                 </div>

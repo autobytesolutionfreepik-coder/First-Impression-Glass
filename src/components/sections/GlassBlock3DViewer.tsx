@@ -14,13 +14,13 @@ interface GlassBlock3DViewerProps {
   blockHeightInch?: number;
 }
 
-const STYLE_COLOR_MAP: Record<string, { color: number; roughness: number; transmission: number }> = {
-  "Wave Clear": { color: 0xe6f2ff, roughness: 0.15, transmission: 0.92 },
-  "Diamond Cut": { color: 0xd9ebff, roughness: 0.25, transmission: 0.88 },
-  "Ice Frosted": { color: 0xf0f8ff, roughness: 0.45, transmission: 0.75 },
-  "Cobalt Wave": { color: 0x004aad, roughness: 0.2, transmission: 0.85 },
-  "Emerald Ice": { color: 0x00a86b, roughness: 0.3, transmission: 0.8 },
-  "Bronze Diamond": { color: 0x8b5a2b, roughness: 0.25, transmission: 0.82 },
+const STYLE_COLOR_MAP: Record<string, { color: number; edgeColor: number; roughness: number; transmission: number }> = {
+  "Wave Clear": { color: 0xffffff, edgeColor: 0xe0f2fe, roughness: 0.1, transmission: 0.95 },
+  "Cobalt Wave": { color: 0xffffff, edgeColor: 0x1d4ed8, roughness: 0.12, transmission: 0.92 },
+  "Diamond Cut": { color: 0xffffff, edgeColor: 0xe0f2fe, roughness: 0.15, transmission: 0.92 },
+  "Ice Frosted": { color: 0xffffff, edgeColor: 0xf1f5f9, roughness: 0.35, transmission: 0.85 },
+  "Emerald Ice": { color: 0xffffff, edgeColor: 0x059669, roughness: 0.15, transmission: 0.90 },
+  "Bronze Diamond": { color: 0xffffff, edgeColor: 0xb45309, roughness: 0.15, transmission: 0.90 },
 };
 
 export function GlassBlock3DViewer({
@@ -41,11 +41,11 @@ export function GlassBlock3DViewer({
 
     // 1. Scene setup
     const scene = new THREE.Scene();
-    scene.background = new THREE.Color(0xd8d8d8);
+    scene.background = new THREE.Color(0xf1f5f9);
 
     // 2. Camera setup
     const camera = new THREE.PerspectiveCamera(45, width / height, 0.1, 1000);
-    camera.position.set(0, 0, Math.max(cols, rows) * 2.5 + 4);
+    camera.position.set(0, 0, Math.max(cols, rows) * 2.2 + 3.5);
 
     // 3. Renderer setup
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
@@ -61,19 +61,19 @@ export function GlassBlock3DViewer({
     container.appendChild(renderer.domElement);
 
     // 4. Lighting
-    const ambientLight = new THREE.AmbientLight(0xffffff, 1.2);
+    const ambientLight = new THREE.AmbientLight(0xffffff, 1.4);
     scene.add(ambientLight);
 
-    const dirLight1 = new THREE.DirectionalLight(0xffffff, 2.0);
-    dirLight1.position.set(10, 15, 10);
+    const dirLight1 = new THREE.DirectionalLight(0xffffff, 1.8);
+    dirLight1.position.set(10, 15, 12);
     dirLight1.castShadow = true;
     scene.add(dirLight1);
 
-    const dirLight2 = new THREE.DirectionalLight(0x004aad, 0.8);
+    const dirLight2 = new THREE.DirectionalLight(0xffffff, 0.6);
     dirLight2.position.set(-10, -10, -10);
     scene.add(dirLight2);
 
-    const pointLight = new THREE.PointLight(0xffffff, 1.5, 50);
+    const pointLight = new THREE.PointLight(0xffffff, 1.2, 50);
     pointLight.position.set(0, 0, 10);
     scene.add(pointLight);
 
@@ -94,8 +94,8 @@ export function GlassBlock3DViewer({
 
     const blockWidth = 1.0;
     const blockHeight = 1.0;
-    const blockDepth = 0.4;
-    const mortarGap = 0.08;
+    const blockDepth = 0.35;
+    const mortarGap = 0.04;
 
     const blockGeometry = new THREE.BoxGeometry(blockWidth, blockHeight, blockDepth);
 
@@ -115,51 +115,73 @@ export function GlassBlock3DViewer({
     glassTexture.wrapS = THREE.ClampToEdgeWrapping;
     glassTexture.wrapT = THREE.ClampToEdgeWrapping;
 
-    // Mortar Frame Outer Border - ALWAYS CRISP PURE WHITE
+    // Mortar Frame Outer Border
     const totalW = cols * (blockWidth + mortarGap);
     const totalH = rows * (blockHeight + mortarGap);
 
-    const frameGeometry = new THREE.BoxGeometry(totalW + 0.25, totalH + 0.25, blockDepth + 0.08);
+    const frameGeometry = new THREE.BoxGeometry(totalW + 0.15, totalH + 0.15, blockDepth + 0.04);
     const frameMaterial = new THREE.MeshStandardMaterial({
       color: 0xffffff,
-      roughness: 0.15,
+      roughness: 0.2,
       metalness: 0.05,
     });
     const frameMesh = new THREE.Mesh(frameGeometry, frameMaterial);
-    frameMesh.position.set(0, 0, -0.05);
+    frameMesh.position.set(0, 0, -0.03);
     wallGroup.add(frameMesh);
 
-    // Mortar Backing Grid - Pure White Mortar Joints
-    const mortarBackingGeometry = new THREE.BoxGeometry(totalW, totalH, blockDepth - 0.05);
+    // Mortar Backing Grid - Crisp White Mortar Joints
+    const mortarBackingGeometry = new THREE.BoxGeometry(totalW, totalH, blockDepth - 0.06);
     const mortarBackingMaterial = new THREE.MeshStandardMaterial({
-      color: 0xf3f4f6,
-      roughness: 0.4,
+      color: 0xf8fafc,
+      roughness: 0.3,
     });
     const mortarBackingMesh = new THREE.Mesh(mortarBackingGeometry, mortarBackingMaterial);
     mortarBackingMesh.position.set(0, 0, -0.02);
     wallGroup.add(mortarBackingMesh);
 
-    // Physical Glass Material - Transparent Glass Blocks
-    const glassMaterial = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(styleConfig.color),
+    // Glass Materials: Front/Back use mapped glass texture, Sides use clean translucent edge
+    const glassFrontMaterial = new THREE.MeshPhysicalMaterial({
+      color: 0xffffff,
       map: glassTexture,
-      transmission: 0.85,
-      opacity: 0.9,
+      transmission: styleConfig.transmission,
+      opacity: 0.95,
       transparent: true,
       roughness: styleConfig.roughness,
-      ior: 1.5,
+      ior: 1.52,
       reflectivity: 0.9,
       clearcoat: 1.0,
       clearcoatRoughness: 0.1,
-      thickness: 0.4,
+      thickness: 0.3,
     });
+
+    const glassSideMaterial = new THREE.MeshPhysicalMaterial({
+      color: styleConfig.edgeColor,
+      transmission: styleConfig.transmission * 0.9,
+      opacity: 0.9,
+      transparent: true,
+      roughness: 0.2,
+      ior: 1.52,
+      reflectivity: 0.8,
+      clearcoat: 0.8,
+      thickness: 0.3,
+    });
+
+    // BoxGeometry materials array: [Right, Left, Top, Bottom, Front, Back]
+    const blockMaterials = [
+      glassSideMaterial,
+      glassSideMaterial,
+      glassSideMaterial,
+      glassSideMaterial,
+      glassFrontMaterial,
+      glassFrontMaterial,
+    ];
 
     const startX = -((cols - 1) * (blockWidth + mortarGap)) / 2;
     const startY = -((rows - 1) * (blockHeight + mortarGap)) / 2;
 
     for (let r = 0; r < rows; r++) {
       for (let c = 0; c < cols; c++) {
-        const blockMesh = new THREE.Mesh(blockGeometry, glassMaterial);
+        const blockMesh = new THREE.Mesh(blockGeometry, blockMaterials);
         blockMesh.position.set(
           startX + c * (blockWidth + mortarGap),
           startY + r * (blockHeight + mortarGap),
@@ -202,8 +224,11 @@ export function GlassBlock3DViewer({
       renderer.dispose();
       blockGeometry.dispose();
       frameGeometry.dispose();
-      glassMaterial.dispose();
+      mortarBackingGeometry.dispose();
+      glassFrontMaterial.dispose();
+      glassSideMaterial.dispose();
       frameMaterial.dispose();
+      mortarBackingMaterial.dispose();
     };
   }, [cols, rows, selectedStyle, isRotating]);
 
