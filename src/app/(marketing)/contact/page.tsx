@@ -170,7 +170,7 @@ export default function ContactPage() {
                     </label>
                     <textarea
                       rows={4}
-                      placeholder="Tell us about the scope, timeline, and aesthetic goals..."
+                      placeholder="Enter your description"
                       value={formData.details}
                       onChange={(e) =>
                         setFormData({ ...formData, details: e.target.value })
