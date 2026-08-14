@@ -95,7 +95,7 @@ export function GlassBlock3DViewer({
     const blockWidth = 1.0;
     const blockHeight = 1.0;
     const blockDepth = 0.35;
-    const mortarGap = 0.04;
+    const mortarGap = 0.02;
 
     const blockGeometry = new THREE.BoxGeometry(blockWidth, blockHeight, blockDepth);
 
@@ -114,12 +114,16 @@ export function GlassBlock3DViewer({
     const glassTexture = textureLoader.load(texturePath);
     glassTexture.wrapS = THREE.ClampToEdgeWrapping;
     glassTexture.wrapT = THREE.ClampToEdgeWrapping;
+    
+    // Zoom/Crop texture center to remove white border margins so glass fills 100% of box face edge-to-edge
+    glassTexture.repeat.set(1.36, 1.36);
+    glassTexture.offset.set(-0.18, -0.18);
 
-    // Mortar Frame Outer Border
+    // Mortar Outer Perimeter Frame
     const totalW = cols * (blockWidth + mortarGap);
     const totalH = rows * (blockHeight + mortarGap);
 
-    const frameGeometry = new THREE.BoxGeometry(totalW + 0.15, totalH + 0.15, blockDepth + 0.04);
+    const frameGeometry = new THREE.BoxGeometry(totalW + 0.12, totalH + 0.12, blockDepth + 0.04);
     const frameMaterial = new THREE.MeshStandardMaterial({
       color: 0xffffff,
       roughness: 0.2,
@@ -129,17 +133,7 @@ export function GlassBlock3DViewer({
     frameMesh.position.set(0, 0, -0.03);
     wallGroup.add(frameMesh);
 
-    // Mortar Backing Grid - Crisp White Mortar Joints
-    const mortarBackingGeometry = new THREE.BoxGeometry(totalW, totalH, blockDepth - 0.06);
-    const mortarBackingMaterial = new THREE.MeshStandardMaterial({
-      color: 0xf8fafc,
-      roughness: 0.3,
-    });
-    const mortarBackingMesh = new THREE.Mesh(mortarBackingGeometry, mortarBackingMaterial);
-    mortarBackingMesh.position.set(0, 0, -0.02);
-    wallGroup.add(mortarBackingMesh);
-
-    // Glass Materials: Front/Back use mapped glass texture, Sides use clean translucent edge
+    // Glass Materials: Front/Back use cropped glass texture, Sides use clean translucent glass
     const glassFrontMaterial = new THREE.MeshPhysicalMaterial({
       color: 0xffffff,
       map: glassTexture,
@@ -155,14 +149,14 @@ export function GlassBlock3DViewer({
     });
 
     const glassSideMaterial = new THREE.MeshPhysicalMaterial({
-      color: styleConfig.edgeColor,
-      transmission: styleConfig.transmission * 0.9,
+      color: 0xffffff,
+      transmission: styleConfig.transmission * 0.95,
       opacity: 0.9,
       transparent: true,
-      roughness: 0.2,
+      roughness: 0.15,
       ior: 1.52,
-      reflectivity: 0.8,
-      clearcoat: 0.8,
+      reflectivity: 0.85,
+      clearcoat: 0.9,
       thickness: 0.3,
     });
 
@@ -224,11 +218,9 @@ export function GlassBlock3DViewer({
       renderer.dispose();
       blockGeometry.dispose();
       frameGeometry.dispose();
-      mortarBackingGeometry.dispose();
       glassFrontMaterial.dispose();
       glassSideMaterial.dispose();
       frameMaterial.dispose();
-      mortarBackingMaterial.dispose();
     };
   }, [cols, rows, selectedStyle, isRotating]);
 
