@@ -4,13 +4,60 @@ import React, { useState, useMemo } from "react";
 import Link from "next/link";
 import { Section } from "../layout/Section";
 import { Container } from "../layout/Container";
-import { siteConfig } from "@/lib/site-config";
+import { GlassBlock3DViewer } from "./GlassBlock3DViewer";
+import { Camera, Box, Building2 } from "lucide-react";
 
 const PATTERNS = [
-  { id: "wave", name: "Wave Clear", preview: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=300&q=80" },
-  { id: "diamond", name: "Diamond Cut", preview: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=300&q=80" },
-  { id: "frosted", name: "Ice Frosted", preview: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=300&q=80" },
+  {
+    id: "wave-clear",
+    name: "Wave Clear",
+    preview: "/images/configurator/block_wave_clear.png",
+    studioRender: "/images/configurator/wave_clear.png",
+    roomRender: "/images/configurator/room_wave_clear.png",
+    colorTag: "#E2F1FF",
+  },
+  {
+    id: "cobalt-wave",
+    name: "Cobalt Wave",
+    preview: "/images/configurator/block_cobalt_wave.png",
+    studioRender: "/images/configurator/cobalt_blue.png",
+    roomRender: "/images/configurator/room_cobalt_wave.png",
+    colorTag: "#004AAD",
+  },
+  {
+    id: "diamond-cut",
+    name: "Diamond Cut",
+    preview: "/images/configurator/block_diamond_cut.png",
+    studioRender: "/images/configurator/studio_diamond_cut.png",
+    roomRender: "/images/configurator/room_wave_clear.png",
+    colorTag: "#D9EBFF",
+  },
+  {
+    id: "ice-frosted",
+    name: "Ice Frosted",
+    preview: "/images/configurator/block_ice_frosted.png",
+    studioRender: "/images/configurator/wave_clear.png",
+    roomRender: "/images/configurator/room_wave_clear.png",
+    colorTag: "#F0F8FF",
+  },
+  {
+    id: "emerald-ice",
+    name: "Emerald Ice",
+    preview: "/images/configurator/block_emerald_ice.png",
+    studioRender: "/images/configurator/studio_emerald_ice.png",
+    roomRender: "/images/configurator/room_cobalt_wave.png",
+    colorTag: "#00A86B",
+  },
+  {
+    id: "bronze-diamond",
+    name: "Bronze Diamond",
+    preview: "/images/configurator/block_bronze_diamond.png",
+    studioRender: "/images/configurator/studio_bronze_diamond.png",
+    roomRender: "/images/configurator/room_wave_clear.png",
+    colorTag: "#8B5A2B",
+  },
 ];
+
 
 const BLOCK_SIZES = [
   { id: "8x8", label: "8×8", val: 8 },
@@ -20,10 +67,11 @@ const BLOCK_SIZES = [
 ];
 
 export function ConfiguratorSection() {
-  const [selectedStyle, setSelectedStyle] = useState(PATTERNS[0].name);
+  const [selectedStyleObj, setSelectedStyleObj] = useState(PATTERNS[0]);
   const [selectedSize, setSelectedSize] = useState(BLOCK_SIZES[1]); // default 6x6 matching Image 3
   const [width, setWidth] = useState(48);
   const [height, setHeight] = useState(72);
+  const [viewMode, setViewMode] = useState<"real" | "3d" | "room">("real");
 
   const cols = useMemo(() => Math.max(1, Math.floor(width / selectedSize.val)), [width, selectedSize]);
   const rows = useMemo(() => Math.max(1, Math.floor(height / selectedSize.val)), [height, selectedSize]);
@@ -35,40 +83,44 @@ export function ConfiguratorSection() {
           {/* Left Controls Column */}
           <div className="lg:col-span-6 space-y-6">
             <div>
-              <h2 className="text-2xl sm:text-3xl font-extrabold text-[#004AAD] tracking-tight uppercase">
+              <h2 className="font-['Jost'] font-bold text-2xl sm:text-3xl text-[#004AAD] tracking-tight uppercase">
                 DESIGN YOUR PERFECT GLASS BLOCK LAYOUT
               </h2>
-              <p className="text-xs sm:text-sm text-slate-500 mt-2">
-                Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+              <p className="font-['Montserrat'] text-xs sm:text-sm text-slate-500 mt-2 leading-relaxed">
+                Select your architectural block pattern, color, and wall dimensions to generate a studio render, interactive 3D model, or full room preview in real time.
               </p>
             </div>
 
-            {/* Glass Block Style */}
+            {/* Glass Block Style Grid */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-700 tracking-wider uppercase block">
+              <label className="font-['Jost'] font-bold text-xs text-slate-700 tracking-wider uppercase block">
                 GLASS BLOCK STYLE
               </label>
               <div className="grid grid-cols-3 gap-3">
                 {PATTERNS.map((pattern) => {
-                  const isSelected = selectedStyle === pattern.name;
+                  const isSelected = selectedStyleObj.name === pattern.name;
                   return (
                     <button
                       key={pattern.id}
-                      onClick={() => setSelectedStyle(pattern.name)}
-                      className={`p-2 bg-white rounded-md border text-center transition ${
+                      onClick={() => setSelectedStyleObj(pattern)}
+                      className={`p-2.5 bg-white rounded-md border text-center transition flex flex-col items-center ${
                         isSelected
-                          ? "border-[#004AAD] ring-2 ring-[#004AAD]/30 shadow-md"
+                          ? "border-[#004AAD] ring-2 ring-[#004AAD]/30 shadow-md translate-y-[-1px]"
                           : "border-slate-200 hover:border-slate-400"
                       }`}
                     >
-                      <div className="aspect-square rounded overflow-hidden mb-1.5 bg-slate-100">
+                      <div className="w-full aspect-square rounded overflow-hidden mb-2 bg-slate-50 relative group p-1 border border-slate-100 flex items-center justify-center">
                         <img
                           src={pattern.preview}
                           alt={pattern.name}
-                          className="w-full h-full object-cover"
+                          className="w-full h-full object-contain group-hover:scale-105 transition"
+                        />
+                        <div
+                          className="absolute bottom-1 right-1 w-3.5 h-3.5 rounded-full border border-white shadow-xs"
+                          style={{ backgroundColor: pattern.colorTag }}
                         />
                       </div>
-                      <span className="text-[10px] font-semibold text-slate-700 block">
+                      <span className="font-['Jost'] font-bold text-[11px] text-slate-800 block">
                         {pattern.name}
                       </span>
                     </button>
@@ -77,9 +129,9 @@ export function ConfiguratorSection() {
               </div>
             </div>
 
-            {/* Block Size */}
+            {/* Block Size Options */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-700 tracking-wider uppercase block">
+              <label className="font-['Jost'] font-bold text-xs text-slate-700 tracking-wider uppercase block">
                 BLOCK SIZE
               </label>
               <div className="flex items-center space-x-3">
@@ -89,9 +141,9 @@ export function ConfiguratorSection() {
                     <button
                       key={size.id}
                       onClick={() => setSelectedSize(size)}
-                      className={`px-5 py-2.5 rounded-xs text-xs font-bold transition border ${
+                      className={`px-5 py-2.5 rounded-xs font-['Jost'] font-bold text-xs transition border ${
                         isSelected
-                          ? "bg-[#004AAD] text-white border-[#004AAD] shadow"
+                          ? "bg-[#004AAD] text-white border-[#004AAD] shadow-md"
                           : "bg-white text-slate-700 border-slate-300 hover:border-slate-400"
                       }`}
                     >
@@ -104,12 +156,12 @@ export function ConfiguratorSection() {
 
             {/* Dimensions (Inches) */}
             <div className="space-y-2">
-              <label className="text-xs font-bold text-slate-700 tracking-wider uppercase block">
+              <label className="font-['Jost'] font-bold text-xs text-slate-700 tracking-wider uppercase block">
                 DIMENSIONS (INCHES)
               </label>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-500 block mb-1">
+                  <span className="font-['Montserrat'] text-[10px] uppercase font-bold text-slate-500 block mb-1">
                     WIDTH
                   </span>
                   <input
@@ -118,11 +170,11 @@ export function ConfiguratorSection() {
                     max={200}
                     value={width}
                     onChange={(e) => setWidth(Number(e.target.value))}
-                    className="w-full px-4 py-3 bg-[#E2E2E2] border border-slate-300 rounded-xs text-slate-800 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#004AAD]"
+                    className="w-full px-4 py-3 bg-[#E2E2E2] border border-slate-300 rounded-xs text-slate-800 font-['Jost'] font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#004AAD]"
                   />
                 </div>
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-slate-500 block mb-1">
+                  <span className="font-['Montserrat'] text-[10px] uppercase font-bold text-slate-500 block mb-1">
                     HEIGHT
                   </span>
                   <input
@@ -131,72 +183,128 @@ export function ConfiguratorSection() {
                     max={200}
                     value={height}
                     onChange={(e) => setHeight(Number(e.target.value))}
-                    className="w-full px-4 py-3 bg-[#E2E2E2] border border-slate-300 rounded-xs text-slate-800 font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#004AAD]"
+                    className="w-full px-4 py-3 bg-[#E2E2E2] border border-slate-300 rounded-xs text-slate-800 font-['Jost'] font-bold text-sm focus:outline-none focus:ring-2 focus:ring-[#004AAD]"
                   />
                 </div>
               </div>
             </div>
 
-            {/* Submit Button */}
+            {/* Start Your Custom Design Button */}
             <div className="pt-2">
               <Link
-                href={`/estimate?style=${encodeURIComponent(selectedStyle)}&size=${selectedSize.id}&width=${width}&height=${height}&blocks=${cols * rows}`}
-                className="w-full py-4 bg-[#004AAD] hover:bg-[#003A88] text-white font-bold text-xs uppercase tracking-wider transition rounded-xs shadow-lg flex items-center justify-center space-x-2"
+                href={`/estimate?style=${encodeURIComponent(selectedStyleObj.name)}&size=${selectedSize.id}&width=${width}&height=${height}&blocks=${cols * rows}&cols=${cols}&rows=${rows}`}
+                className="w-full py-4 bg-[#004AAD] hover:bg-[#003A88] text-white font-['Jost'] font-bold text-xs uppercase tracking-wider transition rounded-xs shadow-lg flex items-center justify-center space-x-2"
               >
                 <span>Start Your Custom Design</span>
               </Link>
             </div>
           </div>
 
-          {/* Right Preview Box matching Image 3 */}
+          {/* Right Column: Preview Box matching User Screenshot 100% */}
           <div className="lg:col-span-6">
-            <div className="bg-[#D8D8D8] p-8 rounded-sm space-y-6 shadow-inner relative">
-              {/* Logo Top Left matching Image 3 */}
-              <div className="flex items-center space-x-2">
-                <div className="w-8 h-8 border-2 border-[#004AAD] grid grid-cols-2 gap-0.5 p-0.5">
-                  <div className="bg-[#004AAD]/30" />
-                  <div className="bg-[#004AAD]/30" />
-                  <div className="bg-[#004AAD]/30" />
-                  <div className="bg-[#004AAD]/30" />
-                </div>
-                <div className="text-left leading-none">
-                  <span className="font-bold text-xs text-slate-800 block tracking-wider uppercase">
-                    FIRST IMPRESSION
-                  </span>
-                  <span className="font-light text-[10px] text-slate-600 block tracking-widest uppercase">
-                    GLASS
-                  </span>
-                </div>
-              </div>
-
-              {/* White Framed Render Box */}
-              <div className="bg-white p-6 rounded-xs shadow-2xl space-y-4">
-                <div className="aspect-[4/3] bg-slate-100 rounded overflow-hidden relative border border-slate-200 flex items-center justify-center p-4">
-                  {/* Dynamic SVG Grid representation matching Image 3 */}
-                  <div
-                    className="w-full h-full border-4 border-slate-300 bg-slate-200/50 shadow-inner grid gap-1 p-1"
-                    style={{
-                      gridTemplateColumns: `repeat(${cols}, minmax(0, 1fr))`,
-                      gridTemplateRows: `repeat(${rows}, minmax(0, 1fr))`,
-                    }}
-                  >
-                    {[...Array(cols * rows)].map((_, i) => (
-                      <div
-                        key={i}
-                        className="bg-white/80 border border-slate-300/80 rounded-xs flex items-center justify-center shadow-xs"
-                      >
-                        <div className="w-full h-full bg-gradient-to-br from-white/90 via-slate-100/50 to-slate-300/40" />
-                      </div>
-                    ))}
+            <div className="bg-[#D8D8D8] p-6 sm:p-8 rounded-sm space-y-4 shadow-inner relative border border-slate-300">
+              {/* Top Row: Logo & View Mode Switchers */}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center space-x-2">
+                  <div className="w-8 h-8 border-2 border-[#004AAD] grid grid-cols-2 gap-0.5 p-0.5 bg-white">
+                    <div className="bg-[#004AAD]/20" />
+                    <div className="bg-[#004AAD]/20" />
+                    <div className="bg-[#004AAD]/20" />
+                    <div className="bg-[#004AAD]/20" />
+                  </div>
+                  <div className="text-left leading-none">
+                    <span className="font-['Jost'] font-bold text-xs text-slate-900 block tracking-wider uppercase">
+                      FIRST IMPRESSION
+                    </span>
+                    <span className="font-['Montserrat'] font-light text-[10px] text-slate-600 block tracking-widest uppercase">
+                      GLASS
+                    </span>
                   </div>
                 </div>
 
-                {/* Footer Label matching Image 3 */}
+                {/* View Switcher Buttons: Real Studio | 3D Rotate | Full Room View */}
+                <div className="flex items-center bg-white border border-slate-300 p-0.5 rounded-full shadow-xs">
+                  <button
+                    onClick={() => setViewMode("real")}
+                    className={`px-2.5 py-1 rounded-full font-['Jost'] text-[11px] font-bold transition flex items-center space-x-1 ${
+                      viewMode === "real"
+                        ? "bg-[#004AAD] text-white shadow-xs"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    <Camera className="w-3 h-3" />
+                    <span>Real Studio</span>
+                  </button>
+
+                  <button
+                    onClick={() => setViewMode("3d")}
+                    className={`px-2.5 py-1 rounded-full font-['Jost'] text-[11px] font-bold transition flex items-center space-x-1 ${
+                      viewMode === "3d"
+                        ? "bg-[#004AAD] text-white shadow-xs"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    <Box className="w-3 h-3" />
+                    <span>3D Rotate</span>
+                  </button>
+
+                  <button
+                    onClick={() => setViewMode("room")}
+                    className={`px-2.5 py-1 rounded-full font-['Jost'] text-[11px] font-bold transition flex items-center space-x-1 ${
+                      viewMode === "room"
+                        ? "bg-[#004AAD] text-white shadow-xs"
+                        : "text-slate-600 hover:text-slate-900"
+                    }`}
+                  >
+                    <Building2 className="w-3 h-3 text-amber-300" />
+                    <span>Full Room View</span>
+                  </button>
+                </div>
+              </div>
+
+              {/* White Framed Render Box matching User Screenshot */}
+              <div className="bg-white p-4 sm:p-6 rounded-xs shadow-2xl space-y-4">
+                {viewMode === "real" && (
+                  <div className="aspect-[4/3] min-h-[380px] bg-slate-100 rounded overflow-hidden relative border border-slate-200 flex items-center justify-center p-2">
+                    <img
+                      src={selectedStyleObj.studioRender}
+                      alt={selectedStyleObj.name}
+                      className="w-full h-full object-contain mx-auto shadow-sm transition-all duration-300"
+                    />
+                    <div className="absolute top-3 left-3 bg-black/60 backdrop-blur-md px-3 py-1 rounded-full text-white text-[10px] font-['Jost'] font-semibold tracking-wider uppercase">
+                      {selectedStyleObj.name} Studio Render
+                    </div>
+                  </div>
+                )}
+
+                {viewMode === "3d" && (
+                  <GlassBlock3DViewer
+                    cols={cols}
+                    rows={rows}
+                    selectedStyle={selectedStyleObj.name}
+                  />
+                )}
+
+                {viewMode === "room" && (
+                  <div className="aspect-[4/3] min-h-[380px] bg-slate-900 rounded overflow-hidden relative border border-slate-200 flex items-center justify-center">
+                    <img
+                      src={selectedStyleObj.roomRender}
+                      alt={`${selectedStyleObj.name} Office Interior`}
+                      className="w-full h-full object-cover transition-opacity duration-300"
+                    />
+                    <div className="absolute top-3 left-3 bg-black/70 backdrop-blur-md px-3 py-1 rounded-full text-white text-[10px] font-['Jost'] font-semibold tracking-wider uppercase flex items-center space-x-1.5">
+                      <Building2 className="w-3 h-3 text-amber-400" />
+                      <span>Corporate Office Suite Installation</span>
+                    </div>
+                  </div>
+                )}
+
+                {/* Footer Label matching User Screenshot word-for-word */}
                 <div className="text-left border-t border-slate-100 pt-3">
-                  <span className="text-xs text-slate-600 font-medium">
-                    Realistic Wall Preview:{" "}
-                    <strong className="text-slate-900 font-bold">
-                      {cols}×{rows} Grid Configuration ({cols * rows} Units)
+                  <span className="font-['Montserrat'] text-xs text-slate-600 font-normal">
+                    {viewMode === "room" ? "Architectural Office Installation: " : "Realistic Wall Preview: "}
+                    <strong className="text-slate-900 font-bold font-['Jost'] text-sm">
+                      {cols}×{rows} Grid Configuration
                     </strong>
                   </span>
                 </div>
