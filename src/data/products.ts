@@ -21,11 +21,11 @@ export const productsData: Product[] = [
     description:
       "Engineered structural glass block units providing superior thermal performance, acoustic dampening, and high security without compromising natural daylight transmission. Available in clear wave, ice frosted, and diamond patterns.",
     category: "Glass Blocks",
-    heroImage: "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
+    heroImage: "/Images/product.jpg",
     galleryImages: [
-      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1600565193348-f74bd3c7ccdf?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80",
+      "/Images/product.jpg",
+      "/Images/product1.jpg",
+      "/Images/product2.jpg",
     ],
     features: [
       "R-value of up to 3.2 for energy conservation",
@@ -56,11 +56,11 @@ export const productsData: Product[] = [
     description:
       "Bespoke 3/8\" and 1/2\" heavy glass shower enclosures customized to millimeter precision. Micro-polished edges, concealed heavy-duty brass hinges, and hydrophobic surface coatings for effortless maintenance.",
     category: "Showers",
-    heroImage: "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=1200&q=80",
+    heroImage: "/Images/product1.jpg",
     galleryImages: [
-      "https://images.unsplash.com/photo-1584622650111-993a426fbf0a?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1620626011761-996317b8d101?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1507652313519-d4e9174996dd?auto=format&fit=crop&w=800&q=80",
+      "/Images/product1.jpg",
+      "/Images/product2.jpg",
+      "/Images/product3.jpg",
     ],
     features: [
       "Starphire Ultra-Clear low-iron glass for zero green tint",
@@ -91,10 +91,10 @@ export const productsData: Product[] = [
     description:
       "Sleek architectural partition wall systems designed for modern executive offices, residential open-concept zoning, and high-end retail divides. Combines acoustic solitude with unobstructed daylight.",
     category: "Structural Walls",
-    heroImage: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1200&q=80",
+    heroImage: "/Images/product2.jpg",
     galleryImages: [
-      "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&w=800&q=80",
+      "/Images/product2.jpg",
+      "/Images/product3.jpg",
     ],
     features: [
       "Double-glazed acoustic STC ratings up to 50 dB",
@@ -122,10 +122,10 @@ export const productsData: Product[] = [
     description:
       "State-of-the-art structural floor panels and open-riser stair treads engineered to support heavy dynamic live loads while filtering natural light down through multiple building levels.",
     category: "Flooring & Steps",
-    heroImage: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=1200&q=80",
+    heroImage: "/Images/product3.jpg",
     galleryImages: [
-      "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&w=800&q=80",
-      "https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80",
+      "/Images/product3.jpg",
+      "/Images/product4.jpg",
     ],
     features: [
       "Triple-layer laminated toughened glass with structural SentryGlas interlayers",
@@ -154,9 +154,10 @@ export const productsData: Product[] = [
     description:
       "Discreet, high-security ballistic glass engineered for financial institutions, luxury estates, diplomatic venues, and government facilities. Provides Level 1 through Level 8 UL 752 protection.",
     category: "Security Glazing",
-    heroImage: "https://images.unsplash.com/photo-1541888946425-d0fbb186a5b3?auto=format&fit=crop&w=1200&q=80",
+    heroImage: "/Images/product4.jpg",
     galleryImages: [
-      "https://images.unsplash.com/photo-1541888946425-d0fbb186a5b3?auto=format&fit=crop&w=800&q=80",
+      "/Images/product4.jpg",
+      "/Images/product5.jpg",
     ],
     features: [
       "No-spall inner layer protecting interior occupants",
@@ -185,9 +186,10 @@ export const productsData: Product[] = [
     description:
       "Custom curtain walls, oversized glazed storefronts, and automated entrance systems crafted for high-end retail boutiques, commercial towers, and automotive showrooms.",
     category: "Commercial",
-    heroImage: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80",
+    heroImage: "/Images/product5.jpg",
     galleryImages: [
-      "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80",
+      "/Images/product5.jpg",
+      "/Images/product6.jpg",
     ],
     features: [
       "Thermally broken aluminum mullions with Low-E glass coating",
@@ -213,9 +215,10 @@ export const productsData: Product[] = [
     description:
       "Minimalist shoe-mounted or standoff glass railing systems for balconies, decks, and interior floating staircases. Designed for maximum transparency without top cap rails.",
     category: "Railings",
-    heroImage: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=80",
+    heroImage: "/Images/product6.jpg",
     galleryImages: [
-      "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80",
+      "/Images/product6.jpg",
+      "/Images/product7.jpg",
     ],
     features: [
       "Cap-free continuous glass edge view",
@@ -241,9 +244,10 @@ export const productsData: Product[] = [
     description:
       "Artisan glass panels featuring ribbed, fluted, cast, or acid-etched textures that subtly filter light while concealing private spaces with tactile elegance.",
     category: "Decorative",
-    heroImage: "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=1200&q=80",
+    heroImage: "/Images/product7.jpg",
     galleryImages: [
-      "https://images.unsplash.com/photo-1507089947368-19c1da9775ae?auto=format&fit=crop&w=800&q=80",
+      "/Images/product7.jpg",
+      "/Images/product.jpg",
     ],
     features: [
       "Custom fluting channel widths (1/4\", 1/2\", 1\")",

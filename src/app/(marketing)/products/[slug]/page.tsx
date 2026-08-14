@@ -16,8 +16,21 @@ export async function generateStaticParams() {
   }));
 }
 
+function getProductBySlug(slug: string) {
+  const exact = productsData.find((p) => p.slug === slug);
+  if (exact) return exact;
+
+  const normalized = slug.toLowerCase().replace(/[-_]/g, "");
+  return (
+    productsData.find((p) => {
+      const pNorm = p.slug.toLowerCase().replace(/[-_]/g, "");
+      return pNorm.includes(normalized) || normalized.includes(pNorm);
+    }) || productsData[0]
+  );
+}
+
 export async function generateMetadata({ params }: PageProps) {
-  const product = productsData.find((p) => p.slug === params.slug);
+  const product = getProductBySlug(params.slug);
   if (!product) return {};
   return {
     title: `${product.title} | First Impression Glass`,
@@ -26,7 +39,7 @@ export async function generateMetadata({ params }: PageProps) {
 }
 
 export default function ProductDetailPage({ params }: PageProps) {
-  const product = productsData.find((p) => p.slug === params.slug);
+  const product = getProductBySlug(params.slug);
 
   if (!product) {
     notFound();
