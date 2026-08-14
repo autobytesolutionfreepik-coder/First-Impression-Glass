@@ -4,8 +4,6 @@ import React, { useState, useEffect, Suspense } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { CheckCircle2, UploadCloud, ArrowLeft, Sparkles, Layers, Box, Ruler } from "lucide-react";
-import { Header } from "@/components/layout/Header";
-import { Footer } from "@/components/layout/Footer";
 
 function EstimateFormContent() {
   const searchParams = useSearchParams();
@@ -23,7 +21,7 @@ function EstimateFormContent() {
     email: "",
     phone: "",
     service: `Custom Glass Block Wall (${style})`,
-    details: `Custom 3D Glass Block Wall Configuration:\n- Style: ${style}\n- Unit Size: ${size}\n- Wall Dimensions: ${width}" W × ${height}" H\n- Grid Layout: ${cols} Columns × ${rows} Rows\n- Total Glass Units: ${blocks} Blocks`,
+    details: "",
   });
 
   const [submitted, setSubmitted] = useState(false);
@@ -34,9 +32,8 @@ function EstimateFormContent() {
     setFormData((prev) => ({
       ...prev,
       service: `Custom Glass Block Wall (${style})`,
-      details: `Custom 3D Glass Block Wall Configuration:\n- Style: ${style}\n- Unit Size: ${size}\n- Wall Dimensions: ${width}" W × ${height}" H\n- Grid Layout: ${cols} Columns × ${rows} Rows\n- Total Glass Units: ${blocks} Blocks`,
     }));
-  }, [style, size, width, height, blocks, cols, rows]);
+  }, [style]);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -74,8 +71,6 @@ function EstimateFormContent() {
 
   return (
     <div className="min-h-screen bg-[#F4F5F7]">
-      <Header />
-
       <main className="py-12 lg:py-20">
         <div className="w-full max-w-[1440px] mx-auto px-4 sm:px-8 lg:px-12 space-y-8">
           {/* Top Breadcrumb & Return Link */}
@@ -183,13 +178,14 @@ function EstimateFormContent() {
 
                   <div className="space-y-1.5">
                     <label className="font-['Montserrat'] font-semibold text-[11px] text-slate-500 uppercase block tracking-wider">
-                      Auto-Populated Project Details &amp; Specs
+                      Project Description
                     </label>
                     <textarea
                       rows={5}
+                      placeholder="Enter your description"
                       value={formData.details}
                       onChange={(e) => setFormData({ ...formData, details: e.target.value })}
-                      className="w-full bg-[#F8F9FA] border border-slate-300 text-sm p-3.5 text-slate-800 font-mono focus:outline-none focus:bg-white focus:border-[#004AAD] transition resize-none leading-relaxed"
+                      className="w-full bg-[#F8F9FA] border border-slate-300 text-sm p-3.5 text-slate-800 placeholder-slate-400 focus:outline-none focus:bg-white focus:border-[#004AAD] transition resize-none leading-relaxed"
                     />
                   </div>
 
@@ -288,8 +284,6 @@ function EstimateFormContent() {
           </div>
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 }
