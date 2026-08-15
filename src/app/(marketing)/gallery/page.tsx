@@ -135,10 +135,10 @@ export default function GalleryPage() {
         />
 
         <div className="relative z-10 w-full max-w-[1728px] mx-auto px-4 sm:px-8 lg:px-12 text-center space-y-6">
-          <h1 className="font-['Jost'] font-bold text-3xl sm:text-5xl lg:text-[56px] leading-tight lg:leading-[68px] tracking-wide text-white uppercase max-w-5xl mx-auto drop-shadow-lg">
+          <h1 className="font-['Jost'] font-bold text-3xl sm:text-5xl lg:text-[67px] leading-tight sm:leading-[75px] tracking-normal text-white uppercase w-full max-w-[1175.65px] mx-auto text-center [text-shadow:-2px_0px_2.8px_#000000]">
             ARCHITECTURAL VISION REALIZED
           </h1>
-          <p className="font-['Montserrat'] font-normal text-sm sm:text-base lg:text-[18px] leading-relaxed text-white/90 max-w-2xl mx-auto">
+          <p className="font-['Jost'] font-medium text-sm sm:text-xl lg:text-[24px] leading-normal sm:leading-[36px] tracking-normal text-white uppercase w-full max-w-[570.22px] mx-auto text-center [text-shadow:0px_0px_2.1px_#000000]">
             Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when designers
           </p>
 
