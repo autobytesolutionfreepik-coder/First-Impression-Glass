@@ -11,7 +11,7 @@ import { cn } from "@/lib/utils";
 const NAV_LINKS = [
   { name: "Home", href: "/" },
   { name: "About", href: "/about" },
-  { name: "Products", href: "/products", hasDropdown: true },
+  { name: "Products", href: "/products" },
   { name: "Gallery", href: "/gallery" },
   { name: "Reviews", href: "/reviews" },
   { name: "FAQs", href: "/faqs" },

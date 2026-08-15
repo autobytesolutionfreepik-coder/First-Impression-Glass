@@ -16,9 +16,9 @@ export function DiyGlassBlocksSection() {
       />
       <div className="absolute inset-0 bg-black/40" />
 
-      <div className="relative z-10 w-full max-w-[1920px] mx-auto lg:pl-[100px] lg:pr-[50px] px-6 sm:px-12 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-[64px] min-h-[559px]">
+      <div className="relative z-10 w-full max-w-[1920px] mx-auto lg:pl-[100px] lg:pr-[70px] px-6 sm:px-12 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-[64px] min-h-[559px]">
         {/* Left Column - Text Content (Width 796px, Left 100px) */}
-        <div className="w-full lg:w-[700px] max-w-[796px] space-y-6 shrink-0">
+        <div className="w-full lg:w-[650px] max-w-[796px] space-y-6 shrink-0">
           <span className="font-['Montserrat'] font-light text-xs sm:text-base lg:text-[18px] leading-relaxed lg:leading-[27px] tracking-[3.6px] uppercase text-[#CCCCCC] block">
             PERSONALIZE YOUR SPACE
           </span>
@@ -46,7 +46,7 @@ export function DiyGlassBlocksSection() {
         </div>
 
         {/* Right Column - Image Showcase Container (Width 910px, Height 559px, Left 960px, Right Gap 50px) */}
-        <div className="w-full lg:w-[800px] max-w-[910px] h-[350px] sm:h-[450px] lg:h-[559px] shrink-0 relative overflow-hidden shadow-2xl border border-white/20">
+        <div className="w-full lg:w-[750px] max-w-[910px] h-[350px] sm:h-[450px] lg:h-[559px] shrink-0 relative overflow-hidden shadow-2xl border border-white/20">
           <Image
             src="/Images/diy-glass-blocks.png"
             alt="DIY With Glass Blocks - Console Furniture Showcase"

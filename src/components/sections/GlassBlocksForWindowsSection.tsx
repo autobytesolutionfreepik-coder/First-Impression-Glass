@@ -11,7 +11,7 @@ export function GlassBlocksForWindowsSection() {
         <div className="flex flex-col lg:flex-row items-center justify-start relative w-full lg:pr-[96px]">
           
           {/* Left Side: Large Image pinned flush to left screen edge (Width 918px, Height 560px) */}
-          <div className="relative w-full lg:w-[918px] max-w-[918px] h-[350px] sm:h-[450px] lg:h-[560px] shrink-0 overflow-hidden shadow-lg border border-slate-200/80">
+          <div className="relative w-full lg:w-[54%] max-w-[918px] h-[350px] sm:h-[450px] lg:h-[560px] shrink-0 overflow-hidden shadow-lg border border-slate-200/80">
             <Image
               src="/Images/glass-block-for-window.png"
               alt="Glass Blocks For Windows"
