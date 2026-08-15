@@ -21,8 +21,8 @@ const GALLERY_ITEMS = [
     title: "Structural Glass Staircase",
     category: "Glass Stairs",
     tags: ["Glass Stairs", "Residential"],
-    image: "/Images/glass-stairs.png",
-    aspect: "h-[500px] lg:h-[620px]",
+    image: "/Images/gallery.png",
+    aspect: "h-[460px] lg:h-[540px]",
     col: 1,
   },
   {
@@ -30,7 +30,7 @@ const GALLERY_ITEMS = [
     title: "Cobalt Blue Glass Block Inset",
     category: "Glass Blocks",
     tags: ["Glass Blocks", "Commercial"],
-    image: "/Images/Glass-block.png",
+    image: "/Images/gallery1.png",
     aspect: "h-[240px] sm:h-[280px]",
     col: 2,
   },
@@ -39,8 +39,8 @@ const GALLERY_ITEMS = [
     title: "Hopper Vent Glass Block Window",
     category: "Glass Windows",
     tags: ["Glass Windows", "Residential"],
-    image: "/Images/diy-glass-blocks.png",
-    aspect: "h-[240px] sm:h-[280px]",
+    image: "/Images/gallery2.png",
+    aspect: "h-[460px] lg:h-[540px]",
     col: 3,
   },
   {
@@ -48,45 +48,36 @@ const GALLERY_ITEMS = [
     title: "Atrium Glass Balustrade & Stairwell",
     category: "Commercial",
     tags: ["Commercial", "Glass Flooring"],
-    image: "/Images/Hero-image-1.png",
+    image: "/Images/galler3.jpg",
     aspect: "h-[240px] sm:h-[280px]",
-    col: 2,
+    col: 1,
   },
   {
     id: 5,
     title: "Textured Heavy Glass Partition",
     category: "Glass Blocks",
     tags: ["Glass Blocks", "Commercial"],
-    image: "/Images/thick.png",
-    aspect: "h-[500px] lg:h-[620px]",
-    col: 1,
+    image: "/Images/gallery4.png",
+    aspect: "h-[460px] lg:h-[540px]",
+    col: 2,
   },
   {
     id: 6,
     title: "Cantilevered Glass Treads",
     category: "Glass Stairs",
     tags: ["Glass Stairs", "Residential"],
-    image: "/Images/glass-stairs.png",
-    aspect: "h-[240px] sm:h-[260px]",
-    col: 2,
+    image: "/Images/gallery5.png",
+    aspect: "h-[240px] sm:h-[280px]",
+    col: 3,
   },
   {
     id: 7,
     title: "Illuminated Perimeter Glass Wall",
     category: "Glass Windows",
     tags: ["Glass Windows", "Commercial"],
-    image: "/Images/glass-blocks-window.png",
-    aspect: "h-[240px] sm:h-[260px]",
-    col: 2,
-  },
-  {
-    id: 8,
-    title: "Multi-Colored Prism Glass Partition",
-    category: "Glass Blocks",
-    tags: ["Glass Blocks", "Commercial"],
-    image: "/Images/Hero-image-2.png",
-    aspect: "h-[500px] lg:h-[620px]",
-    col: 3,
+    image: "/Images/gallery6.png",
+    aspect: "h-[240px] sm:h-[280px]",
+    col: 1,
   },
 ];
 
@@ -298,7 +289,7 @@ export default function GalleryPage() {
           {/* Right Column: High-Res Glass Partition Photo */}
           <div className="w-full lg:w-1/2 h-[340px] sm:h-[440px] lg:h-[480px] relative shrink-0 rounded-sm overflow-hidden shadow-xl border border-gray-200">
             <Image
-              src="/Images/Hero-image-2.png"
+              src="/Images/From-Enclosed-to-Endless.jpg"
               alt="Transformed Glass Wall Partition"
               fill
               className="object-cover object-center"
@@ -327,7 +318,7 @@ export default function GalleryPage() {
               {/* Photo */}
               <div className="relative w-full h-[280px] sm:h-[340px] overflow-hidden rounded-sm bg-gray-200">
                 <Image
-                  src="/Images/Hero-image-1.png"
+                  src="/Images/about.png"
                   alt="Metropolitan Business Hub"
                   fill
                   className="object-cover object-center"
@@ -389,7 +380,7 @@ export default function GalleryPage() {
               {/* Photo */}
               <div className="relative w-full h-[280px] sm:h-[340px] overflow-hidden rounded-sm bg-gray-200">
                 <Image
-                  src="/Images/contact-glass-room.png"
+                  src="/Images/The-Crystal-Foundation-Villa.jpg"
                   alt="The Crystal Foundation Villa"
                   fill
                   className="object-cover object-center"
