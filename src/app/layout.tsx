@@ -20,6 +20,11 @@ export const metadata: Metadata = {
     "Austin Texas Glaziers",
   ],
   authors: [{ name: siteConfig.name }],
+  icons: {
+    icon: "/Images/First-impression-logo.png",
+    shortcut: "/Images/First-impression-logo.png",
+    apple: "/Images/First-impression-logo.png",
+  },
   openGraph: {
     type: "website",
     locale: "en_US",
@@ -76,6 +81,8 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <head>
+        <link rel="icon" href="/Images/First-impression-logo.png" type="image/png" sizes="any" />
+        <link rel="apple-touch-icon" href="/Images/First-impression-logo.png" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,600;0,700;0,800;1,700&family=Montserrat:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Playfair+Display:wght@400;500;600&display=swap" rel="stylesheet" />
