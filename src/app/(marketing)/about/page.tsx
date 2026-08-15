@@ -52,7 +52,7 @@ export default function AboutPage() {
       <section className="relative w-full min-h-[80vh] flex items-center justify-center py-20 lg:py-28 bg-black text-white overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-70 filter brightness-90"
-          style={{ backgroundImage: `url('/Images/contact-glass-room.png')` }}
+          style={{ backgroundImage: `url('/Images/about-banner.png')` }}
           aria-hidden="true"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/60" />
@@ -88,7 +88,7 @@ export default function AboutPage() {
           {/* Left Column: Craftsmanship Image */}
           <div className="w-full lg:w-1/2 h-[380px] sm:h-[480px] lg:h-[560px] relative shrink-0 rounded-sm overflow-hidden shadow-2xl border border-gray-100">
             <Image
-              src="/Images/thick.png"
+              src="/Images/about.png"
               alt="Artistry Meets Integrity - Master Glaziers at Work"
               fill
               className="object-cover object-center"

@@ -130,7 +130,7 @@ export default function GalleryPage() {
       <section className="relative w-full min-h-[80vh] flex items-center justify-center py-20 lg:py-28 bg-black text-white overflow-hidden">
         <div
           className="absolute inset-0 bg-cover bg-center opacity-75 filter brightness-90"
-          style={{ backgroundImage: `url('/Images/testimonials.png')` }}
+          style={{ backgroundImage: `url('/Images/gallery-banner.png')` }}
           aria-hidden="true"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/70" />
