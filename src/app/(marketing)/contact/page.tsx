@@ -32,11 +32,10 @@ export default function ContactPage() {
       {/* SECTION 1: HERO BANNER (Figma Screenshot 4 Top) */}
       <section className="relative w-full min-h-[50vh] flex items-center justify-center py-20 bg-black text-white overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-70 filter brightness-90"
+          className="absolute inset-0 bg-cover bg-center opacity-100 filter brightness-100"
           style={{ backgroundImage: `url('/Images/contact-glass-room.png')` }}
           aria-hidden="true"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-black/75" />
 
         <div className="relative z-10 w-full max-w-[1728px] mx-auto px-4 sm:px-8 lg:px-12 text-center space-y-4">
           <span className="font-['Montserrat'] font-medium text-xs sm:text-sm tracking-[3px] uppercase text-white/90 block">
