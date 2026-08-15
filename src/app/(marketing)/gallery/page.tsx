@@ -129,11 +129,10 @@ export default function GalleryPage() {
       {/* SECTION 1: HERO BANNER (Figma Screenshot 1) */}
       <section className="relative w-full min-h-[80vh] flex items-center justify-center py-20 lg:py-28 bg-black text-white overflow-hidden">
         <div
-          className="absolute inset-0 bg-cover bg-center opacity-75 filter brightness-90"
+          className="absolute inset-0 bg-cover bg-center opacity-100 filter brightness-100"
           style={{ backgroundImage: `url('/Images/gallery-banner.png')` }}
           aria-hidden="true"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/40 to-black/70" />
 
         <div className="relative z-10 w-full max-w-[1728px] mx-auto px-4 sm:px-8 lg:px-12 text-center space-y-6">
           <h1 className="font-['Jost'] font-bold text-3xl sm:text-5xl lg:text-[56px] leading-tight lg:leading-[68px] tracking-wide text-white uppercase max-w-5xl mx-auto drop-shadow-lg">
