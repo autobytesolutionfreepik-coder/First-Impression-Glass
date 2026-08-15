@@ -10,6 +10,7 @@ import {
   Grid3x3,
   ShieldCheck,
 } from "lucide-react";
+import { productsData } from "@/data/products";
 
 export const metadata = {
   title: "Custom Glass Products & Architectural Glazing | First Impression Glass",
@@ -20,56 +21,12 @@ export const metadata = {
 const GLASS_SHADOW =
   "0px 28.8px 57.6px 0px rgba(26, 43, 60, 0.04), 0px 14.4px 28.8px 0px rgba(26, 43, 60, 0.05), 0px 4.8px 14.4px 0px rgba(26, 43, 60, 0.03)";
 
-const CATEGORIES = [
-  {
-    title: "GLASS BLOCKS",
-    desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been",
-    image: "/Images/Glass-block.png",
-    slug: "glass-blocks",
-  },
-  {
-    title: "GLASS BLOCK WINDOWS",
-    desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been",
-    image: "/Images/glass-blocks-window.png",
-    slug: "glass-block-windows",
-  },
-  {
-    title: "GLASS FLOORING",
-    desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been",
-    image: "/Images/glass-stairs.png",
-    slug: "glass-flooring",
-  },
-  {
-    title: "GLASS STAIRS",
-    desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been",
-    image: "/Images/glass-stairs.png",
-    slug: "glass-stairs",
-  },
-  {
-    title: "STRUCTURAL GLASS",
-    desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been",
-    image: "/Images/thick.png",
-    slug: "structural-glass",
-  },
-  {
-    title: "DECORATIVE GLASS",
-    desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been",
-    image: "/Images/Hero-image-2.png",
-    slug: "decorative-glass",
-  },
-  {
-    title: "DIY GLASS BLOCKS",
-    desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been",
-    image: "/Images/diy-glass-blocks.png",
-    slug: "diy-glass-blocks",
-  },
-  {
-    title: "GLASS ACCESSORIES",
-    desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been",
-    image: "/Images/Hero-image-3.png",
-    slug: "glass-accessories",
-  },
-];
+const CATEGORIES = productsData.map((item, idx) => ({
+  title: item.title,
+  desc: item.description,
+  image: `/Images/product${idx === 0 ? "" : idx}.jpg`,
+  slug: item.slug,
+}));
 
 export default function ProductsPage() {
   return (
@@ -169,7 +126,7 @@ export default function ProductsPage() {
           {/* Left Column: Architectural Glaziers Photo */}
           <div className="w-full lg:w-1/2 h-[380px] sm:h-[480px] lg:h-[540px] relative shrink-0 rounded-sm overflow-hidden shadow-2xl border border-gray-100">
             <Image
-              src="/Images/Hero-image-1.png"
+              src="/Images/Structural-Glass-Walls.jpg"
               alt="Structural Glass Walls Installation"
               fill
               className="object-cover object-center"
