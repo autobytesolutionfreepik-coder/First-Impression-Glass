@@ -71,7 +71,7 @@ export function TrustAndGlassBlocksSection() {
         <div className="w-full max-w-[1936px] mx-auto flex flex-col lg:flex-row items-center justify-between">
           <div className="flex flex-col lg:flex-row items-center justify-center relative">
             {/* Left Image: Glass-block.png (Width 918px, Height 560px) */}
-            <div className="w-full lg:w-[55%] h-[350px] sm:h-[450px] lg:h-[560px] shrink-0 relative overflow-hidden shadow-lg border border-slate-200/80">
+            <div className="w-full lg:w-[52%] h-[350px] sm:h-[450px] lg:h-[560px] shrink-0 relative overflow-hidden shadow-lg border border-slate-200/80">
               <img
                 src="/Images/Glass-block.png"
                 alt="Architectural Glass Block Wall Design"

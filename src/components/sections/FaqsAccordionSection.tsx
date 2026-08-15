@@ -37,7 +37,7 @@ export function FaqsAccordionSection() {
         </h2>
 
         {/* FAQs Accordion Container (Width 1567px, Height 241px, Left 177px) */}
-        <div className="w-full lg:w-[1567px] max-w-[1567px] mx-auto min-h-[241px] space-y-4">
+        <div className="w-full lg:w-[1450px] max-w-[1567px] mx-auto min-h-[241px] space-y-4">
           {FAQS_DATA.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
