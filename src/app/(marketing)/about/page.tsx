@@ -72,7 +72,7 @@ export default function AboutPage() {
               Get Free Estimate
             </Link>
             <Link
-              href="/contact"
+              href="/gallery"
               className="px-8 py-3.5 border border-white/80 bg-white/10 hover:bg-white/20 backdrop-blur-sm text-white font-['Jost'] font-bold text-xs sm:text-sm tracking-wider uppercase transition"
             >
               View Gallery
