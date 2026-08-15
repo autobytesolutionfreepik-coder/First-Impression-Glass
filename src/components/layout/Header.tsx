@@ -41,7 +41,7 @@ export function Header() {
           isScrolled ? "shadow-md" : ""
         )}
       >
-        <div className="w-full max-w-[1939px] mx-auto pt-[17px] pb-[13px] pl-6 lg:pl-[109px] pr-6 lg:pr-[102px] flex items-center justify-between gap-[10px] h-full">
+        <div className="w-full max-w-[1939px] mx-auto pt-[17px] pb-[13px] px-4 sm:px-8 lg:px-8 xl:px-14 2xl:px-[100px] flex items-center justify-between gap-[10px] h-full">
           {/* Left Column: Logo */}
           <div className="flex items-center justify-start flex-shrink-0">
             <Link href="/" className="inline-flex items-center py-1">
@@ -54,69 +54,69 @@ export function Header() {
           </div>
 
           {/* Middle Column: Perfectly Centered Navigation */}
-          <nav className="hidden lg:flex items-center justify-center space-x-7 px-4">
+          <nav className="hidden lg:flex items-center justify-center lg:space-x-4 xl:space-x-7 px-2">
             {NAV_LINKS.map((link) => {
               const isActive = pathname === link.href;
 
-              if (link.hasDropdown) {
-                return (
-                  <div
-                    key={link.href}
-                    className="relative group/dropdown"
-                    onMouseEnter={() => setProductsOpen(true)}
-                    onMouseLeave={() => setProductsOpen(false)}
-                  >
-                    <Link
-                      href={link.href}
-                      className={cn(
-                        "text-sm font-medium transition duration-200 flex items-center space-x-1 py-2",
-                        isActive
-                          ? "text-[#0055b8] font-bold"
-                          : "text-gray-700 hover:text-[#0055b8]"
-                      )}
-                    >
-                      <span>{link.name}</span>
-                      <ChevronDown className="w-4 h-4 text-gray-500 group-hover/dropdown:text-[#0055b8] transition" />
-                    </Link>
+              // if (link.hasDropdown) {
+              //   return (
+              //     <div
+              //       key={link.href}
+              //       className="relative group/dropdown"
+              //       onMouseEnter={() => setProductsOpen(true)}
+              //       onMouseLeave={() => setProductsOpen(false)}
+              //     >
+              //       <Link
+              //         href={link.href}
+              //         className={cn(
+              //           "text-sm font-medium transition duration-200 flex items-center space-x-1 py-2",
+              //           isActive
+              //             ? "text-[#0055b8] font-bold"
+              //             : "text-gray-700 hover:text-[#0055b8]"
+              //         )}
+              //       >
+              //         <span>{link.name}</span>
+              //         <ChevronDown className="w-4 h-4 text-gray-500 group-hover/dropdown:text-[#0055b8] transition" />
+              //       </Link>
 
-                    {/* Products Dropdown */}
-                    {productsOpen && (
-                      <div className="absolute top-full left-1/2 -translate-x-1/2 w-60 bg-white shadow-xl rounded-lg py-2 border border-gray-100 transition-all duration-200 z-50">
-                        <Link
-                          href="/products"
-                          className="block px-4 py-2.5 text-xs font-semibold text-gray-800 hover:bg-blue-50 hover:text-[#0055b8]"
-                        >
-                          All Glass Block Products
-                        </Link>
-                        <Link
-                          href="/products/glass-blocks-windows"
-                          className="block px-4 py-2.5 text-xs font-medium text-gray-600 hover:bg-blue-50 hover:text-[#0055b8]"
-                        >
-                          Glass Blocks For Windows
-                        </Link>
-                        <Link
-                          href="/products/diy-glass-blocks"
-                          className="block px-4 py-2.5 text-xs font-medium text-gray-600 hover:bg-blue-50 hover:text-[#0055b8]"
-                        >
-                          DIY Glass Blocks
-                        </Link>
-                        <Link
-                          href="/products/architectural-glass"
-                          className="block px-4 py-2.5 text-xs font-medium text-gray-600 hover:bg-blue-50 hover:text-[#0055b8]"
-                        >
-                          Thick Architectural Glass
-                        </Link>
-                        <Link
-                          href="/configurator"
-                          className="block px-4 py-2.5 text-xs font-semibold text-[#0055b8] bg-blue-50/50 hover:bg-blue-100/60"
-                        >
-                          Interactive Visual Configurator
-                        </Link>
-                      </div>
-                    )}
-                  </div>
-                );
-              }
+              //       {/* Products Dropdown */}
+              //       {productsOpen && (
+              //         <div className="absolute top-full left-1/2 -translate-x-1/2 w-60 bg-white shadow-xl rounded-lg py-2 border border-gray-100 transition-all duration-200 z-50">
+              //           <Link
+              //             href="/products"
+              //             className="block px-4 py-2.5 text-xs font-semibold text-gray-800 hover:bg-blue-50 hover:text-[#0055b8]"
+              //           >
+              //             All Glass Block Products
+              //           </Link>
+              //           <Link
+              //             href="/products/glass-blocks-windows"
+              //             className="block px-4 py-2.5 text-xs font-medium text-gray-600 hover:bg-blue-50 hover:text-[#0055b8]"
+              //           >
+              //             Glass Blocks For Windows
+              //           </Link>
+              //           <Link
+              //             href="/products/diy-glass-blocks"
+              //             className="block px-4 py-2.5 text-xs font-medium text-gray-600 hover:bg-blue-50 hover:text-[#0055b8]"
+              //           >
+              //             DIY Glass Blocks
+              //           </Link>
+              //           <Link
+              //             href="/products/architectural-glass"
+              //             className="block px-4 py-2.5 text-xs font-medium text-gray-600 hover:bg-blue-50 hover:text-[#0055b8]"
+              //           >
+              //             Thick Architectural Glass
+              //           </Link>
+              //           <Link
+              //             href="/configurator"
+              //             className="block px-4 py-2.5 text-xs font-semibold text-[#0055b8] bg-blue-50/50 hover:bg-blue-100/60"
+              //           >
+              //             Interactive Visual Configurator
+              //           </Link>
+              //         </div>
+              //       )}
+              //     </div>
+              //   );
+              // }
 
               return (
                 <Link

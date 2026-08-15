@@ -18,13 +18,13 @@ export function TrustedWorkSection() {
               OVER 20 YEARS OF EXCELLENCE
             </span>
 
-            {/* Title (Figma Specs: Jost 700 bold, 40px, 54px line height, uppercase) */}
-            <h2 className="text-[28px] sm:text-[36px] lg:text-[40px] font-bold text-[#0055b8] tracking-normal leading-[38px] sm:leading-[48px] lg:leading-[54px] uppercase font-['Jost']">
+            {/* Title */}
+            <h2 className="text-[24px] sm:text-[30px] lg:text-[28px] xl:text-[34px] 2xl:text-[40px] font-bold text-[#0055b8] tracking-normal leading-[32px] sm:leading-[40px] lg:leading-[38px] xl:leading-[46px] 2xl:leading-[54px] uppercase font-['Jost']">
               TRUSTED RESIDENTIAL GLASS BLOCK WORK
             </h2>
 
-            {/* Body (Figma Specs: Montserrat 300 Light, 18px font-size, 27px line-height) */}
-            <p className="text-[15px] sm:text-[18px] text-[#333333] font-light leading-[24px] sm:leading-[27px] font-['Montserrat'] tracking-normal">
+            {/* Body */}
+            <p className="text-sm sm:text-base lg:text-[14px] xl:text-[16px] 2xl:text-[18px] text-[#333333] font-light leading-relaxed xl:leading-[27px] font-['Montserrat'] tracking-normal">
               At First Impression Glass, Inc., we excel in transforming spaces with custom-crafted glass block installations that blend artistic design with practical functionality. With over 20 years of experience in serving both residential and commercial clients, we are committed to delivering exceptional quality and innovative glass block solutions. Whether you want to enhance your home with elegant glass block features or require custom glass block work for your business, our team is ready to bring your vision to life. We are dedicated to our craft and are available by appointment. Please call to schedule!
             </p>
 

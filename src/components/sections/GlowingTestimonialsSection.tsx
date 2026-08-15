@@ -113,13 +113,13 @@ export function GlowingTestimonialsSection() {
               <Star key={i} className="w-5 h-5 fill-white text-white" />
             ))}
           </div>
-          <h2 className="font-['Jost'] font-bold text-2xl sm:text-3xl lg:text-[40px] leading-tight tracking-wide text-white uppercase">
+          <h2 className="font-['Jost'] font-bold text-2xl sm:text-3xl lg:text-[28px] xl:text-[34px] 2xl:text-[40px] leading-tight tracking-wide text-white uppercase">
             GLOWING CUSTOMER TESTIMONIALS
           </h2>
         </div>
 
-        {/* Top Header Card Box (Width 1310.54px, Height 186.81px, Left 305.96px) */}
-        <div className="w-full lg:w-[1310px] max-w-[1310px] lg:h-[186.8px] mx-auto bg-white text-gray-900 shadow-xl rounded-sm border border-[#1111111A] p-6 flex flex-col justify-between mb-7">
+        {/* Top Header Card Box */}
+        <div className="w-full max-w-[1310px] lg:h-[186.8px] mx-auto bg-white text-gray-900 shadow-xl rounded-sm border border-[#1111111A] p-6 flex flex-col justify-between mb-7">
           {/* Top Row: Navigation Tabs */}
           <div className="flex items-center space-x-8 border-b border-gray-200 pb-3">
             <button
@@ -170,19 +170,19 @@ export function GlowingTestimonialsSection() {
           </div>
         </div>
 
-        {/* Bottom Review Cards Container (Width 1310.54px, Height 250.98px, Left 305.96px) */}
-        <div className="w-full lg:w-[1310px] max-w-[1310px] mx-auto relative">
+        {/* Bottom Review Cards Container */}
+        <div className="w-full max-w-[1310px] mx-auto relative px-2 sm:px-0">
           {/* Navigation Arrows */}
           <button
             onClick={prevSlide}
-            className="absolute -left-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-black/75 hover:bg-black text-white flex items-center justify-center transition shadow-2xl border border-white/20"
+            className="absolute -left-2 sm:-left-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-black/75 hover:bg-black text-white flex items-center justify-center transition shadow-2xl border border-white/20"
             aria-label="Previous review"
           >
             <ChevronLeft className="w-6 h-6" />
           </button>
           <button
             onClick={nextSlide}
-            className="absolute -right-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-black/75 hover:bg-black text-white flex items-center justify-center transition shadow-2xl border border-white/20"
+            className="absolute -right-2 sm:-right-5 top-1/2 -translate-y-1/2 z-30 w-10 h-10 rounded-full bg-black/75 hover:bg-black text-white flex items-center justify-center transition shadow-2xl border border-white/20"
             aria-label="Next review"
           >
             <ChevronRight className="w-6 h-6" />
