@@ -192,7 +192,7 @@ export default function ReviewsPage() {
 
           {/* Dynamic Review Carousel Item (Figma: width 1419px, height 432px, Montserrat 600 Italic 72px / 86.4px) */}
           <div className="w-full max-w-[1419px] min-h-[320px] flex flex-col justify-center items-center">
-            <h2 className="font-['Montserrat'] font-semibold italic text-2xl sm:text-4xl lg:text-[72px] leading-tight lg:leading-[86.4px] text-gray-900 text-center max-w-[1419px] mx-auto transition-opacity duration-500">
+            <h2 className="font-['Montserrat'] font-semibold italic text-2xl sm:text-4xl lg:text-[50px] leading-tight lg:leading-[86.4px] text-gray-900 text-center max-w-[1419px] mx-auto transition-opacity duration-500">
               {FEATURED_REVIEWS[currentSlide].quote}
             </h2>
 
