@@ -106,7 +106,7 @@ export function HeroSliderSection() {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="font-['Jost'] text-3xl sm:text-5xl lg:text-[67px] font-bold tracking-normal text-white uppercase leading-tight sm:leading-[75px] max-w-[1176px] text-center drop-shadow-[-1px_0px_18px_rgba(0,0,0,1)] [text-shadow:-1px_0px_1px_rgba(0,0,0,1)] select-text"
+          className="font-['Jost'] text-2xl sm:text-4xl lg:text-[44px] xl:text-[54px] 2xl:text-[64px] font-bold tracking-normal text-white uppercase leading-tight sm:leading-[46px] lg:leading-[52px] xl:leading-[62px] 2xl:leading-[72px] max-w-[1176px] text-center drop-shadow-[-1px_0px_18px_rgba(0,0,0,1)] [text-shadow:-1px_0px_1px_rgba(0,0,0,1)] select-text"
         >
           {active.title}
         </motion.h1>
@@ -116,7 +116,7 @@ export function HeroSliderSection() {
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5, ease: "easeOut" }}
-          className="font-['Jost'] text-sm sm:text-xl lg:text-[24px] font-medium tracking-normal text-white uppercase leading-normal sm:leading-[36px] max-w-[570px] text-center drop-shadow-[0px_0px_18px_rgba(0,0,0,1)] [text-shadow:0px_0px_2.1px_rgba(0,0,0,1)] select-text"
+          className="font-['Jost'] text-xs sm:text-base lg:text-[16px] xl:text-[20px] 2xl:text-[24px] font-medium tracking-normal text-white uppercase leading-normal sm:leading-[28px] xl:leading-[32px] 2xl:leading-[36px] max-w-[570px] text-center drop-shadow-[0px_0px_18px_rgba(0,0,0,1)] [text-shadow:0px_0px_2.1px_rgba(0,0,0,1)] select-text"
         >
           {active.subtitle}
         </motion.p>

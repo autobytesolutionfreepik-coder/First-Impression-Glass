@@ -32,12 +32,12 @@ export function FaqsAccordionSection() {
     <section className="relative w-full py-16 lg:py-24 bg-white text-gray-900 select-text overflow-hidden">
       <div className="relative z-10 w-full max-w-[1920px] mx-auto px-4 sm:px-8">
         {/* Title: FREQUENTLY ASKED QUESTIONS */}
-        <h2 className="font-['Jost'] font-bold text-3xl sm:text-4xl lg:text-[40px] leading-tight text-[#004AAD] tracking-wide text-center uppercase mb-10 lg:mb-12">
+        <h2 className="font-['Jost'] font-bold text-2xl sm:text-3xl lg:text-[28px] xl:text-[34px] 2xl:text-[40px] leading-tight text-[#004AAD] tracking-wide text-center uppercase mb-8 lg:mb-12">
           FREQUENTLY ASKED QUESTIONS
         </h2>
 
-        {/* FAQs Accordion Container (Width 1567px, Height 241px, Left 177px) */}
-        <div className="w-full lg:w-[1450px] max-w-[1567px] mx-auto min-h-[241px] space-y-4">
+        {/* FAQs Accordion Container */}
+        <div className="w-full max-w-[1450px] mx-auto min-h-[241px] space-y-4">
           {FAQS_DATA.map((faq, index) => {
             const isOpen = openIndex === index;
             return (
@@ -49,7 +49,7 @@ export function FaqsAccordionSection() {
                   onClick={() => toggleFaq(index)}
                   className="w-full px-6 sm:px-8 py-5 flex items-center justify-between text-left focus:outline-none group cursor-pointer"
                 >
-                  <span className="font-['Jost'] font-bold text-sm sm:text-base lg:text-[18px] text-[#004AAD] uppercase tracking-wide transition">
+                  <span className="font-['Jost'] font-bold text-sm lg:text-[14px] xl:text-[16px] 2xl:text-[18px] text-[#004AAD] uppercase tracking-wide transition">
                     {faq.question}
                   </span>
                   <div className="text-[#004AAD] flex-shrink-0 ml-4">

@@ -16,22 +16,22 @@ export function DiyGlassBlocksSection() {
       />
       <div className="absolute inset-0 bg-black/40" />
 
-      <div className="relative z-10 w-full max-w-[1920px] mx-auto lg:pl-[100px] lg:pr-[70px] px-6 sm:px-12 flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-[64px] min-h-[559px]">
-        {/* Left Column - Text Content (Width 796px, Left 100px) */}
-        <div className="w-full lg:w-[650px] max-w-[796px] space-y-6 shrink-0">
-          <span className="font-['Montserrat'] font-light text-xs sm:text-base lg:text-[18px] leading-relaxed lg:leading-[27px] tracking-[3.6px] uppercase text-[#CCCCCC] block">
+      <div className="relative z-10 w-full max-w-[1920px] mx-auto px-4 sm:px-8 lg:px-12 xl:pl-[100px] xl:pr-[70px] flex flex-col lg:flex-row items-center justify-between gap-8 lg:gap-12 xl:gap-[64px] min-h-[559px]">
+        {/* Left Column - Text Content */}
+        <div className="w-full lg:w-1/2 max-w-[796px] space-y-6">
+          <span className="font-['Montserrat'] font-light text-xs sm:text-sm lg:text-[14px] xl:text-[16px] 2xl:text-[18px] leading-relaxed xl:leading-[27px] tracking-[3.6px] uppercase text-[#CCCCCC] block">
             PERSONALIZE YOUR SPACE
           </span>
 
-          <h2 className="font-['Jost'] font-bold text-3xl sm:text-4xl lg:text-[40px] leading-tight lg:leading-[54px] tracking-normal uppercase text-[#004AAD]">
+          <h2 className="font-['Jost'] font-bold text-2xl sm:text-3xl lg:text-[28px] xl:text-[34px] 2xl:text-[40px] leading-tight lg:leading-[38px] xl:leading-[46px] 2xl:leading-[54px] tracking-normal uppercase text-[#004AAD]">
             DIY WITH GLASS BLOCKS
           </h2>
 
-          <p className="font-['Montserrat'] font-normal text-sm sm:text-base lg:text-[18px] leading-relaxed lg:leading-[27px] tracking-normal text-[#E0E0E0]">
+          <p className="font-['Montserrat'] font-normal text-sm lg:text-[14px] xl:text-[16px] 2xl:text-[18px] leading-relaxed lg:leading-[24px] xl:leading-[27px] tracking-normal text-[#E0E0E0]">
             First Impression Glass empowers DIY enthusiasts with high-quality glass blocks for creating custom windows. Their easy-to-install glass blocks come in various patterns and sizes, allowing for personalized and creative window designs. Each block is designed for simple installation, making it accessible even for beginners. The variety of patterns ensures a perfect fit for every style and preference.
           </p>
 
-          <p className="font-['Montserrat'] font-normal text-sm sm:text-base lg:text-[18px] leading-relaxed lg:leading-[27px] tracking-normal text-[#E0E0E0]">
+          <p className="font-['Montserrat'] font-normal text-sm lg:text-[14px] xl:text-[16px] 2xl:text-[18px] leading-relaxed lg:leading-[24px] xl:leading-[27px] tracking-normal text-[#E0E0E0]">
             Detailed guidance and support from their skilled staff help you through every step of the process. Whether you&apos;re looking to add a decorative touch or enhance privacy, these glass block windows offer versatile solutions. The durable construction of the blocks ensures long-lasting beauty and functionality. With First Impression Glass, you can achieve professional-looking results that transform your space.
           </p>
 
@@ -45,8 +45,8 @@ export function DiyGlassBlocksSection() {
           </div>
         </div>
 
-        {/* Right Column - Image Showcase Container (Width 910px, Height 559px, Left 960px, Right Gap 50px) */}
-        <div className="w-full lg:w-[750px] max-w-[910px] h-[350px] sm:h-[450px] lg:h-[559px] shrink-0 relative overflow-hidden shadow-2xl border border-white/20">
+        {/* Right Column - Image Showcase Container */}
+        <div className="w-full lg:w-1/2 max-w-[910px] h-[350px] sm:h-[450px] lg:h-[500px] xl:h-[559px] relative overflow-hidden shadow-2xl border border-white/20">
           <Image
             src="/Images/diy-glass-blocks.png"
             alt="DIY With Glass Blocks - Console Furniture Showcase"
