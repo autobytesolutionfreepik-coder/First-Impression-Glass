@@ -161,9 +161,8 @@ export function HeroSliderSection() {
             key={idx}
             onClick={() => setCurrentSlide(idx)}
             aria-label={`Go to slide ${idx + 1}`}
-            className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-              currentSlide === idx ? "w-8 bg-[#0055b8]" : "w-2 bg-white/50 hover:bg-white"
-            }`}
+            className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${currentSlide === idx ? "w-8 bg-[#0055b8]" : "w-2 bg-white/50 hover:bg-white"
+              }`}
           />
         ))}
       </div>
