@@ -134,7 +134,7 @@ export const GLASS_BLOCKS_DATA: GlassBlockItem[] = [
     dimensions: '8" × 8" × 4" & Modular Multi-Sizes',
     privacyLevel: "Ultra-High",
     lightTransmission: "75%",
-    thumbnail: "/Blocks/6546532135.jpg",
+    thumbnail: "/images/configurator/block_diamond_cut.png",
     description:
       "Architectural textured block with faceted diagonal prisms and micro-stipple frosting for maximum privacy, obscurity, and dynamic sparkling light dispersion.",
     specifications: {

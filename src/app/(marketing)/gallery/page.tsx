@@ -31,9 +31,10 @@ interface GalleryItemType {
 }
 
 const BASE_GALLERY_ITEMS: GalleryItemType[] = [
+  // GLASS STAIRS
   {
-    id: 1,
-    title: "Structural Glass Staircase",
+    id: "stairs-1",
+    title: "Structural Glass Floating Staircase",
     category: "Glass Stairs",
     tags: ["Glass Stairs", "Residential"],
     image: "/Images/gallery.png",
@@ -41,76 +42,309 @@ const BASE_GALLERY_ITEMS: GalleryItemType[] = [
     col: 1,
   },
   {
-    id: 2,
-    title: "Cobalt Blue Glass Block Inset",
-    category: "Glass Blocks",
-    tags: ["Glass Blocks", "Commercial"],
-    image: "/Images/gallery1.png",
-    aspect: "h-[240px] sm:h-[280px]",
-    col: 2,
-  },
-  {
-    id: 3,
-    title: "Hopper Vent Glass Block Window",
-    category: "Glass Windows",
-    tags: ["Glass Windows", "Residential"],
-    image: "/Images/gallery2.png",
-    aspect: "h-[460px] lg:h-[540px]",
-    col: 3,
-  },
-  {
-    id: 4,
-    title: "Atrium Glass Balustrade & Stairwell",
-    category: "Commercial",
-    tags: ["Commercial", "Glass Flooring"],
-    image: "/Images/galler3.jpg",
-    aspect: "h-[240px] sm:h-[280px]",
-    col: 1,
-  },
-  {
-    id: 5,
-    title: "Textured Heavy Glass Partition",
-    category: "Glass Blocks",
-    tags: ["Glass Blocks", "Commercial"],
-    image: "/Images/gallery4.png",
-    aspect: "h-[460px] lg:h-[540px]",
-    col: 2,
-  },
-  {
-    id: 6,
+    id: "stairs-2",
     title: "Cantilevered Glass Treads",
     category: "Glass Stairs",
     tags: ["Glass Stairs", "Residential"],
     image: "/Images/gallery5.png",
-    aspect: "h-[240px] sm:h-[280px]",
-    col: 3,
-  },
-  {
-    id: 7,
-    title: "Illuminated Perimeter Glass Wall",
-    category: "Glass Windows",
-    tags: ["Glass Windows", "Commercial"],
-    image: "/Images/gallery6.png",
-    aspect: "h-[240px] sm:h-[280px]",
-    col: 1,
-  },
-  {
-    id: 8,
-    title: "Luxury Garage Structural Glass Floor",
-    category: "Glass Flooring",
-    tags: ["Glass Flooring", "Residential", "Commercial"],
-    image: "/Full%20view/468500743_1026147415936631_5231965338569688368_n.jpg",
-    aspect: "h-[320px] sm:h-[360px]",
+    aspect: "h-[260px] sm:h-[300px]",
     col: 2,
   },
   {
-    id: 9,
-    title: "Architectural Glass Floor Walkway",
+    id: "stairs-3",
+    title: "Heavy Glass Floating Steps & Balustrades",
+    category: "Glass Stairs",
+    tags: ["Glass Stairs", "Residential", "Commercial"],
+    image: "/Images/glass-stairs.png",
+    aspect: "h-[360px] sm:h-[420px]",
+    col: 3,
+  },
+  {
+    id: "stairs-4",
+    title: "Commercial Atrium Glass Stairwell",
+    category: "Glass Stairs",
+    tags: ["Glass Stairs", "Commercial"],
+    image: "/Images/galler3.jpg",
+    aspect: "h-[280px] sm:h-[320px]",
+    col: 1,
+  },
+
+  // GLASS FLOORING
+  {
+    id: "flooring-1",
+    title: "Subterranean Garage Structural Glass Floor",
+    category: "Glass Flooring",
+    tags: ["Glass Flooring", "Residential", "Commercial"],
+    image: "/Full%20view/468500743_1026147415936631_5231965338569688368_n.jpg",
+    aspect: "h-[360px] sm:h-[420px]",
+    col: 2,
+  },
+  {
+    id: "flooring-2",
+    title: "Cantilevered Structural Glass Floor Walkway",
     category: "Glass Flooring",
     tags: ["Glass Flooring", "Residential"],
     image: "/Full%20view/468527346_1026147119269994_960256482555737942_n.jpg",
     aspect: "h-[460px] lg:h-[540px]",
     col: 3,
+  },
+  {
+    id: "flooring-3",
+    title: "The Crystal Foundation Villa Glass Floor",
+    category: "Glass Flooring",
+    tags: ["Glass Flooring", "Residential", "Commercial"],
+    image: "/Images/The-Crystal-Foundation-Villa.jpg",
+    aspect: "h-[340px] sm:h-[380px]",
+    col: 1,
+  },
+  {
+    id: "flooring-4",
+    title: "Multi-Layer Laminated Heavy Glass Deck",
+    category: "Glass Flooring",
+    tags: ["Glass Flooring", "Commercial"],
+    image: "/Images/thick.png",
+    aspect: "h-[280px] sm:h-[320px]",
+    col: 2,
+  },
+
+  // GLASS WINDOWS
+  {
+    id: "window-1",
+    title: "Hopper Vent Glass Block Privacy Window",
+    category: "Glass Windows",
+    tags: ["Glass Windows", "Residential"],
+    image: "/Images/gallery2.png",
+    aspect: "h-[440px] lg:h-[500px]",
+    col: 3,
+  },
+  {
+    id: "window-2",
+    title: "Illuminated Perimeter Glass Wall Window",
+    category: "Glass Windows",
+    tags: ["Glass Windows", "Commercial"],
+    image: "/Images/gallery6.png",
+    aspect: "h-[260px] sm:h-[300px]",
+    col: 1,
+  },
+  {
+    id: "window-3",
+    title: "Architectural Glass Block Bathroom Window",
+    category: "Glass Windows",
+    tags: ["Glass Windows", "Residential"],
+    image: "/Images/glass-block-for-window.png",
+    aspect: "h-[320px] sm:h-[360px]",
+    col: 2,
+  },
+  {
+    id: "window-4",
+    title: "High-Security Exterior Brick Glass Block Window",
+    category: "Glass Windows",
+    tags: ["Glass Windows", "Residential", "Commercial"],
+    image: "/Full%20view/Resized_FullSizeR.jpeg",
+    aspect: "h-[340px] sm:h-[400px]",
+    col: 3,
+  },
+  {
+    id: "window-5",
+    title: "Floor-to-Ceiling Vertical Fluted Window",
+    category: "Glass Windows",
+    tags: ["Glass Windows", "Residential"],
+    image: "/Full%20view/IMG_1047.png",
+    aspect: "h-[460px] lg:h-[520px]",
+    col: 1,
+  },
+  {
+    id: "window-6",
+    title: "Custom Hardwood-Trimmed Glass Block Window",
+    category: "Glass Windows",
+    tags: ["Glass Windows", "Residential"],
+    image: "/Full%20view/asfsaffffsf.jpg",
+    aspect: "h-[300px] sm:h-[340px]",
+    col: 2,
+  },
+  {
+    id: "window-7",
+    title: "Highland Park Brick Facade Window",
+    category: "Glass Windows",
+    tags: ["Glass Windows", "Residential"],
+    image: "/Full%20view/Resized_IMG_3674.jpeg",
+    aspect: "h-[340px] sm:h-[380px]",
+    col: 3,
+  },
+  {
+    id: "window-8",
+    title: "Panoramic Curved Glass Block Window",
+    category: "Glass Windows",
+    tags: ["Glass Windows", "Residential"],
+    image: "/Full%20view/UltimatePhotoEditor_2025_12_10_10_12_18.png",
+    aspect: "h-[360px] sm:h-[420px]",
+    col: 1,
+  },
+  {
+    id: "window-9",
+    title: "Geometric Soaking Tub Feature Window",
+    category: "Glass Windows",
+    tags: ["Glass Windows", "Residential"],
+    image: "/Full%20view/Resized_IMG_7452.jpeg",
+    aspect: "h-[320px] sm:h-[360px]",
+    col: 2,
+  },
+
+  // COMMERCIAL
+  {
+    id: "commercial-1",
+    title: "Metropolitan Business Hub Multi-Story Atrium",
+    category: "Commercial",
+    tags: ["Commercial", "Glass Blocks"],
+    image: "/Full%20view/743730682_122221989290363774_3516336203604585042_n.jpg",
+    aspect: "h-[460px] lg:h-[540px]",
+    col: 3,
+  },
+  {
+    id: "commercial-2",
+    title: "Curved Cylindrical Exterior Glass Block Tower",
+    category: "Commercial",
+    tags: ["Commercial", "Glass Blocks"],
+    image: "/Full%20view/751549601_122222613098363774_3038091741120048681_n.jpg",
+    aspect: "h-[380px] sm:h-[440px]",
+    col: 1,
+  },
+  {
+    id: "commercial-3",
+    title: "Linear Stacked Glass Brick Design Pavilion",
+    category: "Commercial",
+    tags: ["Commercial", "Glass Blocks"],
+    image: "/Full%20view/IMG_4873.jpeg",
+    aspect: "h-[300px] sm:h-[340px]",
+    col: 2,
+  },
+  {
+    id: "commercial-4",
+    title: "Frameless Structural Glass Partition Walls",
+    category: "Commercial",
+    tags: ["Commercial"],
+    image: "/Images/Structural-Glass-Walls.jpg",
+    aspect: "h-[360px] sm:h-[400px]",
+    col: 3,
+  },
+  {
+    id: "commercial-5",
+    title: "Cobalt Blue Commercial Glass Block Inset",
+    category: "Commercial",
+    tags: ["Commercial", "Glass Blocks"],
+    image: "/Images/gallery1.png",
+    aspect: "h-[260px] sm:h-[300px]",
+    col: 1,
+  },
+  {
+    id: "commercial-6",
+    title: "Textured Heavy Glass Partition",
+    category: "Commercial",
+    tags: ["Commercial", "Glass Blocks"],
+    image: "/Images/gallery4.png",
+    aspect: "h-[440px] lg:h-[500px]",
+    col: 2,
+  },
+
+  // RESIDENTIAL
+  {
+    id: "residential-1",
+    title: "Curved Aqua Wave Walk-In Shower",
+    category: "Residential",
+    tags: ["Residential", "Glass Blocks"],
+    image: "/Full%20view/Resized_IMG_1413.jpeg",
+    aspect: "h-[420px] lg:h-[480px]",
+    col: 3,
+  },
+  {
+    id: "residential-2",
+    title: "Azure Cobalt Blue Curved Shower Enclosure",
+    category: "Residential",
+    tags: ["Residential", "Glass Blocks"],
+    image: "/Full%20view/shower1afnlsml.jpg",
+    aspect: "h-[400px] lg:h-[460px]",
+    col: 1,
+  },
+  {
+    id: "residential-3",
+    title: "Diamond Cut Walk-In Shower Partition",
+    category: "Residential",
+    tags: ["Residential", "Glass Blocks"],
+    image: "/Full%20view/20221029_111629-1-rotated.jpg",
+    aspect: "h-[380px] sm:h-[440px]",
+    col: 2,
+  },
+  {
+    id: "residential-4",
+    title: "Artisan Mosaic Curb Glass Block Shower",
+    category: "Residential",
+    tags: ["Residential", "Glass Blocks"],
+    image: "/Full%20view/b82087c8dc9505e30719c50c20a75b71.jpg",
+    aspect: "h-[360px] sm:h-[420px]",
+    col: 3,
+  },
+  {
+    id: "residential-5",
+    title: "Stepped Walk-In Shower Wall Next to Tub",
+    category: "Residential",
+    tags: ["Residential", "Glass Blocks"],
+    image: "/Full%20view/Bathroom-remodeling-with-a-glass-block-shower-Columbus-Ohio-SGB_004_082.jpg",
+    aspect: "h-[400px] lg:h-[460px]",
+    col: 1,
+  },
+  {
+    id: "residential-6",
+    title: "Stepped Shower with Bullnose Finishing",
+    category: "Residential",
+    tags: ["Residential", "Glass Blocks"],
+    image: "/Full%20view/Resized_IMG_7093.jpeg",
+    aspect: "h-[360px] sm:h-[400px]",
+    col: 2,
+  },
+  {
+    id: "residential-7",
+    title: "Angled Glass Block Partition Behind Tub",
+    category: "Residential",
+    tags: ["Residential", "Glass Blocks"],
+    image: "/Full%20view/Resized_IMG_1296.jpeg",
+    aspect: "h-[340px] sm:h-[380px]",
+    col: 3,
+  },
+  {
+    id: "residential-8",
+    title: "Pony Wall Walk-In Shower Partition",
+    category: "Residential",
+    tags: ["Residential", "Glass Blocks"],
+    image: "/Full%20view/Resized_IMG_0972.jpeg",
+    aspect: "h-[300px] sm:h-[340px]",
+    col: 1,
+  },
+  {
+    id: "residential-9",
+    title: "Curved Amber Accent Shower Stall",
+    category: "Residential",
+    tags: ["Residential", "Glass Blocks"],
+    image: "/Full%20view/Shower.jpg",
+    aspect: "h-[360px] sm:h-[420px]",
+    col: 2,
+  },
+  {
+    id: "residential-10",
+    title: "Precision Radius Curve Glass Block Wall",
+    category: "Residential",
+    tags: ["Residential", "Glass Blocks"],
+    image: "/Full%20view/Resized_IMG_0458.jpeg",
+    aspect: "h-[380px] sm:h-[440px]",
+    col: 3,
+  },
+  {
+    id: "residential-11",
+    title: "Modular Geometric Glass Block Wall Inset",
+    category: "Residential",
+    tags: ["Residential", "Glass Blocks"],
+    image: "/Full%20view/Resized_IMG_0222.jpeg",
+    aspect: "h-[340px] sm:h-[380px]",
+    col: 1,
   },
 ];
 
@@ -164,17 +398,24 @@ export default function GalleryPage() {
     badge: `${block.installations.length} Real Installations`,
   }));
 
-  // Filter items based on active category
+  // Filter items based on active category and dynamically balance across 3 columns
   const getFilteredItems = () => {
+    let rawItems: GalleryItemType[] = [];
     if (activeCategory === "All Projects") {
-      return [...blockGalleryItems, ...BASE_GALLERY_ITEMS];
+      rawItems = [...blockGalleryItems, ...BASE_GALLERY_ITEMS];
+    } else if (activeCategory === "Glass Blocks") {
+      rawItems = blockGalleryItems;
+    } else {
+      rawItems = BASE_GALLERY_ITEMS.filter(
+        (item) => item.category === activeCategory || item.tags.includes(activeCategory)
+      );
     }
-    if (activeCategory === "Glass Blocks") {
-      return blockGalleryItems;
-    }
-    return BASE_GALLERY_ITEMS.filter(
-      (item) => item.category === activeCategory || item.tags.includes(activeCategory)
-    );
+
+    // Re-assign column numbers (1, 2, 3) to ensure perfectly balanced masonry columns in every category
+    return rawItems.map((item, index) => ({
+      ...item,
+      col: (index % 3) + 1,
+    }));
   };
 
   const currentItems = getFilteredItems();
