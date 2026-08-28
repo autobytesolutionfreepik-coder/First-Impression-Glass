@@ -44,7 +44,7 @@ export default function ProductsPage() {
             CUSTOM GLASS PRODUCTS
           </h1>
           <p className="font-['Jost'] font-medium text-sm sm:text-md lg:text-[18px] leading-normal sm:leading-[36px] tracking-normal text-white uppercase w-full max-w-[570.22px] mx-auto text-center [text-shadow:0px_0px_2.1px_#000000]">
-            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when designers
+            Engineered glass masonry, custom architectural showers, structural flooring, and bespoke frameless wall systems.
           </p>
 
           <div className="pt-4 flex flex-wrap justify-center items-center gap-4">
@@ -143,7 +143,7 @@ export default function ProductsPage() {
             </h2>
 
             <p className="font-['Montserrat'] font-normal text-xs sm:text-sm lg:text-[15px] leading-relaxed text-gray-600">
-              Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled
+              Engineered for seamless architectural integration, our structural glass wall systems provide uninterrupted light flow, exceptional structural rigidity, and customized acoustic isolation for contemporary interiors.
             </p>
 
             {/* Checkmark Bullets */}
@@ -175,7 +175,7 @@ export default function ProductsPage() {
                 BESPOKE CUSTOMIZATION
               </h2>
               <p className="font-['Montserrat'] font-normal text-xs sm:text-sm lg:text-[15px] leading-relaxed text-gray-600 max-w-xl">
-                Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when
+                Every project is fabricated to precise client specifications, from low-iron clarity to tailored solar control coatings and architectural colorways.
               </p>
             </div>
 
@@ -202,7 +202,7 @@ export default function ProductsPage() {
                   GLASS COLORS
                 </h3>
                 <p className="font-['Inter'] font-normal text-xs sm:text-sm leading-relaxed text-gray-500">
-                  Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been
+                  Ultra-clear low iron Starphire, bronze, cobalt blue, emerald green, and custom tinted interlayer options.
                 </p>
               </div>
             </div>
@@ -217,7 +217,7 @@ export default function ProductsPage() {
                   PATTERNS
                 </h3>
                 <p className="font-['Inter'] font-normal text-xs sm:text-sm leading-relaxed text-gray-500">
-                  Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been
+                  Wave, vertical fluted, reeded, diamond-cut prismatic, cross-reeded, and clear view selections.
                 </p>
               </div>
             </div>
@@ -232,7 +232,7 @@ export default function ProductsPage() {
                   TEXTURES
                 </h3>
                 <p className="font-['Inter'] font-normal text-xs sm:text-sm leading-relaxed text-gray-500">
-                  Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been
+                  Acid-etched satin, sandblasted privacy, micro-stippling, and textured anti-slip flooring finishes.
                 </p>
               </div>
             </div>
@@ -247,7 +247,7 @@ export default function ProductsPage() {
                   COATINGS
                 </h3>
                 <p className="font-['Inter'] font-normal text-xs sm:text-sm leading-relaxed text-gray-500">
-                  Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been
+                  Low-E solar reflectance, hydrophobic self-cleaning, anti-reflective, and ceramic frit architectural coatings.
                 </p>
               </div>
             </div>

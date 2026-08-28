@@ -3,7 +3,9 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Eye, Layers, Sparkles } from "lucide-react";
+import { GLASS_BLOCKS_DATA, GlassBlockItem } from "@/data/glass-blocks-gallery";
+import BlockFullViewModal from "@/components/gallery/BlockFullViewModal";
 
 const CATEGORIES = [
   "All Projects",
@@ -15,7 +17,20 @@ const CATEGORIES = [
   "Residential",
 ];
 
-const GALLERY_ITEMS = [
+interface GalleryItemType {
+  id: string | number;
+  title: string;
+  category: string;
+  tags: string[];
+  image: string;
+  aspect: string;
+  col: number;
+  isInteractiveBlock?: boolean;
+  blockData?: GlassBlockItem;
+  badge?: string;
+}
+
+const BASE_GALLERY_ITEMS: GalleryItemType[] = [
   {
     id: 1,
     title: "Structural Glass Staircase",
@@ -79,6 +94,24 @@ const GALLERY_ITEMS = [
     aspect: "h-[240px] sm:h-[280px]",
     col: 1,
   },
+  {
+    id: 8,
+    title: "Luxury Garage Structural Glass Floor",
+    category: "Glass Flooring",
+    tags: ["Glass Flooring", "Residential", "Commercial"],
+    image: "/Full%20view/468500743_1026147415936631_5231965338569688368_n.jpg",
+    aspect: "h-[320px] sm:h-[360px]",
+    col: 2,
+  },
+  {
+    id: 9,
+    title: "Architectural Glass Floor Walkway",
+    category: "Glass Flooring",
+    tags: ["Glass Flooring", "Residential"],
+    image: "/Full%20view/468527346_1026147119269994_960256482555737942_n.jpg",
+    aspect: "h-[460px] lg:h-[540px]",
+    col: 3,
+  },
 ];
 
 // Client-side animated counter component that handles SSR gracefully
@@ -115,14 +148,36 @@ function Counter({ target, suffix = "%" }: { target: number; suffix?: string }) 
 
 export default function GalleryPage() {
   const [activeCategory, setActiveCategory] = useState("All Projects");
+  const [selectedBlockForModal, setSelectedBlockForModal] = useState<GlassBlockItem | null>(null);
 
-  const filteredItems =
-    activeCategory === "All Projects"
-      ? GALLERY_ITEMS
-      : GALLERY_ITEMS.filter(
-          (item) =>
-            item.category === activeCategory || item.tags.includes(activeCategory)
-        );
+  // Convert Glass Blocks into gallery items
+  const blockGalleryItems: GalleryItemType[] = GLASS_BLOCKS_DATA.map((block, idx) => ({
+    id: `block-${block.id}`,
+    title: block.name,
+    category: "Glass Blocks",
+    tags: ["Glass Blocks", "Residential", "Commercial"],
+    image: block.thumbnail,
+    aspect: idx % 2 === 0 ? "h-[360px] sm:h-[420px]" : "h-[300px] sm:h-[350px]",
+    col: (idx % 3) + 1,
+    isInteractiveBlock: true,
+    blockData: block,
+    badge: `${block.installations.length} Real Installations`,
+  }));
+
+  // Filter items based on active category
+  const getFilteredItems = () => {
+    if (activeCategory === "All Projects") {
+      return [...blockGalleryItems, ...BASE_GALLERY_ITEMS];
+    }
+    if (activeCategory === "Glass Blocks") {
+      return blockGalleryItems;
+    }
+    return BASE_GALLERY_ITEMS.filter(
+      (item) => item.category === activeCategory || item.tags.includes(activeCategory)
+    );
+  };
+
+  const currentItems = getFilteredItems();
 
   return (
     <div className="w-full bg-white text-gray-900 select-text overflow-x-hidden">
@@ -139,7 +194,7 @@ export default function GalleryPage() {
             ARCHITECTURAL VISION REALIZED
           </h1>
           <p className="font-['Jost'] font-medium text-sm sm:text-md lg:text-[18px] leading-normal sm:leading-[36px] tracking-normal text-white uppercase w-full max-w-[570.22px] mx-auto text-center [text-shadow:0px_0px_2.1px_#000000]">
-            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when designers
+            Explore our portfolio of engineered glass block installations, architectural partitions, luxury walk-in showers, and structural glass features.
           </p>
 
           <div className="pt-4">
@@ -155,7 +210,7 @@ export default function GalleryPage() {
 
       {/* SECTION 2: FILTER TABS & MASONRY GALLERY (Figma Screenshot 2) */}
       <section id="masonry-gallery" className="py-16 lg:py-24 bg-white">
-        <div className="w-full max-w-[1728px] mx-auto px-4 sm:px-8 lg:px-12 space-y-12">
+        <div className="w-full max-w-[1728px] mx-auto px-4 sm:px-8 lg:px-12 space-y-10">
           {/* Category Filter Tabs */}
           <div className="flex items-center justify-center flex-wrap gap-6 sm:gap-10 border-b border-gray-200 pb-4 overflow-x-auto">
             {CATEGORIES.map((cat) => {
@@ -171,21 +226,68 @@ export default function GalleryPage() {
                   }`}
                 >
                   {cat}
+                  {cat === "Glass Blocks" && (
+                    <span className="ml-1.5 px-1.5 py-0.5 text-[10px] uppercase font-bold bg-amber-500 text-white rounded-full">
+                      5 Styles
+                    </span>
+                  )}
                 </button>
               );
             })}
           </div>
 
+          {/* Interactive Feature Banner for Glass Blocks */}
+          {activeCategory === "Glass Blocks" && (
+            <div className="bg-gradient-to-r from-slate-900 via-[#004AAD]/90 to-slate-900 text-white p-6 sm:p-8 rounded-xl shadow-lg flex flex-col md:flex-row items-center justify-between gap-6 border border-white/10">
+              <div className="space-y-2 text-center md:text-left">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 border border-amber-500/30 text-xs font-semibold uppercase tracking-wider">
+                  <Sparkles className="w-3.5 h-3.5" />
+                  Interactive Block Lightbox
+                </div>
+                <h3 className="font-['Jost'] font-bold text-xl sm:text-2xl uppercase tracking-wide">
+                  Explore Glass Block Styles & Real Installations
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-200 max-w-2xl font-['Montserrat']">
+                  Click on any glass block pattern below to launch the full-view gallery popup and browse real-world residential and commercial installations with interactive arrow navigation.
+                </p>
+              </div>
+
+              <div className="flex items-center gap-3 shrink-0">
+                <Link
+                  href="/estimate"
+                  className="px-5 py-2.5 bg-amber-500 hover:bg-amber-400 text-slate-950 font-['Jost'] font-bold text-xs uppercase tracking-wider rounded-lg transition shadow-md"
+                >
+                  Request Quote
+                </Link>
+                <Link
+                  href="/configurator"
+                  className="px-4 py-2.5 bg-white/10 hover:bg-white/20 text-white font-['Jost'] font-semibold text-xs uppercase tracking-wider rounded-lg border border-white/20 transition"
+                >
+                  3D Studio
+                </Link>
+              </div>
+            </div>
+          )}
+
           {/* Masonry / Custom Grid matching Figma Screenshot 2 layout */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-start">
             {/* Column 1 */}
             <div className="space-y-6 lg:space-y-8">
-              {filteredItems
+              {currentItems
                 .filter((item) => item.col === 1)
                 .map((item) => (
                   <div
                     key={item.id}
-                    className={`relative w-full ${item.aspect} rounded-sm overflow-hidden bg-gray-100 group shadow-md hover:shadow-xl transition duration-500`}
+                    onClick={() => {
+                      if (item.blockData) {
+                        setSelectedBlockForModal(item.blockData);
+                      }
+                    }}
+                    className={`relative w-full ${
+                      item.aspect
+                    } rounded-sm overflow-hidden bg-gray-100 group shadow-md hover:shadow-2xl transition duration-500 ${
+                      item.isInteractiveBlock ? "cursor-pointer ring-1 ring-black/5 hover:ring-2 hover:ring-amber-500" : ""
+                    }`}
                   >
                     <Image
                       src={item.image}
@@ -193,10 +295,31 @@ export default function GalleryPage() {
                       fill
                       className="object-cover object-center group-hover:scale-105 transition duration-700"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
-                      <span className="font-['Jost'] font-bold text-white text-lg uppercase">
+
+                    {/* Interactive Block Badge */}
+                    {item.badge && (
+                      <div className="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md text-amber-300 border border-amber-500/40 text-[11px] font-bold shadow-lg flex items-center gap-1.5">
+                        <Layers className="w-3.5 h-3.5 text-amber-400" />
+                        <span>{item.badge}</span>
+                      </div>
+                    )}
+
+                    {/* Hover Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
+                      {item.isInteractiveBlock && (
+                        <div className="mb-2 inline-flex items-center gap-1.5 text-amber-400 text-xs font-semibold uppercase tracking-wider">
+                          <Eye className="w-4 h-4" />
+                          <span>Click to View All Installations</span>
+                        </div>
+                      )}
+                      <span className="font-['Jost'] font-bold text-white text-lg sm:text-xl uppercase">
                         {item.title}
                       </span>
+                      {item.blockData && (
+                        <p className="text-xs text-slate-300 line-clamp-2 mt-1 font-['Montserrat']">
+                          {item.blockData.description}
+                        </p>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -204,12 +327,21 @@ export default function GalleryPage() {
 
             {/* Column 2 */}
             <div className="space-y-6 lg:space-y-8">
-              {filteredItems
+              {currentItems
                 .filter((item) => item.col === 2)
                 .map((item) => (
                   <div
                     key={item.id}
-                    className={`relative w-full ${item.aspect} rounded-sm overflow-hidden bg-gray-100 group shadow-md hover:shadow-xl transition duration-500`}
+                    onClick={() => {
+                      if (item.blockData) {
+                        setSelectedBlockForModal(item.blockData);
+                      }
+                    }}
+                    className={`relative w-full ${
+                      item.aspect
+                    } rounded-sm overflow-hidden bg-gray-100 group shadow-md hover:shadow-2xl transition duration-500 ${
+                      item.isInteractiveBlock ? "cursor-pointer ring-1 ring-black/5 hover:ring-2 hover:ring-amber-500" : ""
+                    }`}
                   >
                     <Image
                       src={item.image}
@@ -217,10 +349,31 @@ export default function GalleryPage() {
                       fill
                       className="object-cover object-center group-hover:scale-105 transition duration-700"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
-                      <span className="font-['Jost'] font-bold text-white text-lg uppercase">
+
+                    {/* Interactive Block Badge */}
+                    {item.badge && (
+                      <div className="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md text-amber-300 border border-amber-500/40 text-[11px] font-bold shadow-lg flex items-center gap-1.5">
+                        <Layers className="w-3.5 h-3.5 text-amber-400" />
+                        <span>{item.badge}</span>
+                      </div>
+                    )}
+
+                    {/* Hover Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
+                      {item.isInteractiveBlock && (
+                        <div className="mb-2 inline-flex items-center gap-1.5 text-amber-400 text-xs font-semibold uppercase tracking-wider">
+                          <Eye className="w-4 h-4" />
+                          <span>Click to View All Installations</span>
+                        </div>
+                      )}
+                      <span className="font-['Jost'] font-bold text-white text-lg sm:text-xl uppercase">
                         {item.title}
                       </span>
+                      {item.blockData && (
+                        <p className="text-xs text-slate-300 line-clamp-2 mt-1 font-['Montserrat']">
+                          {item.blockData.description}
+                        </p>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -228,12 +381,21 @@ export default function GalleryPage() {
 
             {/* Column 3 */}
             <div className="space-y-6 lg:space-y-8">
-              {filteredItems
+              {currentItems
                 .filter((item) => item.col === 3)
                 .map((item) => (
                   <div
                     key={item.id}
-                    className={`relative w-full ${item.aspect} rounded-sm overflow-hidden bg-gray-100 group shadow-md hover:shadow-xl transition duration-500`}
+                    onClick={() => {
+                      if (item.blockData) {
+                        setSelectedBlockForModal(item.blockData);
+                      }
+                    }}
+                    className={`relative w-full ${
+                      item.aspect
+                    } rounded-sm overflow-hidden bg-gray-100 group shadow-md hover:shadow-2xl transition duration-500 ${
+                      item.isInteractiveBlock ? "cursor-pointer ring-1 ring-black/5 hover:ring-2 hover:ring-amber-500" : ""
+                    }`}
                   >
                     <Image
                       src={item.image}
@@ -241,10 +403,31 @@ export default function GalleryPage() {
                       fill
                       className="object-cover object-center group-hover:scale-105 transition duration-700"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex items-end p-6">
-                      <span className="font-['Jost'] font-bold text-white text-lg uppercase">
+
+                    {/* Interactive Block Badge */}
+                    {item.badge && (
+                      <div className="absolute top-4 right-4 z-10 px-3 py-1 rounded-full bg-slate-950/80 backdrop-blur-md text-amber-300 border border-amber-500/40 text-[11px] font-bold shadow-lg flex items-center gap-1.5">
+                        <Layers className="w-3.5 h-3.5 text-amber-400" />
+                        <span>{item.badge}</span>
+                      </div>
+                    )}
+
+                    {/* Hover Overlay */}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/30 to-transparent opacity-0 group-hover:opacity-100 transition duration-300 flex flex-col justify-end p-6">
+                      {item.isInteractiveBlock && (
+                        <div className="mb-2 inline-flex items-center gap-1.5 text-amber-400 text-xs font-semibold uppercase tracking-wider">
+                          <Eye className="w-4 h-4" />
+                          <span>Click to View All Installations</span>
+                        </div>
+                      )}
+                      <span className="font-['Jost'] font-bold text-white text-lg sm:text-xl uppercase">
                         {item.title}
                       </span>
+                      {item.blockData && (
+                        <p className="text-xs text-slate-300 line-clamp-2 mt-1 font-['Montserrat']">
+                          {item.blockData.description}
+                        </p>
+                      )}
                     </div>
                   </div>
                 ))}
@@ -265,7 +448,7 @@ export default function GalleryPage() {
               FROM ENCLOSED TO ENDLESS
             </h2>
             <p className="font-['Montserrat'] font-normal text-xs sm:text-sm lg:text-[15px] leading-relaxed text-gray-600">
-              Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled
+              Transforming conventional walled interiors into luminous, acoustically insulated environments using precision structural glass blocks, custom frameless partitions, and engineered glass flooring.
             </p>
 
             {/* Counters Row */}
@@ -306,7 +489,7 @@ export default function GalleryPage() {
               FEATURED COLLABORATIONS
             </h2>
             <p className="font-['Montserrat'] font-normal text-xs sm:text-sm text-gray-600">
-              Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when
+              Exemplary architectural collaborations across luxury residential estates and commercial developments.
             </p>
           </div>
 
@@ -358,7 +541,7 @@ export default function GalleryPage() {
                   METROPOLITAN BUSINESS HUB
                 </h3>
                 <p className="font-['Montserrat'] font-normal text-xs sm:text-sm text-gray-600 leading-relaxed">
-                  Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled
+                  High-profile architectural installation integrating vertical fluted glass blocks and structural light walls to enhance natural daylight penetration while exceeding acoustic isolation standards.
                 </p>
               </div>
 
@@ -420,7 +603,7 @@ export default function GalleryPage() {
                   THE CRYSTAL FOUNDATION VILLA
                 </h3>
                 <p className="font-['Montserrat'] font-normal text-xs sm:text-sm text-gray-600 leading-relaxed">
-                  Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled
+                  Engineered multi-layer laminated glass flooring panels installed across multi-level interior galleries, offering anti-slip textures, maximum load capacity, and stunning vertical sightlines.
                 </p>
               </div>
 
@@ -446,7 +629,7 @@ export default function GalleryPage() {
             READY TO TRANSFORM YOUR SPACE?
           </h2>
           <p className="font-['Montserrat'] font-normal text-xs sm:text-sm lg:text-base leading-relaxed text-gray-600 max-w-2xl mx-auto">
-            Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled
+            Consult with our structural glass specialists to select the ideal block patterns, calculate custom dimensions, or schedule a certified on-site measurement.
           </p>
 
           <div className="pt-4">
@@ -459,6 +642,14 @@ export default function GalleryPage() {
           </div>
         </div>
       </section>
+
+      {/* LIGHTBOX MODAL FOR FULL VIEW INSTALLATIONS */}
+      {selectedBlockForModal && (
+        <BlockFullViewModal
+          block={selectedBlockForModal}
+          onClose={() => setSelectedBlockForModal(null)}
+        />
+      )}
     </div>
   );
 }

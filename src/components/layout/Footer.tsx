@@ -27,7 +27,7 @@ export function Footer() {
             </Link>
 
             <p className="text-xs text-gray-500 leading-relaxed max-w-sm">
-              Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966,
+              Premier architectural glass, custom glass blocks, and structural glazing engineering for distinguished residential and commercial spaces nationwide.
             </p>
 
             {/* Social Icons */}

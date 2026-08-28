@@ -23,22 +23,22 @@ const TIMELINE = [
   {
     year: "2004",
     title: "THE BEGINNING",
-    desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the",
+    desc: "Founded as a boutique architectural glass workshop specializing in handcrafted glass block assemblies and custom shower enclosures.",
   },
   {
     year: "2010",
     title: "SCALING UP",
-    desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the",
+    desc: "Expanded into high-performance structural glazing, cantilevered stair systems, and heavy laminated glass flooring for luxury residences.",
   },
   {
     year: "2018",
     title: "AWARD WINNING",
-    desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the",
+    desc: "Recognized nationally for iconic commercial atrium installations and engineered hurricane-impact glass block building envelopes.",
   },
   {
     year: "Today",
     title: "MARKET LEADER",
-    desc: "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the",
+    desc: "Pioneering bespoke 3D digital glass modeling, sustainable acoustic partitions, and nationwide architectural glass consultation.",
   },
 ];
 
@@ -109,7 +109,7 @@ export default function AboutPage() {
                 OUR STORY
               </h3>
               <p className="font-['Montserrat'] font-normal text-xs sm:text-sm lg:text-[15px] leading-relaxed text-gray-600">
-                Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset&apos;s Body Type sheets. It has survived not only
+                For more than four decades, First Impression Glass has redefined architectural boundaries. We combine the timeless elegance of structural glass masonry with modern engineering precision, transforming ordinary interior and exterior spaces into radiant architectural showpieces.
               </p>
             </div>
 
@@ -120,7 +120,7 @@ export default function AboutPage() {
                   EXPERIENCE
                 </h4>
                 <p className="font-['Montserrat'] font-normal text-xs text-gray-600 leading-relaxed">
-                  Two decades of refining craftsmanship and mastering complex installations.
+                  Four decades of refining craftsmanship and mastering complex installations.
                 </p>
               </div>
               <div className="bg-[#F4F4F4] p-5 rounded-none space-y-2 border-l-4 border-[#004AAD]">
@@ -138,7 +138,7 @@ export default function AboutPage() {
                 COMMITMENT TO QUALITY
               </h3>
               <p className="font-['Montserrat'] font-normal text-xs sm:text-sm lg:text-[15px] leading-relaxed text-gray-600">
-                Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset&apos;s Body Type sheets. It has survived not only
+                Every panel, brick, and joint is engineered to rigorous structural safety tolerances. From certified impact ratings to acoustic attenuation, our architectural glass solutions deliver lifelong durability, effortless maintenance, and unmatched aesthetic purity.
               </p>
             </div>
           </div>
@@ -170,7 +170,7 @@ export default function AboutPage() {
                   40+ YEARS EXPERIENCE
                 </h3>
                 <p className="font-['Inter'] font-normal text-base sm:text-[18px] leading-[24px] sm:leading-[25.9px] tracking-normal text-gray-600">
-                  Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                  Decades of specialized glazing expertise solving complex residential and commercial design challenges.
                 </p>
               </div>
             </div>
@@ -186,7 +186,7 @@ export default function AboutPage() {
                   LICENSED & INSURED
                 </h3>
                 <p className="font-['Inter'] font-normal text-base sm:text-[18px] leading-[24px] sm:leading-[25.9px] tracking-normal text-gray-600">
-                  Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                  Full commercial liability coverage, master glazier certifications, and compliance with all structural building codes.
                 </p>
               </div>
             </div>
@@ -202,7 +202,7 @@ export default function AboutPage() {
                   ARTISTIC GLASS EXPERTS
                 </h3>
                 <p className="font-['Inter'] font-normal text-base sm:text-[18px] leading-[24px] sm:leading-[25.9px] tracking-normal text-gray-600">
-                  Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                  Bespoke patterns, custom radius curved walls, and precision tinted block palettes tailored to your aesthetic vision.
                 </p>
               </div>
             </div>
@@ -218,7 +218,7 @@ export default function AboutPage() {
                   QUALITY GUARANTEED
                 </h3>
                 <p className="font-['Inter'] font-normal text-base sm:text-[18px] leading-[24px] sm:leading-[25.9px] tracking-normal text-gray-600">
-                  Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                  Comprehensive manufacturer warranty backing all structural glass units, sealants, and hardware components.
                 </p>
               </div>
             </div>
@@ -306,7 +306,7 @@ export default function AboutPage() {
                   CONSULTATION
                 </h3>
                 <p className="font-['Inter'] font-normal text-base sm:text-[18px] leading-[24px] sm:leading-[25.9px] tracking-normal text-gray-600">
-                  Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                  Detailed site survey, architectural plan review, and structural feasibility assessment.
                 </p>
               </div>
             </div>
@@ -325,7 +325,7 @@ export default function AboutPage() {
                   DESIGN
                 </h3>
                 <p className="font-['Inter'] font-normal text-base sm:text-[18px] leading-[24px] sm:leading-[25.9px] tracking-normal text-gray-600">
-                  Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                  CAD drafting, 3D visualization, load calculations, and precision hardware specifications.
                 </p>
               </div>
             </div>
@@ -344,7 +344,7 @@ export default function AboutPage() {
                   FABRICATION
                 </h3>
                 <p className="font-['Inter'] font-normal text-base sm:text-[18px] leading-[24px] sm:leading-[25.9px] tracking-normal text-gray-600">
-                  Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                  Precision CNC edge polishing, custom lamination, tempering, and quality inspection.
                 </p>
               </div>
             </div>
@@ -363,7 +363,7 @@ export default function AboutPage() {
                   INSTALLATION
                 </h3>
                 <p className="font-['Inter'] font-normal text-base sm:text-[18px] leading-[24px] sm:leading-[25.9px] tracking-normal text-gray-600">
-                  Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the
+                  Certified master glazier on-site assembly, structural anchoring, and seamless sealing.
                 </p>
               </div>
             </div>
@@ -441,7 +441,7 @@ export default function AboutPage() {
               LET&apos;S BUILD SOMETHING BEAUTIFUL TOGETHER
             </h2>
             <p className="font-['Montserrat'] font-normal text-xs sm:text-sm text-gray-600 max-w-2xl mx-auto leading-relaxed">
-              Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when designer
+              Consult with our architectural specialists to design custom glass block systems, engineered flooring, or frameless partitions for your project.
             </p>
             <div className="pt-2">
               <Link

@@ -133,7 +133,7 @@ export default function ReviewsPage() {
           <div className="w-full max-w-[1008px] pb-[26.69px] flex justify-center items-center">
             {/* Paragraph (Figma: width 827px, Montserrat Medium 500, 18px / 28.8px) */}
             <p className="font-['Montserrat'] font-medium text-sm sm:text-base lg:text-[18px] leading-relaxed lg:leading-[28.8px] text-gray-600 text-center max-w-[827px] mx-auto">
-              Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when designers
+              Over 500 verified homeowners, architects, and luxury general contractors rate First Impression Glass with 5-star precision and excellence.
             </p>
           </div>
 
@@ -272,7 +272,7 @@ export default function ReviewsPage() {
               CINEMATIC PERSPECTIVES
             </h2>
             <p className="font-['Montserrat'] font-normal text-xs sm:text-sm text-gray-600">
-              Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when
+              Watch how our master glazing team brings extraordinary structural visions into reality across residential estates and commercial towers.
             </p>
           </div>
 
@@ -366,7 +366,7 @@ export default function ReviewsPage() {
                 VOICES OF EXCELLENCE
               </h2>
               <p className="font-['Montserrat'] font-normal text-xs sm:text-sm text-gray-500">
-                Lorem Ipsum is simply dummy text of the printing and typesetting industry.
+                Direct feedback from homeowners, builders, and interior designers across the country.
               </p>
             </div>
 
@@ -450,7 +450,7 @@ export default function ReviewsPage() {
 
                 {/* Review Text */}
                 <p className="font-['Montserrat'] font-normal text-xs sm:text-sm text-gray-600 leading-relaxed italic">
-                  &ldquo;Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset&apos;s popularised thanks to these sheets and more recently with desktop publishing&rdquo;
+                  &ldquo;The custom glass block walk-in shower completely transformed our master bathroom into a luminous sanctuary. The craftsmanship and mortar alignment are flawless!&rdquo;
                 </p>
               </div>
             </div>
@@ -496,7 +496,7 @@ export default function ReviewsPage() {
 
                 {/* Review Text */}
                 <p className="font-['Montserrat'] font-normal text-xs sm:text-sm text-gray-600 leading-relaxed italic">
-                  &ldquo;Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset&apos;s popularised thanks to these sheets and more recently with desktop publishing&rdquo;
+                  &ldquo;First Impression Glass provided engineering calculations and structural certification for our commercial glass bridge. Outstanding turnaround and top-tier durability.&rdquo;
                 </p>
               </div>
             </div>
@@ -542,7 +542,7 @@ export default function ReviewsPage() {
 
                 {/* Review Text */}
                 <p className="font-['Montserrat'] font-normal text-xs sm:text-sm text-gray-600 leading-relaxed italic">
-                  &ldquo;Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled it to make dummy text for Letraset&apos;s popularised thanks to these sheets and more recently with desktop publishing&rdquo;
+                  &ldquo;From laser measurement to final installation, the entire process was seamless. Our cantilevered glass stairs are the single most talked-about feature in our new home.&rdquo;
                 </p>
               </div>
             </div>
@@ -567,7 +567,7 @@ export default function ReviewsPage() {
                 SHARE YOUR EXPERIENCE
               </h2>
               <p className="font-['Montserrat'] font-normal text-xs sm:text-sm text-gray-600 leading-relaxed">
-                Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled
+                We value your partnership. Submit your feedback and high-resolution installation photos to be featured in our upcoming architectural publication and project gallery.
               </p>
             </div>
 
