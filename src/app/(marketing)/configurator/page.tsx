@@ -21,9 +21,18 @@ export default function ConfiguratorPage() {
   return (
     <div className="w-full bg-white text-gray-900 select-text overflow-x-hidden">
       {/* SECTION 1: 3D STUDIO HERO BANNER */}
-      <section className="relative w-full py-16 lg:py-24 bg-gradient-to-b from-[#041627] to-[#0a2540] text-white overflow-hidden">
+      <section className="relative w-full min-h-[520px] lg:min-h-[580px] flex items-center justify-center py-20 lg:py-28 bg-[#041627] text-white overflow-hidden">
+        {/* Architectural Glass Background Image */}
+        <div
+          className="absolute inset-0 bg-cover bg-center opacity-35 scale-105 filter saturate-125"
+          style={{ backgroundImage: `url('/Images/contact-glass-room.png')` }}
+          aria-hidden="true"
+        />
+        {/* Luxury Vignette & Deep Blue Gradient Overlay */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#041627]/85 via-[#041627]/75 to-[#041627] backdrop-blur-[2px]" />
+
         {/* Subtle Ambient Glow */}
-        <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-sky-500/10 blur-[120px] pointer-events-none" />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[700px] h-[350px] bg-[#004AAD]/30 blur-[140px] pointer-events-none" />
 
         <div className="relative z-10 w-full max-w-[1728px] mx-auto px-4 sm:px-8 lg:px-12 text-center space-y-6">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-sky-500/20 text-sky-300 border border-sky-500/30 text-xs font-semibold uppercase tracking-wider rounded-full mx-auto">
