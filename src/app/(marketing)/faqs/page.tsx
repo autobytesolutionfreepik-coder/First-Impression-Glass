@@ -231,7 +231,7 @@ export default function FaqsPage() {
                       STILL HAVE QUESTIONS?
                     </h3>
                     <p className="font-['Montserrat'] font-normal text-xs text-gray-500 leading-relaxed">
-                      Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride
+                      Our structural glazing consultants are ready to assist with custom specifications, load ratings, building code compliance, and radius curve feasibility.
                     </p>
                   </div>
 
@@ -306,7 +306,7 @@ export default function FaqsPage() {
               SPEAK WITH A GLASS SPECIALIST
             </h2>
             <p className="font-['Montserrat'] font-normal text-xs sm:text-sm text-gray-600 max-w-3xl">
-              Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry&apos;s standard dummy text ever since 1966, when designers at Letraset and James Mosley, the librarian at St Bride Printing Library in London, took a 1914 Cicero translation and scrambled
+              Schedule a dedicated technical design review with our certified glass engineers to finalize dimensional calculations, anchor framing details, or jobsite deliveries.
             </p>
           </div>
 
