@@ -12,6 +12,7 @@ import {
   Wrench,
   MapPin,
 } from "lucide-react";
+import { cn } from "@/lib/utils";
 
 export const metadata = {
   title: "About Us | Over 40 Years of Glass Excellence | First Impression Glass",
@@ -243,15 +244,17 @@ export default function AboutPage() {
                 return (
                   <div
                     key={idx}
-                    className={`flex flex-col md:flex-row items-center ${
+                    className={cn(
+                      "flex flex-col md:flex-row items-center",
                       isEven ? "md:flex-row" : "md:flex-row-reverse"
-                    }`}
+                    )}
                   >
                     {/* Content Column */}
                     <div
-                      className={`w-full md:w-1/2 px-6 sm:px-10 ${
+                      className={cn(
+                        "w-full md:w-1/2 px-6 sm:px-10 space-y-2",
                         isEven ? "md:text-right" : "md:text-left"
-                      } space-y-2`}
+                      )}
                     >
                       <span className="font-['Jost'] font-medium text-4xl sm:text-[50px] leading-tight text-gray-200/90 block select-none">
                         {item.year}
