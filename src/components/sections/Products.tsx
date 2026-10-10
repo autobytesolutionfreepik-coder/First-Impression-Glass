@@ -1,0 +1,45 @@
+'use client';
+import { useState } from 'react';
+import Box from '@mui/material/Box';
+import MenuItem from '@mui/material/MenuItem';
+import Select from '@mui/material/Select';
+import SearchRounded from '@mui/icons-material/SearchRounded';
+import KeyboardArrowDownRounded from '@mui/icons-material/KeyboardArrowDownRounded';
+import ProductLineSection from '@/components/ui/ProductLineSection';
+import { fancyPatterns, highPerformance, imperialLine, imperialSeries } from '@/data/content';
+import { colors, fonts } from '@/theme/tokens';
+
+function SeriesPicker() {
+  const [series, setSeries] = useState(imperialSeries[0]);
+  return (
+    <Box data-reveal="up" sx={{ display: 'flex', alignItems: 'center', bgcolor: '#fff', width: { xs: '100%', md: 394 }, height: 53, pl: 1, pr: 2 }}>
+      <Select
+        value={series}
+        onChange={(e) => setSeries(e.target.value)}
+        variant="standard"
+        disableUnderline
+        IconComponent={KeyboardArrowDownRounded}
+        inputProps={{ 'aria-label': 'Imperial line series' }}
+        sx={{ flex: 1, fontFamily: fonts.ui, fontSize: 18, color: colors.muted, '& .MuiSelect-select': { pl: 2, py: 1 } }}
+        MenuProps={{ slotProps: { paper: { sx: { borderRadius: 0 } } } }}
+      >
+        {imperialSeries.map((s) => (
+          <MenuItem key={s} value={s} sx={{ fontFamily: fonts.ui }}>
+            {s}
+          </MenuItem>
+        ))}
+      </Select>
+      <SearchRounded sx={{ color: colors.muted, fontSize: 28 }} />
+    </Box>
+  );
+}
+
+export default function Products() {
+  return (
+    <Box id="products">
+      <ProductLineSection {...highPerformance} band="grey" card="white" />
+      <ProductLineSection {...fancyPatterns} band="white" card="grey" />
+      <ProductLineSection {...imperialLine} band="grey" card="white" align="left" framedImage aside={<SeriesPicker />} />
+    </Box>
+  );
+}

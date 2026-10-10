@@ -1,0 +1,15 @@
+:root {
+  --font-jost: 'Jost';
+  --font-montserrat: 'Montserrat';
+  --font-inter: 'Inter';
+  --font-jakarta: 'Plus Jakarta Sans';
+}
+html { scroll-behavior: auto; -webkit-text-size-adjust: 100%; }
+html, body { overflow-x: clip; }
+body { text-rendering: optimizeLegibility; -webkit-font-smoothing: antialiased; }
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+::selection { background: #004AAD; color: #fff; }
+/* Elements revealed by GSAP start hidden only when JS is running */
+.js [data-reveal] { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) { .js [data-reveal] { visibility: visible !important; } }
