@@ -7,10 +7,18 @@ export const metadata: Metadata = {
   title: 'First Impression Glass | Glass Block Distributor in Red Oak, TX',
   description:
     'Master stocking distributor of Seves & Pittsburgh Corning glass block, glass block windows, showers, structural glass floors and stairs. Serving Dallas–Fort Worth since 1987.',
+  icons: {
+    icon: [
+      { url: '/images/favicon.png', type: 'image/png' },
+      { url: '/favicon.svg', type: 'image/svg+xml' },
+    ],
+    shortcut: '/images/favicon.png',
+    apple: '/images/favicon.png',
+  },
   openGraph: {
     title: 'First Impression Glass',
     description: 'Commercial and residential glass block solutions in Red Oak, TX.',
-    images: ['/images/hero.jpg'],
+    images: ['/images/hero-img.png'],
   },
 };
 
