@@ -86,7 +86,7 @@ export const trusted = {
     'Our Dallas location has been serving the Southwest since 1987 with all their Glass Block Needs. In 1995 with the addition of Ultra Glass Block Windows we now serve from coast to coast with a cost effective REAL GLASS Glass Block Window to better serve Home Builders.',
   ],
   cta: 'Call Today',
-  image: { src: '/images/trusted.jpg', alt: 'Assorted clear glass blocks on a marble counter by a window' },
+  image: { src: '/images/trusted.png', alt: 'Assorted clear glass blocks on a marble counter by a window' },
 };
 
 export const features = [
@@ -118,22 +118,22 @@ export const highPerformance = {
     {
       name: 'EndBlock® Finishing Unit',
       text: 'The rounded, finished surface on one edge of these blocks makes them virtually disappear when used vertically or horizontally on the edges of panels, walls or dividers.',
-      image: '/images/hp-endblock.jpg',
+      image: '/images/hp-endblock.png',
     },
     {
       name: 'Hedron® I Corner Block',
       text: 'The hexagonal shape of this corner block makes it perfect for turning 90 degree corners in projects such as partition walls. It is available in two sizes in the DECORA® pattern.',
-      image: '/images/hp-hedron.jpg',
+      image: '/images/hp-hedron.png',
     },
     {
       name: 'Tridron 45 degree Block® Units',
       text: "The unique shape of this block lets you create everything from 45 degree angles to full circles. It's available in the 8\" inch size in both DECORA® and VUE® patterns.",
-      image: '/images/hp-tridron.jpg',
+      image: '/images/hp-tridron.png',
     },
     {
       name: 'Encurve® Finishing Unit',
       text: 'With arched, soft edges to round out your design options or finish panels. Use with 8"x 8" ENDBLOCK® Finishing Units for a stepped panel.',
-      image: '/images/hp-encurve.jpg',
+      image: '/images/hp-encurve.png',
     },
   ] as Product[],
 };
@@ -147,22 +147,22 @@ export const fancyPatterns = {
     {
       name: 'Cobalt Blue Wave Glass Block 883 in size.',
       text: 'A rich cobalt-blue glass block featuring a flowing wave pattern that adds bold color, texture, and privacy.',
-      image: '/images/fp-cobalt.jpg',
+      image: '/images/fp-cobalt.png',
     },
     {
       name: 'Crystal Clear Wave Glass Block 883 in size.',
       text: 'A transparent glass block with an organic wave design that provides decorative texture while allowing light to pass through.',
-      image: '/images/fp-clear-wave.jpg',
+      image: '/images/fp-clear-wave.png',
     },
     {
       name: 'Crystal Clear Reeded Glass Block 883 in size.',
       text: 'A classic clear glass block with fine vertical ribbed lines that create a sleek textured appearance and enhanced privacy.',
-      image: '/images/fp-reeded.jpg',
+      image: '/images/fp-reeded.png',
     },
     {
       name: 'Emerald Green Wave Glass Block 883 in size.',
       text: 'A vibrant emerald-green glass block with a flowing wave texture, combining colored glass with a distinctive decorative finish.',
-      image: '/images/fp-emerald.jpg',
+      image: '/images/fp-emerald.png',
     },
   ] as Product[],
 };
@@ -174,10 +174,10 @@ export const imperialLine = {
   title: 'Imperial Line',
   intro: 'Select your Seves Glass Block Patterns that best suit you and your home.',
   products: [
-    { name: 'Alpha', text: 'This new circular pattern gives an exciting new way to bring more light and drama to any project.', image: '/images/im-alpha.jpg' },
-    { name: 'Nubio', text: 'Intersecting random wave pattern that provides an attractive appearance and excellent privacy. Smooth surfaces for easy cleaning.', image: '/images/im-nubio.jpg' },
-    { name: 'Aktis', text: 'Contemporary diamond prismatic design that creates maximum privacy and allows moderate light transmission.', image: '/images/im-aktis.jpg' },
-    { name: 'Clarity', text: 'Faces are smooth and undistorted to transmit the most light and allow ultimate visibility. This is your best choice for passive solar collection and visual clarity.', image: '/images/im-clarity.jpg' },
+    { name: 'Alpha', text: 'This new circular pattern gives an exciting new way to bring more light and drama to any project.', image: '/images/im-alpha.png' },
+    { name: 'Nubio', text: 'Intersecting random wave pattern that provides an attractive appearance and excellent privacy. Smooth surfaces for easy cleaning.', image: '/images/im-nubio.png' },
+    { name: 'Aktis', text: 'Contemporary diamond prismatic design that creates maximum privacy and allows moderate light transmission.', image: '/images/im-aktis.png' },
+    { name: 'Clarity', text: 'Faces are smooth and undistorted to transmit the most light and allow ultimate visibility. This is your best choice for passive solar collection and visual clarity.', image: '/images/im-clarity.png' },
   ] as Product[],
 };
 
@@ -202,7 +202,7 @@ export const splits: Record<string, Split> = {
     ],
     cta: 'Explore Accessories',
     ctaHref: '#contact',
-    image: { src: '/images/accessories.jpg', alt: 'Glass block installation kit with frame, silicone tubes and spacers' },
+    image: { src: '/images/accessories.png', alt: 'Glass block installation kit with frame, silicone tubes and spacers' },
     imageSide: 'right',
   },
   paver: {
@@ -214,7 +214,7 @@ export const splits: Record<string, Split> = {
     ],
     cta: 'Contact Us',
     ctaHref: '#contact',
-    image: { src: '/images/paver.jpg', alt: 'Collection of patterned glass blocks and pavers' },
+    image: { src: '/images/paver.png', alt: 'Collection of patterned glass blocks and pavers' },
     imageSide: 'left',
   },
   thick: {
@@ -226,7 +226,7 @@ export const splits: Record<string, Split> = {
     ],
     cta: 'Contact Us',
     ctaHref: '#contact',
-    image: { src: '/images/thick-glass.jpg', alt: 'Close-up of multi-layered textured glass panels' },
+    image: { src: '/images/thick-glass.png', alt: 'Close-up of multi-layered textured glass panels' },
     imageSide: 'right',
   },
   structural: {
@@ -238,7 +238,7 @@ export const splits: Record<string, Split> = {
     ],
     cta: 'Contact Us',
     ctaHref: '#contact',
-    image: { src: '/images/structural.jpg', alt: 'Illuminated structural glass floor in a modern lounge' },
+    image: { src: '/images/structural.png', alt: 'Illuminated structural glass floor in a modern lounge' },
     imageSide: 'left',
   },
   diy: {
@@ -251,7 +251,7 @@ export const splits: Record<string, Split> = {
     ],
     cta: 'Get Started',
     ctaHref: '#visualizer',
-    image: { src: '/images/diy.jpg', alt: 'Pre-assembled glass block window panels ready for install' },
+    image: { src: '/images/diy.png', alt: 'Pre-assembled glass block window panels ready for install' },
     imageSide: 'right',
   },
 };
@@ -264,7 +264,7 @@ export const stairs = {
     'Choose from clear, textured, or frosted glass options. For commercial applications, we provide slip-resistant glass frit on the top surface to ensure safety.',
   ],
   cta: 'Free Estimate',
-  image: { src: '/images/stairs.jpg', alt: 'Floating glass stair treads with steel railing' },
+  image: { src: '/images/stairs.png', alt: 'Floating glass stair treads with steel railing' },
 };
 
 export type Review = {
@@ -307,7 +307,7 @@ export const faqs = [
 export const contact = {
   title: 'Send us a message',
   intro: 'Fill out the form below to get in touch with us. We look forward to hearing from you!',
-  image: { src: '/images/message.jpg', alt: 'Bright room with a full glass block wall and lounge chair' },
+  image: { src: '/images/message.png', alt: 'Bright room with a full glass block wall and lounge chair' },
 };
 
 export const footer = {
