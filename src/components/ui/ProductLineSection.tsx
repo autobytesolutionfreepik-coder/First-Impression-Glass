@@ -22,6 +22,8 @@ type Props = {
   /** image sits inside a framed inset (Imperial Line) */
   framedImage?: boolean;
   onViewMore?: () => void;
+  ctaHref?: string;
+  ctaLabel?: string;
 };
 
 export function ProductCard({ p, card, framed, index }: { p: Product; card: 'white' | 'grey'; framed?: boolean; index: number }) {
@@ -72,7 +74,7 @@ export function ProductCard({ p, card, framed, index }: { p: Product; card: 'whi
 }
 
 export default function ProductLineSection({
-  id, title, intro, products, band = 'grey', card = 'white', align = 'center', aside, framedImage, onViewMore,
+  id, title, intro, products, band = 'grey', card = 'white', align = 'center', aside, framedImage, onViewMore, ctaHref, ctaLabel,
 }: Props) {
   const centered = align === 'center';
   return (
@@ -108,8 +110,8 @@ export default function ProductLineSection({
         ))}
       </Box>
       <Box sx={{ display: 'flex', justifyContent: 'center', mt: { xs: 5, md: 9 } }} data-reveal="up">
-        <CtaButton href={onViewMore ? undefined : '#contact'} onClick={onViewMore} sx={{ minWidth: 180 }}>
-          View More
+        <CtaButton href={onViewMore ? undefined : (ctaHref ?? '#contact')} onClick={onViewMore} sx={{ minWidth: 180 }}>
+          {ctaLabel ?? 'View More'}
         </CtaButton>
       </Box>
     </Section>

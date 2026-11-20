@@ -27,9 +27,9 @@ export const navLinks = [
 ];
 
 export const productMenu = [
+  { label: 'Imperial Line (Full Spec & 3D)', href: '/products/imperial-line' },
   { label: 'High Performance Line', href: '#high-performance' },
   { label: 'Fancy Patterns & Colors', href: '#fancy-patterns' },
-  { label: 'Imperial Line', href: '#imperial-line' },
   { label: 'Accessories & DIY Kits', href: '#accessories' },
   { label: 'Structural Glass Floors', href: '#structural' },
   { label: 'Glass Stairs', href: '#stairs' },

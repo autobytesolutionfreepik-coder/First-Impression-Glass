@@ -3,7 +3,19 @@
  * Categories → which styles / sizes / frame they expose.
  */
 
-export type PatternKind = 'wave' | 'diamond' | 'frosted' | 'reeded' | 'clear' | 'circle' | 'prism' | 'nubio';
+export type PatternKind =
+  | 'wave'
+  | 'diamond'
+  | 'frosted'
+  | 'reeded'
+  | 'clear'
+  | 'circle'
+  | 'prism'
+  | 'nubio'
+  | 'cortina'
+  | 'cross-ribbed'
+  | 'light-diffusing'
+  | 'regent';
 
 export type BlockStyle = {
   id: string;
@@ -15,9 +27,17 @@ export type BlockStyle = {
   frost: number;
   privacy: 'Low' | 'Medium' | 'High' | 'Maximum';
   light: number; // % light transmission (approx.)
+  series?: '3" Thinline' | '4" Premiere' | 'Both';
 };
 
-export type BlockSize = { id: string; label: string; w: number; h: number; depth: number };
+export type BlockSize = {
+  id: string;
+  label: string;
+  w: number;
+  h: number;
+  depth: number;
+  actualLabel?: string;
+};
 
 export type Category = {
   id: string;
@@ -28,27 +48,38 @@ export type Category = {
   defaultStyle: string;
   defaultSize: string;
   frame: 'vinyl' | 'mortar';
+  thickness?: 3 | 4;
 };
 
 export const blockStyles: Record<string, BlockStyle> = {
-  'wave-clear': { id: 'wave-clear', name: 'Wave Clear', pattern: 'wave', tint: '#E9F3F7', frost: 0.05, privacy: 'Medium', light: 80 },
-  'diamond-cut': { id: 'diamond-cut', name: 'Diamond Cut', pattern: 'diamond', tint: '#EEF4F7', frost: 0.08, privacy: 'High', light: 72 },
-  'ice-frosted': { id: 'ice-frosted', name: 'Ice Frosted', pattern: 'frosted', tint: '#F4F7F9', frost: 0.75, privacy: 'Maximum', light: 60 },
-  'cobalt-wave': { id: 'cobalt-wave', name: 'Cobalt Wave', pattern: 'wave', tint: '#1E4FE0', frost: 0.05, privacy: 'Medium', light: 45 },
-  'emerald-wave': { id: 'emerald-wave', name: 'Emerald Wave', pattern: 'wave', tint: '#34B36E', frost: 0.05, privacy: 'Medium', light: 50 },
-  'bronze-diamond': { id: 'bronze-diamond', name: 'Bronze Diamond', pattern: 'diamond', tint: '#A0703F', frost: 0.08, privacy: 'High', light: 42 },
-  reeded: { id: 'reeded', name: 'Crystal Reeded', pattern: 'reeded', tint: '#EDF3F6', frost: 0.1, privacy: 'High', light: 70 },
-  clarity: { id: 'clarity', name: 'Clarity', pattern: 'clear', tint: '#F0F7FA', frost: 0, privacy: 'Low', light: 90 },
-  alpha: { id: 'alpha', name: 'Alpha', pattern: 'circle', tint: '#EEF5F8', frost: 0.04, privacy: 'Low', light: 85 },
-  aktis: { id: 'aktis', name: 'Aktis', pattern: 'prism', tint: '#EEF3F6', frost: 0.1, privacy: 'Maximum', light: 55 },
-  nubio: { id: 'nubio', name: 'Nubio', pattern: 'nubio', tint: '#F1F5F7', frost: 0.12, privacy: 'High', light: 68 },
+  'wave-clear': { id: 'wave-clear', name: 'Wave Clear', pattern: 'wave', tint: '#E9F3F7', frost: 0.05, privacy: 'Medium', light: 80, series: 'Both' },
+  'diamond-cut': { id: 'diamond-cut', name: 'Diamond Cut', pattern: 'diamond', tint: '#EEF4F7', frost: 0.08, privacy: 'High', light: 72, series: '3" Thinline' },
+  'ice-frosted': { id: 'ice-frosted', name: 'Ice Frosted', pattern: 'frosted', tint: '#F4F7F9', frost: 0.75, privacy: 'Maximum', light: 60, series: '3" Thinline' },
+  'cobalt-wave': { id: 'cobalt-wave', name: 'Cobalt Wave', pattern: 'wave', tint: '#1E4FE0', frost: 0.05, privacy: 'Medium', light: 45, series: 'Both' },
+  'emerald-wave': { id: 'emerald-wave', name: 'Emerald Wave', pattern: 'wave', tint: '#34B36E', frost: 0.05, privacy: 'Medium', light: 50, series: 'Both' },
+  'bronze-diamond': { id: 'bronze-diamond', name: 'Bronze Wave', pattern: 'wave', tint: '#A0703F', frost: 0.08, privacy: 'Medium', light: 45, series: '3" Thinline' },
+  reeded: { id: 'reeded', name: 'Crystal Reeded', pattern: 'reeded', tint: '#EDF3F6', frost: 0.1, privacy: 'High', light: 70, series: 'Both' },
+  clarity: { id: 'clarity', name: 'Clarity', pattern: 'clear', tint: '#F0F7FA', frost: 0, privacy: 'Low', light: 92, series: 'Both' },
+  alpha: { id: 'alpha', name: 'Alpha', pattern: 'circle', tint: '#EEF5F8', frost: 0.04, privacy: 'Low', light: 85, series: 'Both' },
+  aktis: { id: 'aktis', name: 'Aktis', pattern: 'prism', tint: '#EEF3F6', frost: 0.1, privacy: 'Maximum', light: 55, series: '3" Thinline' },
+  nubio: { id: 'nubio', name: 'Nubio', pattern: 'nubio', tint: '#F1F5F7', frost: 0.12, privacy: 'High', light: 75, series: 'Both' },
+  cortina: { id: 'cortina', name: 'Cortina', pattern: 'cortina', tint: '#F0F5F8', frost: 0.15, privacy: 'High', light: 78, series: '4" Premiere' },
+  'cross-ribbed': { id: 'cross-ribbed', name: 'Cross Ribbed', pattern: 'cross-ribbed', tint: '#EEF4F7', frost: 0.1, privacy: 'Medium', light: 80, series: '4" Premiere' },
+  'light-diffusing': { id: 'light-diffusing', name: 'Light Diffusing', pattern: 'light-diffusing', tint: '#EDF3F6', frost: 0.22, privacy: 'Maximum', light: 58, series: '4" Premiere' },
+  arctic: { id: 'arctic', name: 'Arctic', pattern: 'frosted', tint: '#F3F7FA', frost: 0.8, privacy: 'Maximum', light: 60, series: '4" Premiere' },
+  regent: { id: 'regent', name: 'Regent', pattern: 'regent', tint: '#EFF4F8', frost: 0.1, privacy: 'Medium', light: 70, series: '4" Premiere' },
 };
 
 export const blockSizes: Record<string, BlockSize> = {
-  '8x8': { id: '8x8', label: '8×8', w: 8, h: 8, depth: 4 },
-  '6x6': { id: '6x6', label: '6×6', w: 6, h: 6, depth: 4 },
-  '4x8': { id: '4x8', label: '4×8', w: 4, h: 8, depth: 4 },
-  '12x12': { id: '12x12', label: '12×12', w: 12, h: 12, depth: 4 },
+  '8x8': { id: '8x8', label: '8×8', w: 8, h: 8, depth: 3.875, actualLabel: '7¾" × 7¾"' },
+  '6x8': { id: '6x8', label: '6×8', w: 6, h: 8, depth: 3.875, actualLabel: '5¾" × 7¾"' },
+  '6x6': { id: '6x6', label: '6×6', w: 6, h: 6, depth: 3.875, actualLabel: '5¾" × 5¾"' },
+  '4x8': { id: '4x8', label: '4×8', w: 4, h: 8, depth: 3.875, actualLabel: '3¾" × 7¾"' },
+  '12x12': { id: '12x12', label: '12×12', w: 12, h: 12, depth: 3.875, actualLabel: '11¾" × 11¾"' },
+  '8x8-3': { id: '8x8-3', label: '8×8 (3")', w: 8, h: 8, depth: 3.125, actualLabel: '7¾" × 7¾" × 3⅛"' },
+  '6x8-3': { id: '6x8-3', label: '6×8 (3")', w: 6, h: 8, depth: 3.125, actualLabel: '5¾" × 7¾" × 3⅛"' },
+  '6x6-3': { id: '6x6-3', label: '6×6 (3")', w: 6, h: 6, depth: 3.125, actualLabel: '5¾" × 5¾" × 3⅛"' },
+  '4x8-3': { id: '4x8-3', label: '4×8 (3")', w: 4, h: 8, depth: 3.125, actualLabel: '3¾" × 7¾" × 3⅛"' },
 };
 
 export const categories: Category[] = [
@@ -151,6 +182,43 @@ export const categories: Category[] = [
     defaultStyle: 'ice-frosted',
     defaultSize: '8x8',
     frame: 'vinyl',
+  },
+];
+
+/** Imperial Line dedicated categories for the Imperial Line page visualizer */
+export const imperialVisualizerCategories: Category[] = [
+  {
+    id: 'imperial-thinline-3',
+    label: '3" THINLINE® Series (3⅛" Depth)',
+    description: 'Lightweight, residential-friendly 3" glass blocks. Ideal for replacement windows, interior partitions, and budget-conscious architectural projects.',
+    styles: ['nubio', 'alpha', 'clarity', 'aktis', 'diamond-cut', 'ice-frosted', 'bronze-diamond'],
+    sizes: ['8x8-3', '6x8-3', '6x6-3', '4x8-3'],
+    defaultStyle: 'nubio',
+    defaultSize: '8x8-3',
+    frame: 'vinyl',
+    thickness: 3,
+  },
+  {
+    id: 'imperial-premiere-4',
+    label: '4" PREMIERE® Series (3⅞" Depth)',
+    description: 'Commercial-grade 4" glass blocks providing the highest structural stability, sound insulation, and maximum design flexibility with curved corners and shapes.',
+    styles: ['nubio', 'alpha', 'cortina', 'clarity', 'cross-ribbed', 'light-diffusing', 'arctic', 'regent'],
+    sizes: ['8x8', '6x8', '6x6', '4x8', '12x12'],
+    defaultStyle: 'nubio',
+    defaultSize: '8x8',
+    frame: 'mortar',
+    thickness: 4,
+  },
+  {
+    id: 'imperial-fire-rated',
+    label: '4" Fire-Rated Series (60 / 90 Min)',
+    description: 'Code-approved fire-resistive glass block assemblies tested up to 90 minutes. Protects life and property in commercial stairwells and property-line walls.',
+    styles: ['nubio', 'clarity'],
+    sizes: ['8x8', '6x6'],
+    defaultStyle: 'nubio',
+    defaultSize: '8x8',
+    frame: 'mortar',
+    thickness: 4,
   },
 ];
 

@@ -58,8 +58,15 @@ export default function Header() {
   const go = (href: string) => {
     setMenuEl(null);
     setDrawer(false);
-    // let the drawer close before scrolling
-    setTimeout(() => scrollToHash(href), 10);
+    if (href.startsWith('#')) {
+      if (typeof window !== 'undefined' && window.location.pathname !== '/') {
+        window.location.href = `/${href}`;
+        return;
+      }
+      setTimeout(() => scrollToHash(href), 10);
+    } else {
+      window.location.href = href;
+    }
   };
 
   const linkSx = (isActive: boolean) => ({

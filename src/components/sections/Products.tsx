@@ -39,7 +39,16 @@ export default function Products() {
     <Box id="products">
       <ProductLineSection {...highPerformance} band="grey" card="white" />
       <ProductLineSection {...fancyPatterns} band="white" card="grey" />
-      <ProductLineSection {...imperialLine} band="grey" card="white" align="left" framedImage aside={<SeriesPicker />} />
+      <ProductLineSection
+        {...imperialLine}
+        band="grey"
+        card="white"
+        align="left"
+        framedImage
+        aside={<SeriesPicker />}
+        ctaHref="/products/imperial-line"
+        ctaLabel="Explore Full Imperial Line & 3D Visualizer"
+      />
     </Box>
   );
 }

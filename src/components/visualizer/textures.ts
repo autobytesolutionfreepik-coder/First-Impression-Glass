@@ -46,15 +46,16 @@ export function patternHeight(kind: PatternKind, u: number, v: number, aspect = 
       const n = 3.5;
       const d1 = Math.abs(fract((x + y) * n) - 0.5);
       const d2 = Math.abs(fract((x - y) * n) - 0.5);
-      return 1 - (d1 + d2);
+      const sphere = Math.max(0, 1 - Math.hypot(fract((x + y) * n) - 0.5, fract((x - y) * n) - 0.5) * 3);
+      return 0.4 + 0.35 * (1 - (d1 + d2)) + 0.25 * sphere;
     }
     case 'frosted':
       return 0.5 + 0.5 * (fbm(x * 40, y * 40, 3, 7) - 0.5) * 2 * 0.6 + 0.1 * Math.sin(y * TAU * 2);
     case 'reeded':
       return 0.5 + 0.5 * Math.cos(x * TAU * 16);
     case 'circle': {
-      const r = Math.hypot(u - 0.52, v - 0.5);
-      return 0.15 + Math.exp(-(((r - 0.3) / 0.035) ** 2)) * 0.85 + Math.exp(-(((r - 0.24) / 0.02) ** 2)) * 0.3;
+      const r = Math.hypot(u - 0.5, v - 0.5);
+      return 0.15 + Math.exp(-(((r - 0.3) / 0.035) ** 2)) * 0.85 + Math.exp(-(((r - 0.2) / 0.02) ** 2)) * 0.35;
     }
     case 'prism': {
       const n = 6;
@@ -65,6 +66,18 @@ export function patternHeight(kind: PatternKind, u: number, v: number, aspect = 
     }
     case 'nubio':
       return Math.abs(fbm(x * 3, y * 3, 4, 3) * 2 - 1) * 0.8 + 0.2 * fbm(x * 6, y * 6, 2, 5);
+    case 'cortina':
+      return 0.5 + 0.35 * (fbm(x * 12, y * 12, 3, 4) - 0.5) * 1.8 + 0.15 * Math.sin(x * TAU * 3 + y * TAU * 3);
+    case 'cross-ribbed':
+      return 0.5 + 0.25 * Math.cos(x * TAU * 10) + 0.25 * Math.cos(y * TAU * 10);
+    case 'light-diffusing':
+      return 0.5 + 0.45 * Math.sin(x * TAU * 24) * (0.8 + 0.2 * Math.sin(y * TAU * 4));
+    case 'regent': {
+      const rx = fract(x * 4) - 0.5, ry = fract(y * 4) - 0.5;
+      const f1 = 1 - (Math.abs(rx) + Math.abs(ry)) * 1.4;
+      const f2 = Math.cos((rx + ry) * TAU * 2);
+      return Math.max(0, 0.6 * f1 + 0.4 * f2);
+    }
     case 'clear':
     default:
       return 0.5;
@@ -107,7 +120,12 @@ export function getGlassTextures(style: BlockStyle, aspect: number): Built {
   nCanvas.height = H;
   const nCtx = nCanvas.getContext('2d')!;
   const nImg = nCtx.createImageData(W, H);
-  const strength = style.pattern === 'reeded' ? 3 : style.pattern === 'frosted' ? 2.2 : 4;
+  const strength =
+    style.pattern === 'reeded' || style.pattern === 'light-diffusing'
+      ? 3.2
+      : style.pattern === 'frosted'
+        ? 2.2
+        : 4;
   const at = (i: number, j: number) => heights[Math.min(H - 1, Math.max(0, j)) * W + Math.min(W - 1, Math.max(0, i))];
   for (let j = 0; j < H; j++) {
     for (let i = 0; i < W; i++) {

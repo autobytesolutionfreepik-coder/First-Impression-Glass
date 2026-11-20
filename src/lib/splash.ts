@@ -1,8 +1,8 @@
 'use client';
 /**
- * Tiny event bridge between the splash screen and the page intro animations.
+ * Event bridge between the splash screen and the page intro animations.
  * Intro timelines call `onSplashDone(play)` so they start exactly when the
- * splash has finished — never hidden behind it.
+ * splash has finished on the home page — and run immediately on inner pages.
  */
 type Cb = () => void;
 
@@ -16,9 +16,10 @@ export function markSplashDone() {
   listeners.clear();
 }
 
-/** Runs `cb` once the splash is gone (immediately if it already is). Returns an unsubscribe fn. */
+/** Runs `cb` once the splash is gone (immediately if already done or on an inner page). */
 export function onSplashDone(cb: Cb): () => void {
-  if (done) {
+  const isInnerPage = typeof window !== 'undefined' && window.location.pathname !== '/';
+  if (done || isInnerPage) {
     cb();
     return () => {};
   }
