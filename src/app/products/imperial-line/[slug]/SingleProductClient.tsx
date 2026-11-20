@@ -47,6 +47,8 @@ import { SectionTitle, SubCopy } from '@/components/ui/Typo';
 import {
   thinlinePatterns,
   premierePatterns,
+  getFormatSpecs,
+  FORMAT_SPECS,
   type UnifiedImperialProduct,
 } from '@/data/imperialLine';
 import { blockSizes, blockStyles, JOINT, type BlockSize } from '@/data/visualizer';
@@ -80,20 +82,24 @@ export default function SingleProductClient({ product }: { product: UnifiedImper
   // Visualizer style mapping
   const style = blockStyles[product.visualizerStyleId] || blockStyles['nubio'];
   const is3Inch = product.thickness === '3"';
-  const size: BlockSize = is3Inch
-    ? blockSizes['8x8-3'] || { id: '8x8-3', label: '8×8 (3")', w: 8, h: 8, depth: 3.125 }
-    : blockSizes['8x8'] || { id: '8x8', label: '8×8', w: 8, h: 8, depth: 3.875 };
 
-  // Material Estimation calculation
+  // Active Format & Dimensions resolution
+  const activeNominal = product.sizes[selectedSizeIndex] || product.sizes[0] || (is3Inch ? '8" × 8" × 3"' : '8" × 8" × 4"');
+  const activeFormat = getFormatSpecs(activeNominal);
+  const size: BlockSize = blockSizes[activeFormat.sizeKey3D] || (is3Inch ? blockSizes['8x8-3'] : blockSizes['8x8']);
+
+  // Material Estimation calculation based on active format
   const cWidth = Math.max(12, Math.min(240, Number(calcW) || 48));
   const cHeight = Math.max(12, Math.min(240, Number(calcH) || 48));
-  const cols = Math.max(1, Math.floor((cWidth + JOINT) / (8 + JOINT)));
-  const rows = Math.max(1, Math.floor((cHeight + JOINT) / (8 + JOINT)));
+  const blockW = activeFormat.nominalW || 8;
+  const blockH = activeFormat.nominalH || 8;
+  const cols = Math.max(1, Math.floor((cWidth + JOINT) / (blockW + JOINT)));
+  const rows = Math.max(1, Math.floor((cHeight + JOINT) / (blockH + JOINT)));
   const totalBlocks = cols * rows;
   const siliconeTubes = Math.ceil(totalBlocks * 0.12);
   const mortarBags = Math.ceil(totalBlocks * 0.08);
-  const perimeterFeet = Math.ceil(((cols * 8 + rows * 8) * 2) / 12);
-  const estimatedWeightLbs = Math.round(totalBlocks * (is3Inch ? 4.8 : 6.0));
+  const perimeterFeet = Math.ceil(((cols * blockW + rows * blockH) * 2) / 12);
+  const estimatedWeightLbs = Math.round(totalBlocks * activeFormat.weightLbs);
 
   const changeCam = (v: WallView) => {
     setCamView(v);
@@ -322,11 +328,12 @@ export default function SingleProductClient({ product }: { product: UnifiedImper
               <Box sx={{ p: { xs: 2.5, md: 3.5 }, bgcolor: '#fff', border: `1.5px solid ${colors.border}` }}>
                 {/* Available Sizes selection */}
                 <Typography sx={{ fontFamily: fonts.heading, fontSize: 18, fontWeight: 700, color: colors.heading, textTransform: 'uppercase', mb: 1 }}>
-                  Available Nominal Dimensions
+                  Available Nominal Dimensions & Formats
                 </Typography>
-                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.25, mb: 3 }}>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.25, mb: 2.5 }}>
                   {product.sizes.map((s, idx) => {
                     const active = idx === selectedSizeIndex;
+                    const formatData = getFormatSpecs(s);
                     return (
                       <ButtonBase
                         key={s}
@@ -347,8 +354,11 @@ export default function SingleProductClient({ product }: { product: UnifiedImper
                         }}
                       >
                         <span>{s}</span>
+                        <span style={{ fontSize: 11, opacity: active ? 0.95 : 0.7, fontWeight: 600 }}>
+                          Format {formatData.formatCode}
+                        </span>
                         {product.actualSizes[idx] && (
-                          <span style={{ fontSize: 11, opacity: active ? 0.9 : 0.65, fontWeight: 400 }}>
+                          <span style={{ fontSize: 10, opacity: active ? 0.85 : 0.55, fontWeight: 400 }}>
                             {product.actualSizes[idx]}
                           </span>
                         )}
@@ -356,6 +366,117 @@ export default function SingleProductClient({ product }: { product: UnifiedImper
                     );
                   })}
                 </Box>
+
+                {/* Selected Dimension Specs Box */}
+                <Box
+                  sx={{
+                    p: 2,
+                    mb: 3,
+                    bgcolor: colors.surfaceAlt,
+                    border: '1px solid rgba(0,74,173,.15)',
+                    borderLeft: `4px solid ${colors.primary}`,
+                  }}
+                >
+                  <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1.5, flexWrap: 'wrap', gap: 1 }}>
+                    <Typography sx={{ fontFamily: fonts.heading, fontSize: 16, fontWeight: 700, color: colors.heading }}>
+                      Format & Dimensional Specifications
+                    </Typography>
+                    <Chip
+                      label={`Seves Format ${activeFormat.formatCode}`}
+                      size="small"
+                      sx={{ bgcolor: colors.primary, color: '#fff', fontWeight: 800, fontFamily: fonts.ui }}
+                    />
+                  </Box>
+
+                  <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr 1fr', sm: '1fr 1fr 1fr 1fr' }, gap: 1.5 }}>
+                    <Box>
+                      <Typography sx={{ fontFamily: fonts.ui, fontSize: 11, color: colors.label, textTransform: 'uppercase' }}>
+                        Nominal Size
+                      </Typography>
+                      <Typography sx={{ fontFamily: fonts.ui, fontSize: 13.5, fontWeight: 700, color: colors.heading }}>
+                        {activeFormat.nominal}
+                      </Typography>
+                    </Box>
+                    <Box>
+                      <Typography sx={{ fontFamily: fonts.ui, fontSize: 11, color: colors.label, textTransform: 'uppercase' }}>
+                        Actual (Inches)
+                      </Typography>
+                      <Typography sx={{ fontFamily: fonts.ui, fontSize: 13.5, fontWeight: 700, color: colors.primary }}>
+                        {activeFormat.actual}
+                      </Typography>
+                    </Box>
+                    <Box>
+                      <Typography sx={{ fontFamily: fonts.ui, fontSize: 11, color: colors.label, textTransform: 'uppercase' }}>
+                        Metric Dimensions
+                      </Typography>
+                      <Typography sx={{ fontFamily: fonts.ui, fontSize: 13.5, fontWeight: 700, color: colors.heading }}>
+                        {activeFormat.metric}
+                      </Typography>
+                    </Box>
+                    <Box>
+                      <Typography sx={{ fontFamily: fonts.ui, fontSize: 11, color: colors.label, textTransform: 'uppercase' }}>
+                        Unit Weight
+                      </Typography>
+                      <Typography sx={{ fontFamily: fonts.ui, fontSize: 13.5, fontWeight: 700, color: colors.heading }}>
+                        ~{activeFormat.weightLbs} lbs ({activeFormat.weightKg} kg)
+                      </Typography>
+                    </Box>
+                    <Box>
+                      <Typography sx={{ fontFamily: fonts.ui, fontSize: 11, color: colors.label, textTransform: 'uppercase' }}>
+                        Packaging / Carton
+                      </Typography>
+                      <Typography sx={{ fontFamily: fonts.ui, fontSize: 13.5, fontWeight: 700, color: colors.heading }}>
+                        {activeFormat.cartonQty} pcs / box
+                      </Typography>
+                    </Box>
+                    <Box>
+                      <Typography sx={{ fontFamily: fonts.ui, fontSize: 11, color: colors.label, textTransform: 'uppercase' }}>
+                        Wall Coverage
+                      </Typography>
+                      <Typography sx={{ fontFamily: fonts.ui, fontSize: 13.5, fontWeight: 700, color: colors.heading }}>
+                        {activeFormat.coveragePerSqFt} pcs / sq ft
+                      </Typography>
+                    </Box>
+                    <Box sx={{ gridColumn: { xs: 'span 2', sm: 'span 2' } }}>
+                      <Typography sx={{ fontFamily: fonts.ui, fontSize: 11, color: colors.label, textTransform: 'uppercase' }}>
+                        Recommended Joint Width
+                      </Typography>
+                      <Typography sx={{ fontFamily: fonts.ui, fontSize: 13.5, fontWeight: 700, color: colors.heading }}>
+                        ¼" (6 mm) Silicone ProVantage · ¼" – ⅜" (Mortar)
+                      </Typography>
+                    </Box>
+                  </Box>
+                </Box>
+
+                {/* Energy Savings Option Alert */}
+                {product.energySavingsAvailable && (
+                  <Box sx={{ p: 2, mb: 3, bgcolor: '#e8f5e9', border: '1px solid #c8e6c9', borderLeft: '4px solid #2e7d32' }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.5 }}>
+                      <Chip label="ENERGY SAVINGS (ES) AVAILABLE" size="small" sx={{ bgcolor: '#2e7d32', color: '#fff', fontWeight: 800, fontSize: 10, borderRadius: 0 }} />
+                      <Typography sx={{ fontFamily: fonts.ui, fontSize: 12.5, fontWeight: 700, color: '#1b5e20' }}>
+                        Available in 8" × 8" × 3" Format
+                      </Typography>
+                    </Box>
+                    <Typography sx={{ fontFamily: fonts.ui, fontSize: 12.5, color: '#2e7d32', lineHeight: 1.4 }}>
+                      Features patented low-emissivity interior glass coating and argon gas thermal barrier, reducing overall heat transmission (U-value down to 0.19 W/m²K) for energy-conscious buildings.
+                    </Typography>
+                  </Box>
+                )}
+
+                {/* Fire-Rated ThickSet Alert */}
+                {(product.fireRatedAvailable || (product.fireRatings && product.fireRatings.length > 0)) && (
+                  <Box sx={{ p: 2, mb: 3, bgcolor: '#fbe9e7', border: '1px solid #ffccbc', borderLeft: '4px solid #d84315' }}>
+                    <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, mb: 0.5 }}>
+                      <LocalFireDepartmentRounded sx={{ color: '#d84315', fontSize: 18 }} />
+                      <Typography sx={{ fontFamily: fonts.ui, fontSize: 13, fontWeight: 700, color: '#bf360c' }}>
+                        UL Listed 60 & 90 Minute Fire-Rated Options
+                      </Typography>
+                    </Box>
+                    <Typography sx={{ fontFamily: fonts.ui, fontSize: 12.5, color: '#d84315', lineHeight: 1.4 }}>
+                      Available in Seves ThickSet heavy glass configurations tested under UL 9 and NFPA 257 standards for commercial fire separation corridors and property boundary setbacks.
+                    </Typography>
+                  </Box>
+                )}
 
                 {/* Key Features Bullet Points */}
                 <Typography sx={{ fontFamily: fonts.heading, fontSize: 18, fontWeight: 700, color: colors.heading, textTransform: 'uppercase', mb: 1 }}>
@@ -573,6 +694,48 @@ export default function SingleProductClient({ product }: { product: UnifiedImper
                 </Table>
               </TableContainer>
             </Paper>
+
+            {/* Complete Sizing & Formats Reference Table */}
+            <Box sx={{ mt: 5 }}>
+              <Typography variant="h3" sx={{ fontFamily: fonts.heading, fontSize: 22, fontWeight: 700, color: colors.heading, mb: 2, textAlign: 'center' }}>
+                Complete Seves Formats & Sizing Reference
+              </Typography>
+              <Paper sx={{ borderRadius: 0, boxShadow: shadows.card }}>
+                <TableContainer>
+                  <Table>
+                    <TableHead sx={{ bgcolor: colors.surfaceAlt }}>
+                      <TableRow>
+                        <TableCell sx={{ fontFamily: fonts.ui, fontWeight: 700 }}>Format Code</TableCell>
+                        <TableCell sx={{ fontFamily: fonts.ui, fontWeight: 700 }}>Nominal Size</TableCell>
+                        <TableCell sx={{ fontFamily: fonts.ui, fontWeight: 700 }}>Actual Size (Inches)</TableCell>
+                        <TableCell sx={{ fontFamily: fonts.ui, fontWeight: 700 }}>Metric Dimensions</TableCell>
+                        <TableCell sx={{ fontFamily: fonts.ui, fontWeight: 700 }}>Unit Weight</TableCell>
+                        <TableCell sx={{ fontFamily: fonts.ui, fontWeight: 700 }}>Carton Qty</TableCell>
+                        <TableCell sx={{ fontFamily: fonts.ui, fontWeight: 700 }}>Wall Coverage</TableCell>
+                      </TableRow>
+                    </TableHead>
+                    <TableBody>
+                      {product.sizes.map((sz) => {
+                        const fmt = getFormatSpecs(sz);
+                        return (
+                          <TableRow key={sz} hover>
+                            <TableCell sx={{ fontFamily: fonts.ui, fontWeight: 700, color: colors.primary }}>
+                              Format {fmt.formatCode}
+                            </TableCell>
+                            <TableCell sx={{ fontFamily: fonts.ui, fontWeight: 600 }}>{fmt.nominal}</TableCell>
+                            <TableCell sx={{ fontFamily: fonts.ui, color: colors.primary }}>{fmt.actual}</TableCell>
+                            <TableCell sx={{ fontFamily: fonts.ui }}>{fmt.metric}</TableCell>
+                            <TableCell sx={{ fontFamily: fonts.ui }}>~{fmt.weightLbs} lbs ({fmt.weightKg} kg)</TableCell>
+                            <TableCell sx={{ fontFamily: fonts.ui }}>{fmt.cartonQty} pcs</TableCell>
+                            <TableCell sx={{ fontFamily: fonts.ui }}>{fmt.coveragePerSqFt} / sq ft</TableCell>
+                          </TableRow>
+                        );
+                      })}
+                    </TableBody>
+                  </Table>
+                </TableContainer>
+              </Paper>
+            </Box>
           </Box>
         </Section>
 

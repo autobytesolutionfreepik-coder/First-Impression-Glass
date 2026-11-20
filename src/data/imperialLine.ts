@@ -61,6 +61,180 @@ export type AccessoryItem = {
   role: string;
 };
 
+export type ProductFormatInfo = {
+  formatCode: string; // e.g. "883", "683", "884", "12124"
+  nominal: string; // e.g. '8" × 8" × 3"'
+  actual: string; // e.g. '7¾" × 7¾" × 3⅛"'
+  metric: string; // e.g. '19.7 × 19.7 × 8.0 cm'
+  metricMm: string; // e.g. '197 × 197 × 80 mm'
+  weightLbs: number;
+  weightKg: number;
+  cartonQty: number;
+  coveragePerSqFt: number;
+  sizeKey3D: string; // matches visualizer blockSizes key
+  nominalW: number;
+  nominalH: number;
+  nominalD: number;
+};
+
+export const FORMAT_SPECS: Record<string, ProductFormatInfo> = {
+  '8" × 8" × 3"': {
+    formatCode: '883',
+    nominal: '8" × 8" × 3"',
+    actual: '7¾" × 7¾" × 3⅛"',
+    metric: '19.7 × 19.7 × 8.0 cm',
+    metricMm: '197 × 197 × 80 mm',
+    weightLbs: 4.8,
+    weightKg: 2.18,
+    cartonQty: 8,
+    coveragePerSqFt: 2.25,
+    sizeKey3D: '8x8-3',
+    nominalW: 8,
+    nominalH: 8,
+    nominalD: 3,
+  },
+  '6" × 8" × 3"': {
+    formatCode: '683',
+    nominal: '6" × 8" × 3"',
+    actual: '5¾" × 7¾" × 3⅛"',
+    metric: '14.6 × 19.7 × 8.0 cm',
+    metricMm: '146 × 197 × 80 mm',
+    weightLbs: 3.6,
+    weightKg: 1.63,
+    cartonQty: 10,
+    coveragePerSqFt: 3.0,
+    sizeKey3D: '6x8-3',
+    nominalW: 6,
+    nominalH: 8,
+    nominalD: 3,
+  },
+  '6" × 6" × 3"': {
+    formatCode: '663',
+    nominal: '6" × 6" × 3"',
+    actual: '5¾" × 5¾" × 3⅛"',
+    metric: '14.6 × 14.6 × 8.0 cm',
+    metricMm: '146 × 146 × 80 mm',
+    weightLbs: 2.8,
+    weightKg: 1.27,
+    cartonQty: 10,
+    coveragePerSqFt: 4.0,
+    sizeKey3D: '6x6-3',
+    nominalW: 6,
+    nominalH: 6,
+    nominalD: 3,
+  },
+  '4" × 8" × 3"': {
+    formatCode: '483',
+    nominal: '4" × 8" × 3"',
+    actual: '3¾" × 7¾" × 3⅛"',
+    metric: '9.8 × 19.7 × 8.0 cm',
+    metricMm: '98 × 197 × 80 mm',
+    weightLbs: 2.6,
+    weightKg: 1.18,
+    cartonQty: 12,
+    coveragePerSqFt: 4.5,
+    sizeKey3D: '4x8-3',
+    nominalW: 4,
+    nominalH: 8,
+    nominalD: 3,
+  },
+  '8" × 8" × 4"': {
+    formatCode: '884',
+    nominal: '8" × 8" × 4"',
+    actual: '7¾" × 7¾" × 3⅞"',
+    metric: '19.7 × 19.7 × 10.0 cm',
+    metricMm: '197 × 197 × 100 mm',
+    weightLbs: 6.0,
+    weightKg: 2.72,
+    cartonQty: 6,
+    coveragePerSqFt: 2.25,
+    sizeKey3D: '8x8',
+    nominalW: 8,
+    nominalH: 8,
+    nominalD: 4,
+  },
+  '6" × 8" × 4"': {
+    formatCode: '684',
+    nominal: '6" × 8" × 4"',
+    actual: '5¾" × 7¾" × 3⅞"',
+    metric: '14.6 × 19.7 × 10.0 cm',
+    metricMm: '146 × 197 × 100 mm',
+    weightLbs: 4.5,
+    weightKg: 2.04,
+    cartonQty: 8,
+    coveragePerSqFt: 3.0,
+    sizeKey3D: '6x8',
+    nominalW: 6,
+    nominalH: 8,
+    nominalD: 4,
+  },
+  '6" × 6" × 4"': {
+    formatCode: '664',
+    nominal: '6" × 6" × 4"',
+    actual: '5¾" × 5¾" × 3⅞"',
+    metric: '14.6 × 14.6 × 10.0 cm',
+    metricMm: '146 × 146 × 100 mm',
+    weightLbs: 3.5,
+    weightKg: 1.59,
+    cartonQty: 8,
+    coveragePerSqFt: 4.0,
+    sizeKey3D: '6x6',
+    nominalW: 6,
+    nominalH: 6,
+    nominalD: 4,
+  },
+  '4" × 8" × 4"': {
+    formatCode: '484',
+    nominal: '4" × 8" × 4"',
+    actual: '3¾" × 7¾" × 3⅞"',
+    metric: '9.8 × 19.7 × 10.0 cm',
+    metricMm: '98 × 197 × 100 mm',
+    weightLbs: 3.2,
+    weightKg: 1.45,
+    cartonQty: 10,
+    coveragePerSqFt: 4.5,
+    sizeKey3D: '4x8',
+    nominalW: 4,
+    nominalH: 8,
+    nominalD: 4,
+  },
+  '12" × 12" × 4"': {
+    formatCode: '12124',
+    nominal: '12" × 12" × 4"',
+    actual: '11¾" × 11¾" × 3⅞"',
+    metric: '29.8 × 29.8 × 10.0 cm',
+    metricMm: '298 × 298 × 100 mm',
+    weightLbs: 13.5,
+    weightKg: 6.12,
+    cartonQty: 2,
+    coveragePerSqFt: 1.0,
+    sizeKey3D: '12x12',
+    nominalW: 12,
+    nominalH: 12,
+    nominalD: 4,
+  },
+};
+
+export function getFormatSpecs(nominal: string): ProductFormatInfo {
+  return (
+    FORMAT_SPECS[nominal] || {
+      formatCode: 'Custom',
+      nominal,
+      actual: nominal,
+      metric: 'Standard Metric',
+      metricMm: 'Standard mm',
+      weightLbs: 6.0,
+      weightKg: 2.7,
+      cartonQty: 6,
+      coveragePerSqFt: 2.25,
+      sizeKey3D: '8x8',
+      nominalW: 8,
+      nominalH: 8,
+      nominalD: 4,
+    }
+  );
+}
+
 /** 3" THINLINE® Series Patterns (3⅛" Actual Depth) */
 export const thinlinePatterns: ImperialPattern[] = [
   {
@@ -75,8 +249,8 @@ export const thinlinePatterns: ImperialPattern[] = [
     lightTransmission: 85,
     image: '/images/im-alpha.png',
     visualizerStyleId: 'alpha',
-    sizes: ['8" × 8" × 3"', '6" × 8" × 3"', '6" × 6" × 3"', '4" × 8" × 3"'],
-    actualSizes: ['7¾" × 7¾" × 3⅛"', '5¾" × 7¾" × 3⅛"', '5¾" × 5¾" × 3⅛"', '3¾" × 7¾" × 3⅛"'],
+    sizes: ['8" × 8" × 3"'],
+    actualSizes: ['7¾" × 7¾" × 3⅛"'],
     bestUses: ['Accent panels', 'Living room partitions', 'Dramatic focal entryways', 'Commercial lobby features'],
     features: ['Concentric circular target lens', 'High natural daylight transmission (~85%)', 'Smooth exterior face for easy cleaning', 'Lightweight 3" thickness reduces structural wall load'],
     soundRating: 'STC 38',
@@ -197,10 +371,10 @@ export const thinlinePatterns: ImperialPattern[] = [
     lightTransmission: 45,
     image: '/images/fp-cobalt.png',
     visualizerStyleId: 'bronze-diamond',
-    sizes: ['8" × 8" × 3"'],
-    actualSizes: ['7¾" × 7¾" × 3⅛"'],
+    sizes: ['8" × 8" × 3"', '6" × 8" × 3"'],
+    actualSizes: ['7¾" × 7¾" × 3⅛"', '5¾" × 7¾" × 3⅛"'],
     bestUses: ['Warm earth-tone accents', 'Sunrooms with solar glare control', 'Rustic and contemporary facades'],
-    features: ['Rich integral light bronze body glass (not surface painted)', 'Reduces solar glare and heat gain in southern exposures', 'Warm, welcoming ambient interior illumination', 'Available in standard 8" × 8" × 3" format'],
+    features: ['Rich integral light bronze body glass (not surface painted)', 'Reduces solar glare and heat gain in southern exposures', 'Warm, welcoming ambient interior illumination', 'Available in 8" × 8" × 3" (883) and 6" × 8" × 3" (683) formats'],
     soundRating: 'STC 39',
     solarHeatGain: '0.45',
     uValue: '0.51 BTU/(hr·ft²·°F)',
@@ -243,10 +417,10 @@ export const premierePatterns: ImperialPattern[] = [
     lightTransmission: 85,
     image: '/images/im-alpha.png',
     visualizerStyleId: 'alpha',
-    sizes: ['8" × 8" × 4"', '6" × 8" × 4"', '6" × 6" × 4"', '4" × 8" × 4"', '12" × 12" × 4"'],
-    actualSizes: ['7¾" × 7¾" × 3⅞"', '5¾" × 7¾" × 3⅞"', '5¾" × 5¾" × 3⅞"', '3¾" × 7¾" × 3⅞"', '11¾" × 11¾" × 3⅞"'],
+    sizes: ['8" × 8" × 4"'],
+    actualSizes: ['7¾" × 7¾" × 3⅞"'],
     bestUses: ['Auditoriums and lobbies', 'Large scale decorative panels', 'Architectural feature walls', 'Commercial entrances'],
-    features: ['Dynamic circular bullseye geometry', 'Full 4" structural wind-load resistance for multi-story atrium walls', 'Includes large format 12" × 12" × 4" blocks for monumental scale', 'Distributes high-volume natural light deep into building floorplates'],
+    features: ['Dynamic circular bullseye geometry', 'Full 4" structural wind-load resistance for multi-story atrium walls', 'Official 884 format (8" × 8" × 4")', 'Distributes high-volume natural light deep into building floorplates'],
     soundRating: 'STC 41',
     solarHeatGain: '0.70',
     uValue: '0.45 BTU/(hr·ft²·°F)',
@@ -263,10 +437,10 @@ export const premierePatterns: ImperialPattern[] = [
     lightTransmission: 78,
     image: '/images/fp-clear-wave.png',
     visualizerStyleId: 'cortina',
-    sizes: ['8" × 8" × 4"', '6" × 8" × 4"', '6" × 6" × 4"', '4" × 8" × 4"', '12" × 12" × 4"'],
-    actualSizes: ['7¾" × 7¾" × 3⅞"', '5¾" × 7¾" × 3⅞"', '5¾" × 5¾" × 3⅞"', '3¾" × 7¾" × 3⅞"', '11¾" × 11¾" × 3⅞"'],
+    sizes: ['8" × 8" × 4"', '6" × 8" × 4"', '6" × 6" × 4"', '12" × 12" × 4"'],
+    actualSizes: ['7¾" × 7¾" × 3⅞"', '5¾" × 7¾" × 3⅞"', '5¾" × 5¾" × 3⅞"', '11¾" × 11¾" × 3⅞"'],
     bestUses: ['Medical facilities', 'Executive conference rooms', 'Curved partition walls', 'Upscale master bath suites'],
-    features: ['Non-directional stippled crystal texture', 'Pairs with all 5 Premiere Shape blocks (EndBlock, Allbend, Tridron, Corner)', 'Can be installed in any orientation without directional pattern lines', 'High privacy protection with substantial daylight transmission'],
+    features: ['Non-directional stippled crystal texture', 'Pairs with all 5 Premiere Shape blocks (EndBlock, Allbend, Tridron, Corner)', 'Includes 12×12 Icescapes large format unit', 'High privacy protection with substantial daylight transmission'],
     soundRating: 'STC 42',
     solarHeatGain: '0.67',
     uValue: '0.44 BTU/(hr·ft²·°F)',
@@ -305,10 +479,10 @@ export const premierePatterns: ImperialPattern[] = [
     lightTransmission: 80,
     image: '/images/fp-reeded.png',
     visualizerStyleId: 'cross-ribbed',
-    sizes: ['8" × 8" × 4"', '6" × 8" × 4"', '6" × 6" × 4"', '4" × 8" × 4"', '12" × 12" × 4"'],
-    actualSizes: ['7¾" × 7¾" × 3⅞"', '5¾" × 7¾" × 3⅞"', '5¾" × 5¾" × 3⅞"', '3¾" × 7¾" × 3⅞"', '11¾" × 11¾" × 3⅞"'],
+    sizes: ['8" × 8" × 4"'],
+    actualSizes: ['7¾" × 7¾" × 3⅞"'],
     bestUses: ['Mid-century modern renovations', 'Vertical light towers', 'Stairwell illumination', 'Boutique hospitality walls'],
-    features: ['Perpendicular fluted linear ribbing on opposing glass faces', 'Creates optical grid diffusion that scatters glare', 'High structural wind load resistance', 'Complete nominal size availability from 4×8 to 12×12'],
+    features: ['Perpendicular fluted linear ribbing on opposing glass faces', 'Creates optical grid diffusion that scatters glare', 'High structural wind load resistance', 'Standard 884 architectural format'],
     soundRating: 'STC 42',
     solarHeatGain: '0.69',
     uValue: '0.44 BTU/(hr·ft²·°F)',
@@ -325,8 +499,8 @@ export const premierePatterns: ImperialPattern[] = [
     lightTransmission: 58,
     image: '/images/accessories.png',
     visualizerStyleId: 'light-diffusing',
-    sizes: ['8" × 8" × 4"', '6" × 8" × 4"'],
-    actualSizes: ['7¾" × 7¾" × 3⅞"', '5¾" × 7¾" × 3⅞"'],
+    sizes: ['8" × 8" × 4"'],
+    actualSizes: ['7¾" × 7¾" × 3⅞"'],
     bestUses: ['High-security perimeter walls', 'Privacy locker rooms', 'Mechanical equipment screens', 'Industrial perimeter facades'],
     features: ['Ultra-fine micro-ridge grid for maximum obscuration', 'Eliminates shadows and silhouettes under back-lit conditions', 'Heavy 4" commercial glass walls for maximum security', 'Ideal for property-line commercial applications'],
     soundRating: 'STC 43',
@@ -345,8 +519,8 @@ export const premierePatterns: ImperialPattern[] = [
     lightTransmission: 60,
     image: '/images/trusted.png',
     visualizerStyleId: 'arctic',
-    sizes: ['8" × 8" × 4"', '6" × 8" × 4"'],
-    actualSizes: ['7¾" × 7¾" × 3⅞"', '5¾" × 7¾" × 3⅞"'],
+    sizes: ['8" × 8" × 4"'],
+    actualSizes: ['7¾" × 7¾" × 3⅞"'],
     bestUses: ['Spa and wellness showers', 'Healthcare consultation spaces', 'Restroom privacy partitions', 'Executive boardrooms'],
     features: ['Frost texture sealed on internal cavity face — smooth exterior surfaces clean easily', 'Provides complete privacy without any visible geometric pattern', 'Diffuses bright sun rays into ambient soft interior lighting', 'Commercial 4" Premiere stability for high-traffic environments'],
     soundRating: 'STC 43',
@@ -365,8 +539,8 @@ export const premierePatterns: ImperialPattern[] = [
     lightTransmission: 70,
     image: '/images/hp-hedron.png',
     visualizerStyleId: 'regent',
-    sizes: ['8" × 8" × 4"', '6" × 8" × 4"'],
-    actualSizes: ['7¾" × 7¾" × 3⅞"', '5¾" × 7¾" × 3⅞"'],
+    sizes: ['8" × 8" × 4"'],
+    actualSizes: ['7¾" × 7¾" × 3⅞"'],
     bestUses: ['Sunlit entryways', 'Patio and garden walls', 'Decorative residential dividers', 'Feature wine cellar walls'],
     features: ['Multi-faceted diamond crystal face geometry', 'Casts intricate sparkling prismatic shadows in direct sun', 'Substantial 4" Premiere depth and acoustic dampening', 'Striking visual contrast when paired with smooth border glass'],
     soundRating: 'STC 42',
@@ -473,12 +647,12 @@ export const fireRatedBlocks: FireRatedBlock[] = [
     pattern: 'Clarity Fire Block (6×6)',
     size: '6" × 6" × 4"',
     actualSize: '5¾" × 5¾" × 3⅞"',
-    rating60Min: false,
+    rating60Min: true,
     rating90Min: true,
-    notes: 'Compact square format specifically tested for maximum 90-minute fire separation walls.',
+    notes: 'Compact square format tested and certified for both 60-minute and 90-minute fire separation walls.',
     image: '/images/im-clarity.png',
     visualizerStyleId: 'clarity',
-    description: 'High-density 6" format tested and certified specifically for severe 90-minute fire separation barriers and property boundary restrictions.',
+    description: 'High-density 6" format tested and certified specifically for 60-minute and severe 90-minute fire separation barriers and property boundary restrictions.',
   },
   {
     slug: 'fire-rated-spray',
@@ -513,19 +687,19 @@ export const thinlineSizeMatrix = [
   { pattern: 'Ice', s8x8: true, s6x8: true, s6x6: true, s4x8: true, energySaving: false },
   { pattern: 'Clarity', s8x8: true, s6x8: true, s6x6: true, s4x8: true, energySaving: true },
   { pattern: 'Aktis', s8x8: true, s6x8: true, s6x6: true, s4x8: true, energySaving: false },
-  { pattern: 'Alpha', s8x8: true, s6x8: true, s6x6: true, s4x8: true, energySaving: false },
-  { pattern: 'Bronze', s8x8: true, s6x8: false, s6x6: false, s4x8: false, energySaving: false },
+  { pattern: 'Alpha', s8x8: true, s6x8: false, s6x6: false, s4x8: false, energySaving: false },
+  { pattern: 'Bronze', s8x8: true, s6x8: true, s6x6: false, s4x8: false, energySaving: false },
 ];
 
 export const premiereSizeMatrix = [
   { pattern: 'Nubio', s8x8: true, s6x8: true, s6x6: true, s4x8: true, s12x12: true },
-  { pattern: 'Cortina', s8x8: true, s6x8: true, s6x6: true, s4x8: true, s12x12: true },
-  { pattern: 'Alpha', s8x8: true, s6x8: true, s6x6: true, s4x8: true, s12x12: true },
+  { pattern: 'Cortina', s8x8: true, s6x8: true, s6x6: true, s4x8: false, s12x12: true, note: 'ICESCAPES' },
+  { pattern: 'Alpha', s8x8: true, s6x8: false, s6x6: false, s4x8: false, s12x12: false },
   { pattern: 'Clarity', s8x8: true, s6x8: true, s6x6: true, s4x8: true, s12x12: true },
-  { pattern: 'Cross Ribbed', s8x8: true, s6x8: true, s6x6: true, s4x8: true, s12x12: true },
-  { pattern: 'Arctic', s8x8: true, s6x8: true, s6x6: false, s4x8: false, s12x12: false },
-  { pattern: 'Light Diffusing', s8x8: true, s6x8: true, s6x6: false, s4x8: false, s12x12: false },
-  { pattern: 'Regent', s8x8: true, s6x8: true, s6x6: false, s4x8: false, s12x12: false },
+  { pattern: 'Cross Ribbed', s8x8: true, s6x8: false, s6x6: false, s4x8: false, s12x12: false },
+  { pattern: 'Arctic', s8x8: true, s6x8: false, s6x6: false, s4x8: false, s12x12: false },
+  { pattern: 'Light Diffusing', s8x8: true, s6x8: false, s6x6: false, s4x8: false, s12x12: false },
+  { pattern: 'Regent', s8x8: true, s6x8: false, s6x6: false, s4x8: false, s12x12: false },
 ];
 
 /** Installation Systems & Accessories */
@@ -629,6 +803,8 @@ export type UnifiedImperialProduct = {
   features: string[];
   bestUses: string[];
   fireRatings?: string[];
+  energySavingsAvailable?: boolean;
+  fireRatedAvailable?: boolean;
   soundRating?: string;
   uValue?: string;
   solarHeatGain?: string;
@@ -655,6 +831,8 @@ export function getImperialProductBySlug(slug: string): UnifiedImperialProduct |
       features: p.features,
       bestUses: p.bestUses,
       fireRatings: p.fireRatings,
+      energySavingsAvailable: p.energySavingsAvailable,
+      fireRatedAvailable: p.fireRatedAvailable,
       soundRating: p.soundRating || 'STC 39',
       uValue: p.uValue || '0.48 BTU/(hr·ft²·°F)',
       solarHeatGain: p.solarHeatGain || '0.68',

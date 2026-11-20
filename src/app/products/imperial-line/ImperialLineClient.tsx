@@ -712,7 +712,20 @@ export default function ImperialLineClient() {
                           <TableCell align="center">{row.s6x8 ? <CheckCircleRounded sx={{ color: '#2e7d32', fontSize: 18 }} /> : '—'}</TableCell>
                           <TableCell align="center">{row.s6x6 ? <CheckCircleRounded sx={{ color: '#2e7d32', fontSize: 18 }} /> : '—'}</TableCell>
                           <TableCell align="center">{row.s4x8 ? <CheckCircleRounded sx={{ color: '#2e7d32', fontSize: 18 }} /> : '—'}</TableCell>
-                          <TableCell align="center">{row.s12x12 ? <CheckCircleRounded sx={{ color: '#2e7d32', fontSize: 18 }} /> : '—'}</TableCell>
+                          <TableCell align="center">
+                            {row.s12x12 ? (
+                              <Box sx={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
+                                <CheckCircleRounded sx={{ color: '#2e7d32', fontSize: 18 }} />
+                                {row.note && (
+                                  <span style={{ fontSize: 9.5, fontWeight: 800, color: colors.primary, letterSpacing: '0.05em' }}>
+                                    {row.note}
+                                  </span>
+                                )}
+                              </Box>
+                            ) : (
+                              '—'
+                            )}
+                          </TableCell>
                         </TableRow>
                       ))}
                     </TableBody>
