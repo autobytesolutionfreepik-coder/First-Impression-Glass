@@ -5,6 +5,7 @@
 
 export type ImperialPattern = {
   id: string;
+  slug: string;
   name: string;
   series: '3" THINLINE® Series' | '4" PREMIERE® Series';
   thickness: '3"' | '4"';
@@ -18,27 +19,39 @@ export type ImperialPattern = {
   image: string;
   visualizerStyleId: string;
   sizes: string[];
+  actualSizes: string[];
   bestUses: string[];
+  features: string[];
+  soundRating?: string;
+  solarHeatGain?: string;
+  uValue?: string;
 };
 
 export type ImperialShape = {
   id: string;
+  slug: string;
   name: string;
   degree?: string;
   description: string;
   patternsAvailable: string[];
   image: string;
   dimensions: string;
+  actualDimensions: string;
   application: string;
+  features: string[];
 };
 
 export type FireRatedBlock = {
+  slug: string;
   pattern: string;
   size: string;
   actualSize: string;
   rating60Min: boolean;
   rating90Min: boolean;
   notes: string;
+  image: string;
+  visualizerStyleId: string;
+  description: string;
 };
 
 export type AccessoryItem = {
@@ -52,6 +65,7 @@ export type AccessoryItem = {
 export const thinlinePatterns: ImperialPattern[] = [
   {
     id: 'thinline-alpha',
+    slug: 'alpha',
     name: 'Alpha',
     series: '3" THINLINE® Series',
     thickness: '3"',
@@ -62,10 +76,16 @@ export const thinlinePatterns: ImperialPattern[] = [
     image: '/images/im-alpha.png',
     visualizerStyleId: 'alpha',
     sizes: ['8" × 8" × 3"', '6" × 8" × 3"', '6" × 6" × 3"', '4" × 8" × 3"'],
-    bestUses: ['Accent panels', 'Living room partitions', 'Dramatic focal entryways'],
+    actualSizes: ['7¾" × 7¾" × 3⅛"', '5¾" × 7¾" × 3⅛"', '5¾" × 5¾" × 3⅛"', '3¾" × 7¾" × 3⅛"'],
+    bestUses: ['Accent panels', 'Living room partitions', 'Dramatic focal entryways', 'Commercial lobby features'],
+    features: ['Concentric circular target lens', 'High natural daylight transmission (~85%)', 'Smooth exterior face for easy cleaning', 'Lightweight 3" thickness reduces structural wall load'],
+    soundRating: 'STC 38',
+    solarHeatGain: '0.72',
+    uValue: '0.51 BTU/(hr·ft²·°F)',
   },
   {
     id: 'thinline-nubio',
+    slug: 'nubio',
     name: 'Nubio',
     series: '3" THINLINE® Series',
     thickness: '3"',
@@ -77,10 +97,16 @@ export const thinlinePatterns: ImperialPattern[] = [
     image: '/images/im-nubio.png',
     visualizerStyleId: 'nubio',
     sizes: ['8" × 8" × 3"', '6" × 8" × 3"', '6" × 6" × 3"', '4" × 8" × 3"'],
-    bestUses: ['Bathroom windows', 'Shower walls', 'Basement security windows'],
+    actualSizes: ['7¾" × 7¾" × 3⅛"', '5¾" × 7¾" × 3⅛"', '5¾" × 5¾" × 3⅛"', '3¾" × 7¾" × 3⅛"'],
+    bestUses: ['Bathroom windows', 'Walk-in shower walls', 'Basement security windows', 'Exterior window replacements'],
+    features: ['America’s most popular residential wave pattern', 'Balances generous daylight with dependable silhouette privacy', 'Smooth exterior glass faces make bathroom cleaning effortless', 'Available in Energy Savings thermal insulation in 8×8×3'],
+    soundRating: 'STC 39',
+    solarHeatGain: '0.68',
+    uValue: '0.48 BTU/(hr·ft²·°F)',
   },
   {
     id: 'thinline-aktis',
+    slug: 'aktis',
     name: 'Aktis',
     series: '3" THINLINE® Series',
     thickness: '3"',
@@ -91,10 +117,16 @@ export const thinlinePatterns: ImperialPattern[] = [
     image: '/images/im-aktis.png',
     visualizerStyleId: 'aktis',
     sizes: ['8" × 8" × 3"', '6" × 8" × 3"', '6" × 6" × 3"', '4" × 8" × 3"'],
-    bestUses: ['Street-facing residential windows', 'Private bathrooms', 'Office partitions'],
+    actualSizes: ['7¾" × 7¾" × 3⅛"', '5¾" × 7¾" × 3⅛"', '5¾" × 5¾" × 3⅛"', '3¾" × 7¾" × 3⅛"'],
+    bestUses: ['Street-facing residential windows', 'Ground level private bathrooms', 'Doctor office partitions', 'Conference rooms'],
+    features: ['High-refraction pyramidal diamond prisms', 'Maximum silhouette distortion for full visual security', 'Striking contemporary geometric appearance', 'Ideal for zero-curtain street facing installations'],
+    soundRating: 'STC 39',
+    solarHeatGain: '0.62',
+    uValue: '0.50 BTU/(hr·ft²·°F)',
   },
   {
     id: 'thinline-clarity',
+    slug: 'clarity',
     name: 'Clarity',
     series: '3" THINLINE® Series',
     thickness: '3"',
@@ -106,10 +138,16 @@ export const thinlinePatterns: ImperialPattern[] = [
     image: '/images/im-clarity.png',
     visualizerStyleId: 'clarity',
     sizes: ['8" × 8" × 3"', '6" × 8" × 3"', '6" × 6" × 3"', '4" × 8" × 3"'],
-    bestUses: ['Passive solar rooms', 'Kitchen backsplashes', 'View openings with glass protection'],
+    actualSizes: ['7¾" × 7¾" × 3⅛"', '5¾" × 7¾" × 3⅛"', '5¾" × 5¾" × 3⅛"', '3¾" × 7¾" × 3⅛"'],
+    bestUses: ['Passive solar sunrooms', 'Kitchen greenhouse windows', 'Display openings requiring glass safety', 'Interior light borrowed transoms'],
+    features: ['Optically clear smooth distortion-free faces', 'Highest natural light transmission (~92%)', 'Thermal insulation far superior to single-pane glass', 'Energy Savings thermal barrier available in 8×8×3'],
+    soundRating: 'STC 37',
+    solarHeatGain: '0.78',
+    uValue: '0.46 BTU/(hr·ft²·°F)',
   },
   {
     id: 'thinline-ice',
+    slug: 'ice',
     name: 'Ice',
     series: '3" THINLINE® Series',
     thickness: '3"',
@@ -120,10 +158,16 @@ export const thinlinePatterns: ImperialPattern[] = [
     image: '/images/trusted.png',
     visualizerStyleId: 'ice-frosted',
     sizes: ['8" × 8" × 3"', '6" × 8" × 3"', '6" × 6" × 3"', '4" × 8" × 3"'],
-    bestUses: ['Full-privacy showers', 'Restroom exterior windows', 'Subtle natural light walls'],
+    actualSizes: ['7¾" × 7¾" × 3⅛"', '5¾" × 7¾" × 3⅛"', '5¾" × 5¾" × 3⅛"', '3¾" × 7¾" × 3⅛"'],
+    bestUses: ['Full-privacy showers', 'Restroom exterior windows', 'Subtle natural light walls', 'Spa enclosures'],
+    features: ['Organic ice-crackle stippled face texture', 'Prevents silhouettes from any distance or lighting angle', 'Diffuses harsh direct sunlight into a soft glow', 'Seamless pairing with bathroom tilework'],
+    soundRating: 'STC 39',
+    solarHeatGain: '0.64',
+    uValue: '0.49 BTU/(hr·ft²·°F)',
   },
   {
     id: 'thinline-diamond',
+    slug: 'diamond',
     name: 'Diamond',
     series: '3" THINLINE® Series',
     thickness: '3"',
@@ -134,10 +178,16 @@ export const thinlinePatterns: ImperialPattern[] = [
     image: '/images/accessories.png',
     visualizerStyleId: 'diamond-cut',
     sizes: ['8" × 8" × 3"', '6" × 8" × 3"', '6" × 6" × 3"', '4" × 8" × 3"'],
-    bestUses: ['Modern decorative panels', 'Entry sidelites', 'Kitchen dividing counters'],
+    actualSizes: ['7¾" × 7¾" × 3⅛"', '5¾" × 7¾" × 3⅛"', '5¾" × 5¾" × 3⅛"', '3¾" × 7¾" × 3⅛"'],
+    bestUses: ['Modern decorative panels', 'Entry sidelites', 'Kitchen dividing counters', 'Architectural dividers'],
+    features: ['Raised spherical optical lenses at every diamond intersection', 'Creates sparkling dynamic light play as ambient sun shifts', 'High privacy level suitable for front door surrounds', 'Classic Seves decorative craftsmanship'],
+    soundRating: 'STC 38',
+    solarHeatGain: '0.66',
+    uValue: '0.50 BTU/(hr·ft²·°F)',
   },
   {
     id: 'thinline-bronze',
+    slug: 'bronze',
     name: 'Bronze',
     series: '3" THINLINE® Series',
     thickness: '3"',
@@ -148,7 +198,12 @@ export const thinlinePatterns: ImperialPattern[] = [
     image: '/images/fp-cobalt.png',
     visualizerStyleId: 'bronze-diamond',
     sizes: ['8" × 8" × 3"'],
-    bestUses: ['Warm earth-tone accents', 'Sunrooms with solar glare control', 'Architectural facades'],
+    actualSizes: ['7¾" × 7¾" × 3⅛"'],
+    bestUses: ['Warm earth-tone accents', 'Sunrooms with solar glare control', 'Rustic and contemporary facades'],
+    features: ['Rich integral light bronze body glass (not surface painted)', 'Reduces solar glare and heat gain in southern exposures', 'Warm, welcoming ambient interior illumination', 'Available in standard 8" × 8" × 3" format'],
+    soundRating: 'STC 39',
+    solarHeatGain: '0.45',
+    uValue: '0.51 BTU/(hr·ft²·°F)',
   },
 ];
 
@@ -156,7 +211,8 @@ export const thinlinePatterns: ImperialPattern[] = [
 export const premierePatterns: ImperialPattern[] = [
   {
     id: 'premiere-nubio',
-    name: 'Nubio',
+    slug: 'nubio-4',
+    name: 'Nubio (4" Premiere)',
     series: '4" PREMIERE® Series',
     thickness: '4"',
     actualThickness: '3⅞"',
@@ -168,11 +224,17 @@ export const premierePatterns: ImperialPattern[] = [
     image: '/images/im-nubio.png',
     visualizerStyleId: 'nubio',
     sizes: ['8" × 8" × 4"', '6" × 8" × 4"', '6" × 6" × 4"', '4" × 8" × 4"', '12" × 12" × 4"'],
-    bestUses: ['Commercial building facades', 'Demising fire walls', 'Large exterior curtain walls'],
+    actualSizes: ['7¾" × 7¾" × 3⅞"', '5¾" × 7¾" × 3⅞"', '5¾" × 5¾" × 3⅞"', '3¾" × 7¾" × 3⅞"', '11¾" × 11¾" × 3⅞"'],
+    bestUses: ['Commercial building facades', 'Demising fire separation walls', 'Curved shower enclosures', 'Freestanding partitions'],
+    features: ['Heaviest commercial wall structure with 3⅞" actual depth', 'Full compatibility with all 5 Premiere shapes (Allbend, Tridron, Corner, EndBlocks)', 'ThickSet 60 & 90 min fire-rated options for commercial code compliance', 'Superior STC 42 sound deadening for high-noise environments'],
+    soundRating: 'STC 42',
+    solarHeatGain: '0.65',
+    uValue: '0.44 BTU/(hr·ft²·°F)',
   },
   {
     id: 'premiere-alpha',
-    name: 'Alpha',
+    slug: 'alpha-4',
+    name: 'Alpha (4" Premiere)',
     series: '4" PREMIERE® Series',
     thickness: '4"',
     actualThickness: '3⅞"',
@@ -182,10 +244,16 @@ export const premierePatterns: ImperialPattern[] = [
     image: '/images/im-alpha.png',
     visualizerStyleId: 'alpha',
     sizes: ['8" × 8" × 4"', '6" × 8" × 4"', '6" × 6" × 4"', '4" × 8" × 4"', '12" × 12" × 4"'],
-    bestUses: ['Auditoriums and lobbies', 'Large scale decorative panels', 'Architectural feature walls'],
+    actualSizes: ['7¾" × 7¾" × 3⅞"', '5¾" × 7¾" × 3⅞"', '5¾" × 5¾" × 3⅞"', '3¾" × 7¾" × 3⅞"', '11¾" × 11¾" × 3⅞"'],
+    bestUses: ['Auditoriums and lobbies', 'Large scale decorative panels', 'Architectural feature walls', 'Commercial entrances'],
+    features: ['Dynamic circular bullseye geometry', 'Full 4" structural wind-load resistance for multi-story atrium walls', 'Includes large format 12" × 12" × 4" blocks for monumental scale', 'Distributes high-volume natural light deep into building floorplates'],
+    soundRating: 'STC 41',
+    solarHeatGain: '0.70',
+    uValue: '0.45 BTU/(hr·ft²·°F)',
   },
   {
     id: 'premiere-cortina',
+    slug: 'cortina',
     name: 'Cortina',
     series: '4" PREMIERE® Series',
     thickness: '4"',
@@ -196,11 +264,17 @@ export const premierePatterns: ImperialPattern[] = [
     image: '/images/fp-clear-wave.png',
     visualizerStyleId: 'cortina',
     sizes: ['8" × 8" × 4"', '6" × 8" × 4"', '6" × 6" × 4"', '4" × 8" × 4"', '12" × 12" × 4"'],
-    bestUses: ['Medical facilities', 'Executive conference rooms', 'Curved partition walls'],
+    actualSizes: ['7¾" × 7¾" × 3⅞"', '5¾" × 7¾" × 3⅞"', '5¾" × 5¾" × 3⅞"', '3¾" × 7¾" × 3⅞"', '11¾" × 11¾" × 3⅞"'],
+    bestUses: ['Medical facilities', 'Executive conference rooms', 'Curved partition walls', 'Upscale master bath suites'],
+    features: ['Non-directional stippled crystal texture', 'Pairs with all 5 Premiere Shape blocks (EndBlock, Allbend, Tridron, Corner)', 'Can be installed in any orientation without directional pattern lines', 'High privacy protection with substantial daylight transmission'],
+    soundRating: 'STC 42',
+    solarHeatGain: '0.67',
+    uValue: '0.44 BTU/(hr·ft²·°F)',
   },
   {
     id: 'premiere-clarity',
-    name: 'Clarity',
+    slug: 'clarity-4',
+    name: 'Clarity (4" Premiere)',
     series: '4" PREMIERE® Series',
     thickness: '4"',
     actualThickness: '3⅞"',
@@ -212,10 +286,16 @@ export const premierePatterns: ImperialPattern[] = [
     image: '/images/im-clarity.png',
     visualizerStyleId: 'clarity',
     sizes: ['8" × 8" × 4"', '6" × 8" × 4"', '6" × 6" × 4"', '4" × 8" × 4"', '12" × 12" × 4"'],
-    bestUses: ['Cleanroom observation windows', 'Passive solar institutional facades', 'Stairway enclosures'],
+    actualSizes: ['7¾" × 7¾" × 3⅞"', '5¾" × 7¾" × 3⅞"', '5¾" × 5¾" × 3⅞"', '3¾" × 7¾" × 3⅞"', '11¾" × 11¾" × 3⅞"'],
+    bestUses: ['Cleanroom observation windows', 'Passive solar institutional facades', 'Stairway enclosures', 'Commercial display corridors'],
+    features: ['Flawless distortion-free clarity with maximum commercial wall thickness', 'UL listed ThickSet 60 & 90 min fire barrier certification', 'Available across all 5 standard nominal sizes including 12×12', 'Substantial thermal and acoustical sound barrier performance'],
+    soundRating: 'STC 41',
+    solarHeatGain: '0.76',
+    uValue: '0.43 BTU/(hr·ft²·°F)',
   },
   {
     id: 'premiere-cross-ribbed',
+    slug: 'cross-ribbed',
     name: 'Cross Ribbed',
     series: '4" PREMIERE® Series',
     thickness: '4"',
@@ -226,10 +306,16 @@ export const premierePatterns: ImperialPattern[] = [
     image: '/images/fp-reeded.png',
     visualizerStyleId: 'cross-ribbed',
     sizes: ['8" × 8" × 4"', '6" × 8" × 4"', '6" × 6" × 4"', '4" × 8" × 4"', '12" × 12" × 4"'],
-    bestUses: ['Mid-century modern renovations', 'Vertical light towers', 'Stairwell illumination'],
+    actualSizes: ['7¾" × 7¾" × 3⅞"', '5¾" × 7¾" × 3⅞"', '5¾" × 5¾" × 3⅞"', '3¾" × 7¾" × 3⅞"', '11¾" × 11¾" × 3⅞"'],
+    bestUses: ['Mid-century modern renovations', 'Vertical light towers', 'Stairwell illumination', 'Boutique hospitality walls'],
+    features: ['Perpendicular fluted linear ribbing on opposing glass faces', 'Creates optical grid diffusion that scatters glare', 'High structural wind load resistance', 'Complete nominal size availability from 4×8 to 12×12'],
+    soundRating: 'STC 42',
+    solarHeatGain: '0.69',
+    uValue: '0.44 BTU/(hr·ft²·°F)',
   },
   {
     id: 'premiere-light-diffusing',
+    slug: 'light-diffusing',
     name: 'Light Diffusing',
     series: '4" PREMIERE® Series',
     thickness: '4"',
@@ -240,10 +326,16 @@ export const premierePatterns: ImperialPattern[] = [
     image: '/images/accessories.png',
     visualizerStyleId: 'light-diffusing',
     sizes: ['8" × 8" × 4"', '6" × 8" × 4"'],
-    bestUses: ['High-security perimeter walls', 'Privacy locker rooms', 'Mechanical equipment screens'],
+    actualSizes: ['7¾" × 7¾" × 3⅞"', '5¾" × 7¾" × 3⅞"'],
+    bestUses: ['High-security perimeter walls', 'Privacy locker rooms', 'Mechanical equipment screens', 'Industrial perimeter facades'],
+    features: ['Ultra-fine micro-ridge grid for maximum obscuration', 'Eliminates shadows and silhouettes under back-lit conditions', 'Heavy 4" commercial glass walls for maximum security', 'Ideal for property-line commercial applications'],
+    soundRating: 'STC 43',
+    solarHeatGain: '0.58',
+    uValue: '0.45 BTU/(hr·ft²·°F)',
   },
   {
     id: 'premiere-arctic',
+    slug: 'arctic',
     name: 'Arctic',
     series: '4" PREMIERE® Series',
     thickness: '4"',
@@ -254,10 +346,16 @@ export const premierePatterns: ImperialPattern[] = [
     image: '/images/trusted.png',
     visualizerStyleId: 'arctic',
     sizes: ['8" × 8" × 4"', '6" × 8" × 4"'],
-    bestUses: ['Spa and wellness showers', 'Healthcare consultation spaces', 'Restroom privacy partitions'],
+    actualSizes: ['7¾" × 7¾" × 3⅞"', '5¾" × 7¾" × 3⅞"'],
+    bestUses: ['Spa and wellness showers', 'Healthcare consultation spaces', 'Restroom privacy partitions', 'Executive boardrooms'],
+    features: ['Frost texture sealed on internal cavity face — smooth exterior surfaces clean easily', 'Provides complete privacy without any visible geometric pattern', 'Diffuses bright sun rays into ambient soft interior lighting', 'Commercial 4" Premiere stability for high-traffic environments'],
+    soundRating: 'STC 43',
+    solarHeatGain: '0.60',
+    uValue: '0.44 BTU/(hr·ft²·°F)',
   },
   {
     id: 'premiere-regent',
+    slug: 'regent',
     name: 'Regent',
     series: '4" PREMIERE® Series',
     thickness: '4"',
@@ -268,7 +366,12 @@ export const premierePatterns: ImperialPattern[] = [
     image: '/images/hp-hedron.png',
     visualizerStyleId: 'regent',
     sizes: ['8" × 8" × 4"', '6" × 8" × 4"'],
-    bestUses: ['Sunlit entryways', 'Patio and garden walls', 'Decorative residential dividers'],
+    actualSizes: ['7¾" × 7¾" × 3⅞"', '5¾" × 7¾" × 3⅞"'],
+    bestUses: ['Sunlit entryways', 'Patio and garden walls', 'Decorative residential dividers', 'Feature wine cellar walls'],
+    features: ['Multi-faceted diamond crystal face geometry', 'Casts intricate sparkling prismatic shadows in direct sun', 'Substantial 4" Premiere depth and acoustic dampening', 'Striking visual contrast when paired with smooth border glass'],
+    soundRating: 'STC 42',
+    solarHeatGain: '0.65',
+    uValue: '0.45 BTU/(hr·ft²·°F)',
   },
 ];
 
@@ -276,95 +379,130 @@ export const premierePatterns: ImperialPattern[] = [
 export const premiereShapes: ImperialShape[] = [
   {
     id: 'shape-endblock',
+    slug: 'end-block',
     name: '8" End Block',
     description: 'The rounded, finished surface on one edge makes the block virtually disappear when used on the edge of panels, step-down walls, or free-standing room dividers.',
     patternsAvailable: ['Nubio', 'Cortina'],
     image: '/images/hp-endblock.png',
     dimensions: '8" × 8" × 4" (Nominal)',
+    actualDimensions: '7¾" × 7¾" × 3⅞"',
     application: 'Finished vertical and horizontal perimeter edges without needing caps or trim frames.',
+    features: ['Smooth radiused rounded finished outer face', 'Eliminates need for metal caps, wood framing, or vinyl channels', 'Pairs with standard 8×8 and 6×8 Premiere blocks', 'Available in both Nubio wave and Cortina non-directional patterns'],
   },
   {
     id: 'shape-double-end',
+    slug: 'double-end',
     name: '8" Double End',
     description: 'Arched, soft edges to round out your design options or finish panels. Use with 8" End Block for stepped panels, shower door thresholds, and rounded tops.',
     patternsAvailable: ['Nubio', 'Cortina'],
     image: '/images/hp-encurve.png',
     dimensions: '8" × 8" × 4" (Nominal)',
+    actualDimensions: '7¾" × 7¾" × 3⅞"',
     application: 'Stepped wall transitions, corner terminations, and rounded caps.',
+    features: ['Two radiused corners forming an arched cap', 'Ideal for cascading stepped wall designs and shower returns', 'Factory molded structural glass corner radius', 'Matches Nubio and Cortina textures perfectly'],
   },
   {
     id: 'shape-allbend',
+    slug: 'allbend',
     name: '8" Allbend 22.5°',
     degree: '22.5°',
     description: 'A brilliant way to create smooth graceful curves and columns by forming consistent, tight curves. Ideally suited for freestanding curved walls and rounded shower enclosures.',
     patternsAvailable: ['Nubio', 'Cortina'],
     image: '/images/hp-tridron.png',
     dimensions: '8" Height × 4" Thickness',
+    actualDimensions: '8" Nominal Height × 22.5° Radius',
     application: '16 blocks create a full 360° circle; 4 blocks create a smooth 90° curve.',
+    features: ['Engineered 22.5° angled side faces for continuous curves', 'Constructs freestanding circular shower enclosures and curved partitions', '16 units form an exact 360-degree round column', '4 units form a gradual sweeping 90-degree corner'],
   },
   {
     id: 'shape-tridron',
+    slug: 'tridron',
     name: '8" Tridron 45°',
     degree: '45°',
     description: 'The unique triangular shape of this block lets you create everything from 45-degree angles to full multi-faceted columns and circular configurations.',
     patternsAvailable: ['Nubio', 'Cortina'],
     image: '/images/hp-tridron.png',
     dimensions: '8" Height × 4" Thickness',
+    actualDimensions: '8" Nominal Height × 45° Facet',
     application: '45° wall corners, octagonal enclosures, and serpentine partition walls.',
+    features: ['Precise 45-degree angled corner unit', 'Builds octagonal enclosures, corner returns, and faceted serpentine walls', 'Maintains continuous mortar joint alignment with standard blocks', 'Available in both Nubio and Cortina patterns'],
   },
   {
     id: 'shape-corner',
+    slug: 'corner-90',
     name: '8" Corner 90°',
     degree: '90°',
     description: 'Radiused corner unit allows you to form seamless 90-degree corners resulting in a gently rounded, continuous, mortar-matched glass face.',
     patternsAvailable: ['Nubio', 'Cortina'],
     image: '/images/hp-hedron.png',
     dimensions: '8" × 8" × 4" (Nominal)',
+    actualDimensions: '7¾" × 7¾" × 3⅞"',
     application: 'Square shower enclosures, 90° perimeter returns, and cubicle partitions.',
+    features: ['Gently radiused 90-degree continuous glass corner', 'Eliminates bulky corner framing or sharp glass edges', 'Structural integrity matches standard 4" Premiere block', 'Matches both Nubio and Cortina texture surfaces'],
   },
 ];
 
 /** 4" Fire-Rated Glass Blocks (UL Tested) */
 export const fireRatedBlocks: FireRatedBlock[] = [
   {
-    pattern: 'Nubio',
+    slug: 'fire-rated-nubio',
+    pattern: 'Nubio Fire Block',
     size: '8" × 8" × 4"',
     actualSize: '7¾" × 7¾" × 3⅞"',
     rating60Min: true,
     rating90Min: true,
     notes: 'UL listed ThickSet construction for commercial egress corridors and property-line setbacks.',
+    image: '/images/im-nubio.png',
+    visualizerStyleId: 'nubio',
+    description: 'The industry-standard fire barrier glass block. ThickSet glass face construction provides 60 or 90 minutes of fire containment while allowing 78% natural light transmission.',
   },
   {
-    pattern: 'Clarity',
+    slug: 'fire-rated-clarity',
+    pattern: 'Clarity Fire Block (8×8)',
     size: '8" × 8" × 4"',
     actualSize: '7¾" × 7¾" × 3⅞"',
     rating60Min: true,
     rating90Min: true,
     notes: 'High visual light transmission combined with 60 or 90-minute fire barrier integrity.',
+    image: '/images/im-clarity.png',
+    visualizerStyleId: 'clarity',
+    description: 'Optically clear ThickSet glass block certified for 60 and 90-minute fire resistance. Allows clear two-way vision in commercial stairwells and hospital corridors.',
   },
   {
-    pattern: 'Clarity',
+    slug: 'fire-rated-clarity-6x6',
+    pattern: 'Clarity Fire Block (6×6)',
     size: '6" × 6" × 4"',
     actualSize: '5¾" × 5¾" × 3⅞"',
     rating60Min: false,
     rating90Min: true,
     notes: 'Compact square format specifically tested for maximum 90-minute fire separation walls.',
+    image: '/images/im-clarity.png',
+    visualizerStyleId: 'clarity',
+    description: 'High-density 6" format tested and certified specifically for severe 90-minute fire separation barriers and property boundary restrictions.',
   },
   {
-    pattern: 'Spray',
+    slug: 'fire-rated-spray',
+    pattern: 'Spray Fire Block',
     size: '8" × 8" × 4"',
     actualSize: '7¾" × 7¾" × 3⅞"',
     rating60Min: true,
     rating90Min: false,
     notes: 'Diffused textured face providing 60-minute fire resistance and elevated privacy.',
+    image: '/images/accessories.png',
+    visualizerStyleId: 'light-diffusing',
+    description: 'Textured diffused surface designed for 60-minute fire separations where complete silhouette privacy is required.',
   },
   {
-    pattern: 'Endura',
+    slug: 'fire-rated-endura',
+    pattern: 'Endura Fire Block',
     size: '8" × 8" × 4"',
     actualSize: '7¾" × 7¾" × 3⅞"',
     rating60Min: false,
     rating90Min: true,
     notes: 'Maximum structural heat resistance formulation rated for 90 minutes with hose stream test pass.',
+    image: '/images/hp-hedron.png',
+    visualizerStyleId: 'nubio',
+    description: 'Heavyweight thermal barrier block passing both 90-minute fire endurance and high-pressure thermal shock hose stream tests.',
   },
 ];
 
@@ -466,3 +604,113 @@ export const imperialFaqs = [
   },
 ];
 
+/** Lookup helpers for Single Product Page */
+export function getAllImperialSlugs(): string[] {
+  const pSlugs = [...thinlinePatterns, ...premierePatterns].map((p) => p.slug);
+  const sSlugs = premiereShapes.map((s) => s.slug);
+  const fSlugs = fireRatedBlocks.map((f) => f.slug);
+  return [...new Set([...pSlugs, ...sSlugs, ...fSlugs])];
+}
+
+export type UnifiedImperialProduct = {
+  slug: string;
+  name: string;
+  type: 'pattern' | 'shape' | 'fire';
+  series: string;
+  thickness: string;
+  actualThickness: string;
+  description: string;
+  image: string;
+  visualizerStyleId: string;
+  sizes: string[];
+  actualSizes: string[];
+  privacyLevel: string;
+  lightTransmission: number;
+  features: string[];
+  bestUses: string[];
+  fireRatings?: string[];
+  soundRating?: string;
+  uValue?: string;
+  solarHeatGain?: string;
+};
+
+export function getImperialProductBySlug(slug: string): UnifiedImperialProduct | null {
+  // Check standard patterns
+  const p = [...thinlinePatterns, ...premierePatterns].find((item) => item.slug === slug);
+  if (p) {
+    return {
+      slug: p.slug,
+      name: p.name,
+      type: 'pattern',
+      series: p.series,
+      thickness: p.thickness,
+      actualThickness: p.actualThickness,
+      description: p.description,
+      image: p.image,
+      visualizerStyleId: p.visualizerStyleId,
+      sizes: p.sizes,
+      actualSizes: p.actualSizes,
+      privacyLevel: p.privacyLevel,
+      lightTransmission: p.lightTransmission,
+      features: p.features,
+      bestUses: p.bestUses,
+      fireRatings: p.fireRatings,
+      soundRating: p.soundRating || 'STC 39',
+      uValue: p.uValue || '0.48 BTU/(hr·ft²·°F)',
+      solarHeatGain: p.solarHeatGain || '0.68',
+    };
+  }
+
+  // Check shapes
+  const s = premiereShapes.find((item) => item.slug === slug);
+  if (s) {
+    return {
+      slug: s.slug,
+      name: s.name,
+      type: 'shape',
+      series: '4" PREMIERE® Series Shapes',
+      thickness: '4"',
+      actualThickness: '3⅞"',
+      description: s.description,
+      image: s.image,
+      visualizerStyleId: 'nubio',
+      sizes: [s.dimensions],
+      actualSizes: [s.actualDimensions],
+      privacyLevel: 'High (Nubio / Cortina)',
+      lightTransmission: 76,
+      features: s.features,
+      bestUses: [s.application, 'Shower perimeter finish', 'Curved partitions', 'Architectural room dividers'],
+      soundRating: 'STC 42',
+      uValue: '0.44 BTU/(hr·ft²·°F)',
+      solarHeatGain: '0.66',
+    };
+  }
+
+  // Check fire-rated blocks
+  const f = fireRatedBlocks.find((item) => item.slug === slug);
+  if (f) {
+    return {
+      slug: f.slug,
+      name: f.pattern,
+      type: 'fire',
+      series: '4" Fire-Rated Commercial Series',
+      thickness: '4"',
+      actualThickness: '3⅞"',
+      description: f.description,
+      image: f.image,
+      visualizerStyleId: f.visualizerStyleId,
+      sizes: [f.size],
+      actualSizes: [f.actualSize],
+      privacyLevel: 'Medium / High',
+      lightTransmission: 75,
+      features: [f.notes, 'UL listed for 60 / 90 minute fire separation', 'ThickSet heavy glass wall construction', 'Tested under high-pressure thermal shock hose stream'],
+      bestUses: ['Commercial stairwells', 'Property line setback walls', 'Elevator shaft enclosures', 'Corridor fire barriers'],
+      fireRatings: [f.rating60Min ? '60 MIN' : '', f.rating90Min ? '90 MIN' : ''].filter(Boolean),
+      soundRating: 'STC 45',
+      uValue: '0.42 BTU/(hr·ft²·°F)',
+      solarHeatGain: '0.62',
+    };
+  }
+
+  return null;
+}

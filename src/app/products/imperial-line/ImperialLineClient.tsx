@@ -32,6 +32,7 @@ import ExpandMoreRounded from '@mui/icons-material/ExpandMoreRounded';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import FloatingActions from '@/components/layout/FloatingActions';
+import MotionController from '@/components/ui/MotionController';
 import ImperialVisualizer from '@/components/visualizer/ImperialVisualizer';
 import LeadForm from '@/components/ui/LeadForm';
 import { Section } from '@/components/ui/Section';
@@ -418,9 +419,26 @@ export default function ImperialLineClient() {
                         <Typography sx={{ fontFamily: fonts.ui, fontSize: 12.5, color: colors.label, mb: 0.5 }}>
                           <strong>Application:</strong> {s.application}
                         </Typography>
-                        <Typography sx={{ fontFamily: fonts.ui, fontSize: 12.5, color: colors.primary, fontWeight: 600 }}>
+                        <Typography sx={{ fontFamily: fonts.ui, fontSize: 12.5, color: colors.primary, fontWeight: 600, mb: 2 }}>
                           Patterns: {s.patternsAvailable.join(' & ')}
                         </Typography>
+                        <Button
+                          component={Link}
+                          href={`/products/imperial-line/${s.slug}`}
+                          variant="outlined"
+                          size="small"
+                          fullWidth
+                          sx={{
+                            fontFamily: fonts.ui,
+                            fontWeight: 700,
+                            borderRadius: 0,
+                            borderColor: colors.border,
+                            color: colors.primary,
+                            '&:hover': { borderColor: colors.primary, bgcolor: 'rgba(0,74,173,0.04)' },
+                          }}
+                        >
+                          View Shape Specs & 3D
+                        </Button>
                       </Box>
                     </Box>
                   </Grid>
@@ -477,21 +495,40 @@ export default function ImperialLineClient() {
                         </Typography>
                       </Box>
 
-                      <Box sx={{ mt: 2.5, display: 'flex', gap: 1 }}>
-                        <Chip
-                          label="60 MIN"
-                          color={f.rating60Min ? 'error' : 'default'}
-                          variant={f.rating60Min ? 'filled' : 'outlined'}
+                      <Box sx={{ mt: 2.5 }}>
+                        <Box sx={{ display: 'flex', gap: 1, mb: 2 }}>
+                          <Chip
+                            label="60 MIN"
+                            color={f.rating60Min ? 'error' : 'default'}
+                            variant={f.rating60Min ? 'filled' : 'outlined'}
+                            size="small"
+                            sx={{ fontFamily: fonts.ui, fontWeight: 700 }}
+                          />
+                          <Chip
+                            label="90 MIN"
+                            color={f.rating90Min ? 'error' : 'default'}
+                            variant={f.rating90Min ? 'filled' : 'outlined'}
+                            size="small"
+                            sx={{ fontFamily: fonts.ui, fontWeight: 700 }}
+                          />
+                        </Box>
+                        <Button
+                          component={Link}
+                          href={`/products/imperial-line/${f.slug}`}
+                          variant="outlined"
                           size="small"
-                          sx={{ fontFamily: fonts.ui, fontWeight: 700 }}
-                        />
-                        <Chip
-                          label="90 MIN"
-                          color={f.rating90Min ? 'error' : 'default'}
-                          variant={f.rating90Min ? 'filled' : 'outlined'}
-                          size="small"
-                          sx={{ fontFamily: fonts.ui, fontWeight: 700 }}
-                        />
+                          fullWidth
+                          sx={{
+                            fontFamily: fonts.ui,
+                            fontWeight: 700,
+                            borderRadius: 0,
+                            borderColor: colors.border,
+                            color: '#d84315',
+                            '&:hover': { borderColor: '#d84315', bgcolor: 'rgba(216,67,21,0.04)' },
+                          }}
+                        >
+                          View Fire Rating Specs & 3D
+                        </Button>
                       </Box>
                     </Box>
                   </Grid>
@@ -786,6 +823,7 @@ export default function ImperialLineClient() {
       </main>
       <Footer />
       <FloatingActions />
+      <MotionController />
     </>
   );
 }
@@ -841,7 +879,19 @@ function ProductCard({ pattern }: { pattern: ImperialPattern }) {
         </Box>
 
         <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
-          <Typography variant="h3" sx={{ fontFamily: fonts.heading, fontSize: 24, fontWeight: 600, color: colors.heading }}>
+          <Typography
+            component={Link}
+            href={`/products/imperial-line/${pattern.slug}`}
+            variant="h3"
+            sx={{
+              fontFamily: fonts.heading,
+              fontSize: 24,
+              fontWeight: 600,
+              color: colors.heading,
+              textDecoration: 'none',
+              '&:hover': { color: colors.primary, textDecoration: 'underline' },
+            }}
+          >
             {pattern.name}
           </Typography>
           <Chip label={`${pattern.thickness} Thickness`} size="small" sx={{ fontFamily: fonts.ui, fontWeight: 700, bgcolor: 'rgba(0,74,173,.08)', color: colors.primary }} />
@@ -881,24 +931,45 @@ function ProductCard({ pattern }: { pattern: ImperialPattern }) {
             <Chip key={s} label={s} size="small" variant="outlined" sx={{ borderRadius: 0, fontSize: 11, fontFamily: fonts.ui }} />
           ))}
         </Box>
-        <Button
-          fullWidth
-          variant="contained"
-          href="#imperial-visualizer"
-          endIcon={<AutoAwesomeRounded />}
-          sx={{
-            bgcolor: colors.primaryAlt,
-            color: '#fff',
-            fontFamily: fonts.ui,
-            fontWeight: 700,
-            fontSize: 13,
-            py: 1,
-            borderRadius: 0,
-            '&:hover': { bgcolor: colors.primary },
-          }}
-        >
-          View in 3D Visualizer
-        </Button>
+        <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1 }}>
+          <Button
+            component={Link}
+            href={`/products/imperial-line/${pattern.slug}`}
+            variant="outlined"
+            size="small"
+            sx={{
+              borderColor: colors.border,
+              color: colors.primary,
+              fontFamily: fonts.ui,
+              fontWeight: 700,
+              fontSize: 12.5,
+              py: 0.9,
+              borderRadius: 0,
+              '&:hover': { borderColor: colors.primary, bgcolor: 'rgba(0,74,173,.04)' },
+            }}
+          >
+            Product Page
+          </Button>
+          <Button
+            variant="contained"
+            href="#imperial-visualizer"
+            endIcon={<AutoAwesomeRounded sx={{ fontSize: 14 }} />}
+            size="small"
+            sx={{
+              bgcolor: colors.primaryAlt,
+              color: '#fff',
+              fontFamily: fonts.ui,
+              fontWeight: 700,
+              fontSize: 12.5,
+              py: 0.9,
+              borderRadius: 0,
+              boxShadow: 'none',
+              '&:hover': { bgcolor: colors.primary },
+            }}
+          >
+            3D Wall
+          </Button>
+        </Box>
       </Box>
     </Box>
   );

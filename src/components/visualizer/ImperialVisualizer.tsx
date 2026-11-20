@@ -219,10 +219,10 @@ export default function ImperialVisualizer() {
             Interactive AI 3D Visualizer · Imperial Line
           </Typography>
         </Box>
-        <SectionTitle data-reveal="up" color={colors.primaryAlt}>
+        <SectionTitle color={colors.primaryAlt}>
           Design & Preview Your Imperial Glass Block Wall
         </SectionTitle>
-        <SubCopy data-reveal="up" sx={{ mt: 0.5, maxWidth: 840, mx: 'auto' }}>
+        <SubCopy sx={{ mt: 0.5, maxWidth: 840, mx: 'auto' }}>
           Compare real 3" THINLINE® vs 4" PREMIERE® thickness in 3D, experiment with authentic Seves patterns and nominal sizes, and calculate instant block quantities with engineered advice.
         </SubCopy>
       </Box>
@@ -231,7 +231,6 @@ export default function ImperialVisualizer() {
       <Box
         role="tablist"
         aria-label="Imperial Series thickness"
-        data-reveal="up"
         sx={{
           mt: { xs: 3.5, md: 4.5 },
           display: 'flex',
@@ -286,7 +285,7 @@ export default function ImperialVisualizer() {
         }}
       >
         {/* Controls Column */}
-        <Box data-reveal="left" sx={{ display: 'grid', gap: { xs: 3.5, md: 4.5 }, order: { xs: 1, lg: 0 } }}>
+        <Box sx={{ display: 'grid', gap: { xs: 3.5, md: 4.5 }, order: { xs: 1, lg: 0 } }}>
           {/* Pattern Selection */}
           <Box>
             <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
@@ -492,7 +491,7 @@ export default function ImperialVisualizer() {
         </Box>
 
         {/* 3D Viewport Column */}
-        <Box data-reveal="right" sx={{ position: 'relative', bgcolor: colors.panel, p: { xs: 1.5, sm: 2.5, md: '48px 5% 42px' }, order: { xs: 0, lg: 1 } }}>
+        <Box sx={{ position: 'relative', bgcolor: colors.panel, p: { xs: 1.5, sm: 2.5, md: '48px 5% 42px' }, order: { xs: 0, lg: 1 } }}>
           {/* Seves Glass Block Branding Badge */}
           <Box
             aria-hidden
