@@ -7,7 +7,7 @@ import type { OrbitControls as OrbitControlsImpl } from 'three-stdlib';
 import { RoundedBoxGeometry } from 'three-stdlib';
 import { gsap } from 'gsap';
 import { JOINT, type BlockSize, type BlockStyle } from '@/data/visualizer';
-import { getGlassTextures, makeBackdrop } from './textures';
+import { getGlassTextures, getRealTextureUrl, makeBackdrop } from './textures';
 
 export type WallView = 'front' | 'angle' | 'close';
 export type WallHandle = { snapshot: () => string | null; setView: (v: WallView) => void };
@@ -44,7 +44,33 @@ function Blocks({ style, size, cols, rows }: Pick<Props, 'style' | 'size' | 'col
   useEffect(() => () => geometry.dispose(), [geometry]);
 
   const material = useMemo(() => {
+    const realUrl = getRealTextureUrl(style.id, size.id);
     const tex = getGlassTextures(style, size.w / size.h);
+
+    if (realUrl) {
+      const loader = new THREE.TextureLoader();
+      const realTexture = loader.load(realUrl);
+      realTexture.colorSpace = THREE.SRGBColorSpace;
+      realTexture.anisotropy = 8;
+
+      const isBronze = style.id.includes('bronze');
+      const m = new THREE.MeshPhysicalMaterial({
+        color: isBronze ? new THREE.Color('#e0b585') : new THREE.Color('#ffffff'),
+        map: realTexture,
+        normalMap: tex.normal,
+        normalScale: new THREE.Vector2(0.2, 0.2),
+        roughness: 0.1,
+        metalness: 0.01,
+        clearcoat: 1.0,
+        clearcoatRoughness: 0.06,
+        transmission: 0.06,
+        ior: 1.5,
+        specularIntensity: 1.0,
+        envMapIntensity: 1.2,
+      });
+      return m;
+    }
+
     const hsl = { h: 0, s: 0, l: 0 };
     new THREE.Color(style.tint).getHSL(hsl);
     const coloured = hsl.s > 0.35 && hsl.l < 0.75;

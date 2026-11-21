@@ -134,6 +134,96 @@ export const REAL_TEXTURE_MAP: Record<string, string> = {
   'shape-corner': '/images/products/shape-corner-90.jpg',
 };
 
+/**
+ * Returns the exact authentic manufacturer photograph URL for a style and size format.
+ * Prevents aspect ratio distortion by matching 4x8, 6x8, 6x6, and 8x8 formats.
+ */
+export function getRealTextureUrl(styleId: string, sizeId?: string): string {
+  const is4x8 = sizeId?.includes('4x8');
+  const is6x8 = sizeId?.includes('6x8');
+  const is6x6 = sizeId?.includes('6x6');
+
+  const s = styleId.toLowerCase();
+
+  // Diamond
+  if (s.includes('diamond')) {
+    if (s.includes('bronze')) {
+      if (is4x8) return '/images/products/thin-bronze-4x8.jpg';
+      if (is6x8) return '/images/products/thin-bronze-6x8.jpg';
+      if (is6x6) return '/images/products/thin-bronze-6x6.jpg';
+      return '/images/products/thin-bronze.jpg';
+    }
+    if (is4x8) return '/images/products/thin-diamond-4x8.jpg';
+    if (is6x8) return '/images/products/thin-diamond-6x8.jpg';
+    if (is6x6) return '/images/products/thin-diamond-6x6.jpg';
+    return '/images/products/thin-diamond.jpg';
+  }
+
+  // Bronze
+  if (s.includes('bronze')) {
+    if (is4x8) return '/images/products/thin-bronze-4x8.jpg';
+    if (is6x8) return '/images/products/thin-bronze-6x8.jpg';
+    if (is6x6) return '/images/products/thin-bronze-6x6.jpg';
+    return '/images/products/thin-bronze.jpg';
+  }
+
+  // Ice / Frosted
+  if (s.includes('ice') || s === 'ice-frosted') {
+    if (is4x8) return '/images/products/thin-ice-4x8.jpg';
+    if (is6x8) return '/images/products/thin-ice-6x8.jpg';
+    if (is6x6) return '/images/products/thin-ice-6x6.jpg';
+    return '/images/products/thin-ice.jpg';
+  }
+
+  // Cortina
+  if (s.includes('cortina')) {
+    if (is4x8) return '/images/products/prem-cortina-4-4x8.jpg';
+    if (is6x8) return '/images/products/prem-cortina-4-6x8.jpg';
+    if (is6x6) return '/images/products/prem-cortina-4-6x6.jpg';
+    return '/images/products/prem-cortina-4.jpg';
+  }
+
+  // Clarity
+  if (s.includes('clarity')) {
+    if (is4x8) return '/images/products/prem-clarity-4-4x8.jpg';
+    if (is6x8) return '/images/products/prem-clarity-4-6x8.jpg';
+    if (is6x6) return '/images/products/prem-clarity-4-6x6.jpg';
+    return '/images/products/prem-clarity-4.jpg';
+  }
+
+  // Aktis / Prism
+  if (s.includes('aktis') || s === 'prism') {
+    if (is4x8) return '/images/products/thin-aktis-4x8.jpg';
+    if (is6x8) return '/images/products/thin-aktis-6x8.jpg';
+    if (is6x6) return '/images/products/thin-aktis-6x6.jpg';
+    return '/images/products/thin-aktis.png';
+  }
+
+  // Nubio / Wave
+  if (s.includes('nubio') || s.includes('wave')) {
+    if (is4x8) return '/images/products/prem-nubio-4-4x8.jpg';
+    if (is6x8) return '/images/products/prem-nubio-4-6x8.jpg';
+    if (is6x6) return '/images/products/prem-nubio-4-6x6.jpg';
+    return '/images/products/prem-nubio-4.jpg';
+  }
+
+  // Other standard patterns
+  if (s.includes('alpha') || s === 'circle') return '/images/products/thin-alpha.jpg';
+  if (s.includes('cross-ribbed') || s === 'reeded') return '/images/products/prem-cross-ribbed.jpg';
+  if (s.includes('arctic') || s === 'frosted') return '/images/products/prem-arctic.jpg';
+  if (s.includes('light-diffusing')) return '/images/products/prem-light-diffusing.jpg';
+  if (s.includes('regent')) return '/images/products/prem-regent.jpg';
+
+  // Shapes
+  if (s.includes('end-block') || s === 'shape-endblock') return '/images/products/shape-end-block.jpg';
+  if (s.includes('double-end') || s === 'shape-double-end') return '/images/products/shape-double-end.jpg';
+  if (s.includes('allbend') || s === 'shape-allbend') return '/images/products/shape-allbend-22-5.jpg';
+  if (s.includes('tridron') || s === 'shape-tridron') return '/images/products/shape-tridron-45.jpg';
+  if (s.includes('corner-90') || s === 'shape-corner') return '/images/products/shape-corner-90.jpg';
+
+  return REAL_TEXTURE_MAP[styleId] || '';
+}
+
 /** Builds (and caches) normal + colour maps for a style at a block aspect ratio. */
 export function getGlassTextures(style: BlockStyle, aspect: number): Built {
   const key = `${style.id}@${aspect.toFixed(2)}`;
