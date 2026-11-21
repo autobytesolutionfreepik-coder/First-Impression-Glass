@@ -221,24 +221,51 @@ export const FORMAT_SPECS: Record<string, ProductFormatInfo> = {
   },
 };
 
+export const SHAPE_PATTERN_IMAGES: Record<string, { Cortina: string; Nubio: string }> = {
+  'end-block': {
+    Cortina: '/images/products/shape-end-block.jpg',
+    Nubio: '/images/products/shape-end-block-nubio.jpg',
+  },
+  'double-end': {
+    Cortina: '/images/products/shape-double-end.jpg',
+    Nubio: '/images/products/shape-double-end-nubio.jpg',
+  },
+  allbend: {
+    Nubio: '/images/products/shape-allbend-22-5.jpg',
+    Cortina: '/images/products/shape-allbend-cortina.jpg',
+  },
+  tridron: {
+    Nubio: '/images/products/shape-tridron-45.jpg',
+    Cortina: '/images/products/shape-tridron-cortina.jpg',
+  },
+  'corner-90': {
+    Cortina: '/images/products/shape-corner-90.jpg',
+    Nubio: '/images/products/shape-corner-nubio.jpg',
+  },
+};
+
 /**
  * Returns the format-adapted image URL for a given product image and nominal size.
- * Handles 4x8 vertical rectangular, 6x8 rectangular, and 8x8/6x6/12x12 square images.
+ * Resolves to the authentic size-specific Seves manufacturer photograph.
  */
 export function getProductFormatImage(image: string, sizeNominal: string): string {
   if (!image) return image;
+  if (image.includes('shape-')) return image;
+
   const is4x8 = sizeNominal.includes('4" × 8"') || sizeNominal.includes('4x8');
   const is6x8 = sizeNominal.includes('6" × 8"') || sizeNominal.includes('6x8');
+  const is6x6 = sizeNominal.includes('6" × 6"') || sizeNominal.includes('6x6');
+
+  const cleanBase = image.replace(/-(4x8|6x8|6x6|sq)\.(jpg|png|webp)$/, '').replace(/\.(jpg|png|webp)$/, '');
 
   if (is4x8) {
-    const ext = image.endsWith('.png') ? '.png' : '.jpg';
-    const base = image.replace(/\.(jpg|png|webp)$/, '');
-    return `${base}-4x8${ext}`;
+    return `${cleanBase}-4x8.jpg`;
   }
   if (is6x8) {
-    const ext = image.endsWith('.png') ? '.png' : '.jpg';
-    const base = image.replace(/\.(jpg|png|webp)$/, '');
-    return `${base}-6x8${ext}`;
+    return `${cleanBase}-6x8.jpg`;
+  }
+  if (is6x6) {
+    return `${cleanBase}-6x6.jpg`;
   }
   return image;
 }

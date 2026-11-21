@@ -50,6 +50,7 @@ import {
   premierePatterns,
   getFormatSpecs,
   getProductFormatImage,
+  SHAPE_PATTERN_IMAGES,
   FORMAT_SPECS,
   type UnifiedImperialProduct,
 } from '@/data/imperialLine';
@@ -66,7 +67,8 @@ const GlassWall3D = dynamic(() => import('@/components/visualizer/GlassWall3D'),
 export default function SingleProductClient({ product }: { product: UnifiedImperialProduct }) {
   const isShape = product.type === 'shape' || product.series.toLowerCase().includes('shape');
   const wall = useRef<WallHandle>(null);
-  const [viewMode, setViewMode] = useState<'3d' | 'photo'>(isShape ? 'photo' : '3d');
+  const [viewMode, setViewMode] = useState<'3d' | 'photo'>('photo');
+  const [selectedShapePattern, setSelectedShapePattern] = useState<'Cortina' | 'Nubio'>('Cortina');
   const [selectedSizeIndex, setSelectedSizeIndex] = useState(0);
   const [camView, setCamView] = useState<WallView>('front');
   const [autoRotate, setAutoRotate] = useState(false);
@@ -90,10 +92,12 @@ export default function SingleProductClient({ product }: { product: UnifiedImper
   const activeNominal = product.sizes[selectedSizeIndex] || product.sizes[0] || (is3Inch ? '8" × 8" × 3"' : '8" × 8" × 4"');
   const activeFormat = getFormatSpecs(activeNominal);
   const size: BlockSize = blockSizes[activeFormat.sizeKey3D] || (is3Inch ? blockSizes['8x8-3'] : blockSizes['8x8']);
-  const currentFormatImage = useMemo(
-    () => getProductFormatImage(product.image, activeFormat.nominal),
-    [product.image, activeFormat.nominal],
-  );
+  const currentFormatImage = useMemo(() => {
+    if (isShape && SHAPE_PATTERN_IMAGES[product.slug]) {
+      return SHAPE_PATTERN_IMAGES[product.slug][selectedShapePattern] || product.image;
+    }
+    return getProductFormatImage(product.image, activeFormat.nominal);
+  }, [isShape, product.slug, product.image, selectedShapePattern, activeFormat.nominal]);
 
   // Material Estimation calculation based on active format
   const cWidth = Math.max(12, Math.min(240, Number(calcW) || 48));
@@ -264,24 +268,26 @@ export default function SingleProductClient({ product }: { product: UnifiedImper
                         color: viewMode === 'photo' ? '#fff' : colors.primary,
                       }}
                     >
-                      Studio Photo
+                      {isShape ? 'Studio Unit Photo' : 'Studio Photo'}
                     </Button>
-                    <Button
-                      size="small"
-                      variant={viewMode === '3d' ? 'contained' : 'outlined'}
-                      startIcon={<AutoAwesomeRounded />}
-                      onClick={() => setViewMode('3d')}
-                      sx={{
-                        borderRadius: 0,
-                        fontFamily: fonts.ui,
-                        fontWeight: 700,
-                        bgcolor: viewMode === '3d' ? colors.primary : 'transparent',
-                        borderColor: colors.primary,
-                        color: viewMode === '3d' ? '#fff' : colors.primary,
-                      }}
-                    >
-                      {isShape ? '3D Unit View' : 'Interactive 3D Wall'}
-                    </Button>
+                    {!isShape && (
+                      <Button
+                        size="small"
+                        variant={viewMode === '3d' ? 'contained' : 'outlined'}
+                        startIcon={<AutoAwesomeRounded />}
+                        onClick={() => setViewMode('3d')}
+                        sx={{
+                          borderRadius: 0,
+                          fontFamily: fonts.ui,
+                          fontWeight: 700,
+                          bgcolor: viewMode === '3d' ? colors.primary : 'transparent',
+                          borderColor: colors.primary,
+                          color: viewMode === '3d' ? '#fff' : colors.primary,
+                        }}
+                      >
+                        Interactive 3D Wall
+                      </Button>
+                    )}
                   </Box>
 
                   <Chip label="Seves Certified" size="small" sx={{ bgcolor: '#e8f5e9', color: '#2e7d32', fontWeight: 700, fontFamily: fonts.ui }} />
@@ -353,55 +359,94 @@ export default function SingleProductClient({ product }: { product: UnifiedImper
 
                 {/* Viewport Thumbnail Selector */}
                 <Box sx={{ mt: 1.5, display: 'flex', gap: 1.5, alignItems: 'center' }}>
-                  <ButtonBase
-                    onClick={() => setViewMode('3d')}
-                    sx={{
-                      width: 60,
-                      height: 60,
-                      position: 'relative',
-                      border: `2px solid ${viewMode === '3d' ? colors.primary : 'rgba(0,0,0,0.12)'}`,
-                      bgcolor: '#041627',
-                      color: '#fff',
-                      display: 'flex',
-                      flexDirection: 'column',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      p: 0.5,
-                      borderRadius: 0,
-                      transition: 'border-color .2s',
-                    }}
-                  >
-                    <AutoAwesomeRounded sx={{ fontSize: 18, color: '#64B5F6', mb: 0.25 }} />
-                    <Typography sx={{ fontFamily: fonts.ui, fontSize: 10, fontWeight: 700, color: '#fff', lineHeight: 1 }}>
-                      3D Wall
-                    </Typography>
-                  </ButtonBase>
+                  {isShape ? (
+                    <>
+                      {(['Cortina', 'Nubio'] as const).map((pat) => {
+                        const shapeImgs = SHAPE_PATTERN_IMAGES[product.slug];
+                        const imgUrl = shapeImgs ? shapeImgs[pat] : product.image;
+                        const active = selectedShapePattern === pat;
+                        return (
+                          <ButtonBase
+                            key={pat}
+                            onClick={() => setSelectedShapePattern(pat)}
+                            sx={{
+                              width: 60,
+                              height: 60,
+                              position: 'relative',
+                              border: `2px solid ${active ? colors.primary : 'rgba(0,0,0,0.12)'}`,
+                              bgcolor: '#f8f9fa',
+                              overflow: 'hidden',
+                              borderRadius: 0,
+                              transition: 'border-color .2s',
+                            }}
+                          >
+                            <Image
+                              src={imgUrl}
+                              alt={`${product.name} ${pat} pattern photo`}
+                              fill
+                              style={{ objectFit: 'contain', padding: 4 }}
+                              sizes="60px"
+                            />
+                          </ButtonBase>
+                        );
+                      })}
+                      <Typography sx={{ fontFamily: fonts.ui, fontSize: 12, color: colors.label, ml: 0.5 }}>
+                        Texture: <strong>{selectedShapePattern}</strong> · Available in both <strong>Cortina</strong> & <strong>Nubio</strong>
+                      </Typography>
+                    </>
+                  ) : (
+                    <>
+                      <ButtonBase
+                        onClick={() => setViewMode('photo')}
+                        sx={{
+                          width: 60,
+                          height: 60,
+                          position: 'relative',
+                          border: `2px solid ${viewMode === 'photo' ? colors.primary : 'rgba(0,0,0,0.12)'}`,
+                          bgcolor: '#f8f9fa',
+                          overflow: 'hidden',
+                          borderRadius: 0,
+                          transition: 'border-color .2s',
+                        }}
+                      >
+                        <Image
+                          src={currentFormatImage}
+                          alt={`${product.name} ${activeFormat.nominal} photo thumbnail`}
+                          fill
+                          style={{ objectFit: 'contain', padding: 4 }}
+                          sizes="60px"
+                        />
+                      </ButtonBase>
 
-                  <ButtonBase
-                    onClick={() => setViewMode('photo')}
-                    sx={{
-                      width: 60,
-                      height: 60,
-                      position: 'relative',
-                      border: `2px solid ${viewMode === 'photo' ? colors.primary : 'rgba(0,0,0,0.12)'}`,
-                      bgcolor: '#f8f9fa',
-                      overflow: 'hidden',
-                      borderRadius: 0,
-                      transition: 'border-color .2s',
-                    }}
-                  >
-                    <Image
-                      src={currentFormatImage}
-                      alt={`${product.name} ${activeFormat.nominal} photo thumbnail`}
-                      fill
-                      style={{ objectFit: 'contain', padding: 4 }}
-                      sizes="60px"
-                    />
-                  </ButtonBase>
+                      <ButtonBase
+                        onClick={() => setViewMode('3d')}
+                        sx={{
+                          width: 60,
+                          height: 60,
+                          position: 'relative',
+                          border: `2px solid ${viewMode === '3d' ? colors.primary : 'rgba(0,0,0,0.12)'}`,
+                          bgcolor: '#041627',
+                          color: '#fff',
+                          display: 'flex',
+                          flexDirection: 'column',
+                          alignItems: 'center',
+                          justifyContent: 'center',
+                          p: 0.5,
+                          borderRadius: 0,
+                          transition: 'border-color .2s',
+                        }}
+                      >
+                        <AutoAwesomeRounded sx={{ fontSize: 18, color: '#64B5F6', mb: 0.25 }} />
+                        <Typography sx={{ fontFamily: fonts.ui, fontSize: 10, fontWeight: 700, color: '#fff', lineHeight: 1 }}>
+                          3D Wall
+                        </Typography>
+                      </ButtonBase>
 
-                  <Typography sx={{ fontFamily: fonts.ui, fontSize: 12, color: colors.label, ml: 0.5 }}>
-                    Format: <strong>{activeFormat.nominal}</strong> · Switch between <strong>Interactive 3D</strong> & <strong>Official Photo</strong>
-                  </Typography>
+                      <Typography sx={{ fontFamily: fonts.ui, fontSize: 12, color: colors.label, ml: 0.5 }}>
+                        Format: <strong>{activeFormat.nominal}</strong> · Switch between <strong>Studio Photo</strong> & <strong>Interactive 3D Wall</strong>
+                      </Typography>
+                    </>
+                  )}
                 </Box>
 
                 <Box sx={{ mt: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
@@ -464,6 +509,40 @@ export default function SingleProductClient({ product }: { product: UnifiedImper
                     );
                   })}
                 </Box>
+
+                {/* Shape Surface Pattern Selector */}
+                {isShape && (
+                  <Box sx={{ mb: 2.5 }}>
+                    <Typography sx={{ fontFamily: fonts.heading, fontSize: 16, fontWeight: 700, color: colors.heading, textTransform: 'uppercase', mb: 1 }}>
+                      Surface Pattern Option (Available in Both Nubio & Cortina)
+                    </Typography>
+                    <Box sx={{ display: 'flex', gap: 1.25 }}>
+                      {(['Cortina', 'Nubio'] as const).map((pat) => {
+                        const active = selectedShapePattern === pat;
+                        return (
+                          <ButtonBase
+                            key={pat}
+                            onClick={() => setSelectedShapePattern(pat)}
+                            sx={{
+                              px: 2.5,
+                              py: 1,
+                              bgcolor: active ? colors.primary : colors.surfaceAlt,
+                              color: active ? '#fff' : colors.heading,
+                              border: `1.5px solid ${active ? colors.primary : 'rgba(0,0,0,0.12)'}`,
+                              fontFamily: fonts.ui,
+                              fontWeight: 700,
+                              fontSize: 14,
+                              transition: 'all .2s',
+                              borderRadius: 0,
+                            }}
+                          >
+                            {pat} Texture
+                          </ButtonBase>
+                        );
+                      })}
+                    </Box>
+                  </Box>
+                )}
 
                 {/* Selected Dimension Specs Box */}
                 <Box

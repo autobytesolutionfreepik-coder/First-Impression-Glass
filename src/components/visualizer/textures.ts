@@ -134,76 +134,6 @@ export const REAL_TEXTURE_MAP: Record<string, string> = {
   'shape-corner': '/images/products/shape-corner-90.jpg',
 };
 
-function applyRealTexture(
-  realUrl: string,
-  aspect: number,
-  mCanvas: HTMLCanvasElement,
-  mCtx: CanvasRenderingContext2D,
-  nCanvas: HTMLCanvasElement,
-  nCtx: CanvasRenderingContext2D,
-  map: THREE.CanvasTexture,
-  normal: THREE.CanvasTexture
-) {
-  if (typeof window === 'undefined') return;
-  const img = new Image();
-  img.crossOrigin = 'anonymous';
-  img.onload = () => {
-    const W = mCanvas.width;
-    const H = mCanvas.height;
-
-    // Crop source to match aspect ratio
-    const imgAspect = img.width / img.height;
-    let sx = 0,
-      sy = 0,
-      sw = img.width,
-      sh = img.height;
-    if (aspect < imgAspect) {
-      sw = img.height * aspect;
-      sx = (img.width - sw) / 2;
-    } else if (aspect > imgAspect) {
-      sh = img.width / aspect;
-      sy = (img.height - sh) / 2;
-    }
-
-    // Draw real glass image on albedo map
-    mCtx.clearRect(0, 0, W, H);
-    mCtx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
-
-    // Compute surface normal map from real photo luminance
-    const srcData = mCtx.getImageData(0, 0, W, H);
-    const nImg = nCtx.createImageData(W, H);
-    const strength = 3.8;
-    const lum = (i: number, j: number) => {
-      const px = Math.min(W - 1, Math.max(0, i));
-      const py = Math.min(H - 1, Math.max(0, j));
-      const idx = (py * W + px) * 4;
-      return (srcData.data[idx] * 0.299 + srcData.data[idx + 1] * 0.587 + srcData.data[idx + 2] * 0.114) / 255;
-    };
-
-    for (let j = 0; j < H; j++) {
-      for (let i = 0; i < W; i++) {
-        const dx =
-          (lum(i + 1, j - 1) + 2 * lum(i + 1, j) + lum(i + 1, j + 1) - lum(i - 1, j - 1) - 2 * lum(i - 1, j) - lum(i - 1, j + 1)) *
-          strength;
-        const dy =
-          (lum(i - 1, j + 1) + 2 * lum(i, j + 1) + lum(i + 1, j + 1) - lum(i - 1, j - 1) - 2 * lum(i, j - 1) - lum(i + 1, j - 1)) *
-          strength;
-        const len = Math.hypot(dx, dy, 1);
-        const k = (j * W + i) * 4;
-        nImg.data[k] = ((-dx / len) * 0.5 + 0.5) * 255;
-        nImg.data[k + 1] = ((dy / len) * 0.5 + 0.5) * 255;
-        nImg.data[k + 2] = (1 / len) * 255;
-        nImg.data[k + 3] = 255;
-      }
-    }
-    nCtx.putImageData(nImg, 0, 0);
-
-    map.needsUpdate = true;
-    normal.needsUpdate = true;
-  };
-  img.src = realUrl;
-}
-
 /** Builds (and caches) normal + colour maps for a style at a block aspect ratio. */
 export function getGlassTextures(style: BlockStyle, aspect: number): Built {
   const key = `${style.id}@${aspect.toFixed(2)}`;
@@ -276,12 +206,6 @@ export function getGlassTextures(style: BlockStyle, aspect: number): Built {
     t.needsUpdate = true;
   });
 
-  // Apply real photographic texture if available
-  const realUrl = REAL_TEXTURE_MAP[style.id] || REAL_TEXTURE_MAP[style.pattern];
-  if (realUrl) {
-    applyRealTexture(realUrl, aspect, mCanvas, mCtx, nCanvas, nCtx, map, normal);
-  }
-
   const built = { normal, map };
   cache.set(key, built);
   return built;
@@ -333,7 +257,7 @@ export function renderSwatch(style: BlockStyle, size = 220): string {
   return c.toDataURL('image/png');
 }
 
-/** Garden/sky backdrop seen *through* the glass, so refraction is visible. */
+/** Luminous architectural backdrop seen *through* the glass, so refraction is crystal clear. */
 export function makeBackdrop(mode: 'day' | 'evening'): THREE.CanvasTexture {
   const W = 1024, H = 640;
   const c = document.createElement('canvas');
@@ -342,35 +266,26 @@ export function makeBackdrop(mode: 'day' | 'evening'): THREE.CanvasTexture {
   const ctx = c.getContext('2d')!;
   const sky = ctx.createLinearGradient(0, 0, 0, H);
   if (mode === 'day') {
-    sky.addColorStop(0, '#9fc9ee');
-    sky.addColorStop(0.55, '#e7f1f8');
-    sky.addColorStop(1, '#cfd8c4');
+    sky.addColorStop(0, '#eaf2f8');
+    sky.addColorStop(0.45, '#f5f9fc');
+    sky.addColorStop(0.85, '#e4ebf2');
+    sky.addColorStop(1, '#d8e2eb');
   } else {
-    sky.addColorStop(0, '#22305c');
-    sky.addColorStop(0.5, '#e98b5a');
-    sky.addColorStop(1, '#3a2c2a');
+    sky.addColorStop(0, '#1a233a');
+    sky.addColorStop(0.55, '#2e3b55');
+    sky.addColorStop(1, '#1b2030');
   }
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, W, H);
-  // foliage blobs
-  for (let i = 0; i < 70; i++) {
-    const x = hash(i, 1) * W, y = H * (0.45 + hash(i, 2) * 0.5), r = 30 + hash(i, 3) * 90;
-    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    const col = mode === 'day' ? `hsla(${95 + hash(i, 4) * 40},45%,${28 + hash(i, 5) * 20}%,` : `hsla(${20 + hash(i, 4) * 20},30%,${10 + hash(i, 5) * 10}%,`;
-    g.addColorStop(0, col + '0.9)');
-    g.addColorStop(1, col + '0)');
-    ctx.fillStyle = g;
-    ctx.beginPath();
-    ctx.arc(x, y, r, 0, TAU);
-    ctx.fill();
-  }
-  // sun / light source
-  const sx = W * 0.72, sy = H * 0.22;
-  const sun = ctx.createRadialGradient(sx, sy, 0, sx, sy, 220);
-  sun.addColorStop(0, mode === 'day' ? 'rgba(255,255,250,1)' : 'rgba(255,220,160,1)');
+
+  // Soft architectural daylight bloom
+  const sx = W * 0.72, sy = H * 0.25;
+  const sun = ctx.createRadialGradient(sx, sy, 0, sx, sy, 320);
+  sun.addColorStop(0, mode === 'day' ? 'rgba(255,255,255,0.95)' : 'rgba(255,220,160,0.8)');
   sun.addColorStop(1, 'rgba(255,255,255,0)');
   ctx.fillStyle = sun;
   ctx.fillRect(0, 0, W, H);
+
   const t = new THREE.CanvasTexture(c);
   t.colorSpace = THREE.SRGBColorSpace;
   return t;
