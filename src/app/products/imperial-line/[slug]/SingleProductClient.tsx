@@ -64,8 +64,9 @@ const GlassWall3D = dynamic(() => import('@/components/visualizer/GlassWall3D'),
 });
 
 export default function SingleProductClient({ product }: { product: UnifiedImperialProduct }) {
+  const isShape = product.type === 'shape' || product.series.toLowerCase().includes('shape');
   const wall = useRef<WallHandle>(null);
-  const [viewMode, setViewMode] = useState<'3d' | 'photo'>('3d');
+  const [viewMode, setViewMode] = useState<'3d' | 'photo'>(isShape ? 'photo' : '3d');
   const [selectedSizeIndex, setSelectedSizeIndex] = useState(0);
   const [camView, setCamView] = useState<WallView>('front');
   const [autoRotate, setAutoRotate] = useState(false);
@@ -252,22 +253,6 @@ export default function SingleProductClient({ product }: { product: UnifiedImper
                   <Box sx={{ display: 'flex', gap: 1 }}>
                     <Button
                       size="small"
-                      variant={viewMode === '3d' ? 'contained' : 'outlined'}
-                      startIcon={<AutoAwesomeRounded />}
-                      onClick={() => setViewMode('3d')}
-                      sx={{
-                        borderRadius: 0,
-                        fontFamily: fonts.ui,
-                        fontWeight: 700,
-                        bgcolor: viewMode === '3d' ? colors.primary : 'transparent',
-                        borderColor: colors.primary,
-                        color: viewMode === '3d' ? '#fff' : colors.primary,
-                      }}
-                    >
-                      Interactive 3D Block
-                    </Button>
-                    <Button
-                      size="small"
                       variant={viewMode === 'photo' ? 'contained' : 'outlined'}
                       onClick={() => setViewMode('photo')}
                       sx={{
@@ -280,6 +265,22 @@ export default function SingleProductClient({ product }: { product: UnifiedImper
                       }}
                     >
                       Studio Photo
+                    </Button>
+                    <Button
+                      size="small"
+                      variant={viewMode === '3d' ? 'contained' : 'outlined'}
+                      startIcon={<AutoAwesomeRounded />}
+                      onClick={() => setViewMode('3d')}
+                      sx={{
+                        borderRadius: 0,
+                        fontFamily: fonts.ui,
+                        fontWeight: 700,
+                        bgcolor: viewMode === '3d' ? colors.primary : 'transparent',
+                        borderColor: colors.primary,
+                        color: viewMode === '3d' ? '#fff' : colors.primary,
+                      }}
+                    >
+                      {isShape ? '3D Unit View' : 'Interactive 3D Wall'}
                     </Button>
                   </Box>
 
@@ -294,8 +295,8 @@ export default function SingleProductClient({ product }: { product: UnifiedImper
                         ref={wall}
                         style={style}
                         size={size}
-                        cols={2}
-                        rows={2}
+                        cols={isShape ? 1 : 2}
+                        rows={isShape ? 1 : 2}
                         frame={is3Inch ? 'vinyl' : 'mortar'}
                         mood={mood}
                         autoRotate={autoRotate}
