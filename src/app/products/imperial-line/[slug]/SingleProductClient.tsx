@@ -49,6 +49,7 @@ import {
   thinlinePatterns,
   premierePatterns,
   getFormatSpecs,
+  getProductFormatImage,
   FORMAT_SPECS,
   type UnifiedImperialProduct,
 } from '@/data/imperialLine';
@@ -88,6 +89,10 @@ export default function SingleProductClient({ product }: { product: UnifiedImper
   const activeNominal = product.sizes[selectedSizeIndex] || product.sizes[0] || (is3Inch ? '8" × 8" × 3"' : '8" × 8" × 4"');
   const activeFormat = getFormatSpecs(activeNominal);
   const size: BlockSize = blockSizes[activeFormat.sizeKey3D] || (is3Inch ? blockSizes['8x8-3'] : blockSizes['8x8']);
+  const currentFormatImage = useMemo(
+    () => getProductFormatImage(product.image, activeFormat.nominal),
+    [product.image, activeFormat.nominal],
+  );
 
   // Material Estimation calculation based on active format
   const cWidth = Math.max(12, Math.min(240, Number(calcW) || 48));
@@ -336,8 +341,8 @@ export default function SingleProductClient({ product }: { product: UnifiedImper
                     </>
                   ) : (
                     <Image
-                      src={product.image}
-                      alt={`${product.name} glass block studio photo`}
+                      src={currentFormatImage}
+                      alt={`${product.name} ${activeFormat.nominal} glass block studio photo`}
                       fill
                       style={{ objectFit: 'contain', padding: '24px' }}
                       sizes="(max-width: 900px) 100vw, 550px"
@@ -385,8 +390,8 @@ export default function SingleProductClient({ product }: { product: UnifiedImper
                     }}
                   >
                     <Image
-                      src={product.image}
-                      alt={`${product.name} photo thumbnail`}
+                      src={currentFormatImage}
+                      alt={`${product.name} ${activeFormat.nominal} photo thumbnail`}
                       fill
                       style={{ objectFit: 'contain', padding: 4 }}
                       sizes="60px"
@@ -394,7 +399,7 @@ export default function SingleProductClient({ product }: { product: UnifiedImper
                   </ButtonBase>
 
                   <Typography sx={{ fontFamily: fonts.ui, fontSize: 12, color: colors.label, ml: 0.5 }}>
-                    Switch between <strong>Interactive 3D</strong> and <strong>Official Seves Photo</strong>
+                    Format: <strong>{activeFormat.nominal}</strong> · Switch between <strong>Interactive 3D</strong> & <strong>Official Photo</strong>
                   </Typography>
                 </Box>
 

@@ -221,6 +221,28 @@ export const FORMAT_SPECS: Record<string, ProductFormatInfo> = {
   },
 };
 
+/**
+ * Returns the format-adapted image URL for a given product image and nominal size.
+ * Handles 4x8 vertical rectangular, 6x8 rectangular, and 8x8/6x6/12x12 square images.
+ */
+export function getProductFormatImage(image: string, sizeNominal: string): string {
+  if (!image) return image;
+  const is4x8 = sizeNominal.includes('4" × 8"') || sizeNominal.includes('4x8');
+  const is6x8 = sizeNominal.includes('6" × 8"') || sizeNominal.includes('6x8');
+
+  if (is4x8) {
+    const ext = image.endsWith('.png') ? '.png' : '.jpg';
+    const base = image.replace(/\.(jpg|png|webp)$/, '');
+    return `${base}-4x8${ext}`;
+  }
+  if (is6x8) {
+    const ext = image.endsWith('.png') ? '.png' : '.jpg';
+    const base = image.replace(/\.(jpg|png|webp)$/, '');
+    return `${base}-6x8${ext}`;
+  }
+  return image;
+}
+
 export function getFormatSpecs(nominal: string): ProductFormatInfo {
   return (
     FORMAT_SPECS[nominal] || {
@@ -396,8 +418,8 @@ export const thinlinePatterns: ImperialPattern[] = [
     lightTransmission: 45,
     image: '/images/products/thin-bronze.jpg',
     visualizerStyleId: 'bronze-diamond',
-    sizes: ['8" × 8" × 3"', '6" × 8" × 3"'],
-    actualSizes: ['7¾" × 7¾" × 3⅛"', '5¾" × 7¾" × 3⅛"'],
+    sizes: ['8" × 8" × 3"', '6" × 8" × 3"', '6" × 6" × 3"'],
+    actualSizes: ['7¾" × 7¾" × 3⅛"', '5¾" × 7¾" × 3⅛"', '5¾" × 5¾" × 3⅛"'],
     bestUses: ['Warm earth-tone accents', 'Sunrooms with solar glare control', 'Rustic and contemporary facades'],
     features: ['Rich integral light bronze body glass (not surface painted)', 'Reduces solar glare and heat gain in southern exposures', 'Warm, welcoming ambient interior illumination', 'Available in 8" × 8" × 3" (883) and 6" × 8" × 3" (683) formats'],
     soundRating: 'STC 39',
@@ -469,8 +491,8 @@ export const premierePatterns: ImperialPattern[] = [
     lightTransmission: 78,
     image: '/images/products/prem-cortina-4.jpg',
     visualizerStyleId: 'cortina',
-    sizes: ['8" × 8" × 4"', '6" × 8" × 4"', '6" × 6" × 4"', '12" × 12" × 4"'],
-    actualSizes: ['7¾" × 7¾" × 3⅞"', '5¾" × 7¾" × 3⅞"', '5¾" × 5¾" × 3⅞"', '11¾" × 11¾" × 3⅞"'],
+    sizes: ['8" × 8" × 4"', '6" × 8" × 4"', '6" × 6" × 4"', '4" × 8" × 4"', '12" × 12" × 4"'],
+    actualSizes: ['7¾" × 7¾" × 3⅞"', '5¾" × 7¾" × 3⅞"', '5¾" × 5¾" × 3⅞"', '3¾" × 7¾" × 3⅞"', '11¾" × 11¾" × 3⅞"'],
     bestUses: ['Medical facilities', 'Executive conference rooms', 'Curved partition walls', 'Upscale master bath suites'],
     features: ['Non-directional stippled crystal texture', 'Pairs with all 5 Premiere Shape blocks (EndBlock, Allbend, Tridron, Corner)', 'Includes 12×12 Icescapes large format unit', 'High privacy protection with substantial daylight transmission'],
     soundRating: 'STC 42',
@@ -517,8 +539,8 @@ export const premierePatterns: ImperialPattern[] = [
     lightTransmission: 80,
     image: '/images/products/prem-cross-ribbed.jpg',
     visualizerStyleId: 'cross-ribbed',
-    sizes: ['8" × 8" × 4"'],
-    actualSizes: ['7¾" × 7¾" × 3⅞"'],
+    sizes: ['8" × 8" × 4"', '12" × 12" × 4"'],
+    actualSizes: ['7¾" × 7¾" × 3⅞"', '11¾" × 11¾" × 3⅞"'],
     bestUses: ['Mid-century modern renovations', 'Vertical light towers', 'Stairwell illumination', 'Boutique hospitality walls'],
     features: ['Perpendicular fluted linear ribbing on opposing glass faces', 'Creates optical grid diffusion that scatters glare', 'High structural wind load resistance', 'Standard 884 architectural format'],
     soundRating: 'STC 42',
@@ -752,15 +774,15 @@ export const thinlineSizeMatrix = [
   { pattern: 'Clarity', s8x8: true, s6x8: true, s6x6: true, s4x8: true, energySaving: true },
   { pattern: 'Aktis', s8x8: true, s6x8: true, s6x6: true, s4x8: true, energySaving: false },
   { pattern: 'Alpha', s8x8: true, s6x8: false, s6x6: false, s4x8: false, energySaving: false },
-  { pattern: 'Bronze', s8x8: true, s6x8: true, s6x6: false, s4x8: false, energySaving: false },
+  { pattern: 'Bronze', s8x8: true, s6x8: true, s6x6: true, s4x8: false, energySaving: false },
 ];
 
 export const premiereSizeMatrix = [
   { pattern: 'Nubio', s8x8: true, s6x8: true, s6x6: true, s4x8: true, s12x12: true },
-  { pattern: 'Cortina', s8x8: true, s6x8: true, s6x6: true, s4x8: false, s12x12: true, note: 'ICESCAPES' },
+  { pattern: 'Cortina', s8x8: true, s6x8: true, s6x6: true, s4x8: true, s12x12: true, note: 'ICESCAPES' },
   { pattern: 'Alpha', s8x8: true, s6x8: false, s6x6: false, s4x8: false, s12x12: false },
   { pattern: 'Clarity', s8x8: true, s6x8: true, s6x6: true, s4x8: true, s12x12: true },
-  { pattern: 'Cross Ribbed', s8x8: true, s6x8: false, s6x6: false, s4x8: false, s12x12: false },
+  { pattern: 'Cross Ribbed', s8x8: true, s6x8: false, s6x6: false, s4x8: false, s12x12: true },
   { pattern: 'Arctic', s8x8: true, s6x8: false, s6x6: false, s4x8: false, s12x12: false },
   { pattern: 'Light Diffusing', s8x8: true, s6x8: false, s6x6: false, s4x8: false, s12x12: false },
   { pattern: 'Regent', s8x8: true, s6x8: false, s6x6: false, s4x8: false, s12x12: false },

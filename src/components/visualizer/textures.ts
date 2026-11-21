@@ -96,6 +96,114 @@ function rim(u: number, v: number, aspect: number) {
 type Built = { normal: THREE.CanvasTexture; map: THREE.CanvasTexture };
 const cache = new Map<string, Built>();
 
+export const REAL_TEXTURE_MAP: Record<string, string> = {
+  // Styles / Patterns
+  nubio: '/images/products/prem-nubio-4.jpg',
+  cortina: '/images/products/prem-cortina-4.jpg',
+  'cross-ribbed': '/images/products/prem-cross-ribbed.jpg',
+  arctic: '/images/products/prem-arctic.jpg',
+  clarity: '/images/products/prem-clarity-4.jpg',
+  'light-diffusing': '/images/products/prem-light-diffusing.jpg',
+  regent: '/images/products/prem-regent.jpg',
+  alpha: '/images/products/thin-alpha.jpg',
+  diamond: '/images/products/thin-diamond.jpg',
+  'diamond-cut': '/images/products/thin-diamond.jpg',
+  ice: '/images/products/thin-ice.jpg',
+  'ice-frosted': '/images/products/thin-ice.jpg',
+  aktis: '/images/products/thin-aktis.png',
+  bronze: '/images/products/thin-bronze.jpg',
+  'bronze-diamond': '/images/products/thin-bronze.jpg',
+  'wave-clear': '/images/products/prem-nubio-4.jpg',
+  wave: '/images/products/prem-nubio-4.jpg',
+  'cobalt-wave': '/images/products/prem-nubio-4.jpg',
+  'emerald-wave': '/images/products/prem-nubio-4.jpg',
+  reeded: '/images/products/prem-cross-ribbed.jpg',
+  frosted: '/images/products/prem-arctic.jpg',
+  circle: '/images/products/thin-alpha.jpg',
+  prism: '/images/products/thin-aktis.png',
+  // Shapes
+  'end-block': '/images/products/shape-end-block.jpg',
+  'shape-endblock': '/images/products/shape-end-block.jpg',
+  'double-end': '/images/products/shape-double-end.jpg',
+  'shape-double-end': '/images/products/shape-double-end.jpg',
+  allbend: '/images/products/shape-allbend-22-5.jpg',
+  'shape-allbend': '/images/products/shape-allbend-22-5.jpg',
+  tridron: '/images/products/shape-tridron-45.jpg',
+  'shape-tridron': '/images/products/shape-tridron-45.jpg',
+  'corner-90': '/images/products/shape-corner-90.jpg',
+  'shape-corner': '/images/products/shape-corner-90.jpg',
+};
+
+function applyRealTexture(
+  realUrl: string,
+  aspect: number,
+  mCanvas: HTMLCanvasElement,
+  mCtx: CanvasRenderingContext2D,
+  nCanvas: HTMLCanvasElement,
+  nCtx: CanvasRenderingContext2D,
+  map: THREE.CanvasTexture,
+  normal: THREE.CanvasTexture
+) {
+  if (typeof window === 'undefined') return;
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    const W = mCanvas.width;
+    const H = mCanvas.height;
+
+    // Crop source to match aspect ratio
+    const imgAspect = img.width / img.height;
+    let sx = 0,
+      sy = 0,
+      sw = img.width,
+      sh = img.height;
+    if (aspect < imgAspect) {
+      sw = img.height * aspect;
+      sx = (img.width - sw) / 2;
+    } else if (aspect > imgAspect) {
+      sh = img.width / aspect;
+      sy = (img.height - sh) / 2;
+    }
+
+    // Draw real glass image on albedo map
+    mCtx.clearRect(0, 0, W, H);
+    mCtx.drawImage(img, sx, sy, sw, sh, 0, 0, W, H);
+
+    // Compute surface normal map from real photo luminance
+    const srcData = mCtx.getImageData(0, 0, W, H);
+    const nImg = nCtx.createImageData(W, H);
+    const strength = 3.8;
+    const lum = (i: number, j: number) => {
+      const px = Math.min(W - 1, Math.max(0, i));
+      const py = Math.min(H - 1, Math.max(0, j));
+      const idx = (py * W + px) * 4;
+      return (srcData.data[idx] * 0.299 + srcData.data[idx + 1] * 0.587 + srcData.data[idx + 2] * 0.114) / 255;
+    };
+
+    for (let j = 0; j < H; j++) {
+      for (let i = 0; i < W; i++) {
+        const dx =
+          (lum(i + 1, j - 1) + 2 * lum(i + 1, j) + lum(i + 1, j + 1) - lum(i - 1, j - 1) - 2 * lum(i - 1, j) - lum(i - 1, j + 1)) *
+          strength;
+        const dy =
+          (lum(i - 1, j + 1) + 2 * lum(i, j + 1) + lum(i + 1, j + 1) - lum(i - 1, j - 1) - 2 * lum(i, j - 1) - lum(i + 1, j - 1)) *
+          strength;
+        const len = Math.hypot(dx, dy, 1);
+        const k = (j * W + i) * 4;
+        nImg.data[k] = ((-dx / len) * 0.5 + 0.5) * 255;
+        nImg.data[k + 1] = ((dy / len) * 0.5 + 0.5) * 255;
+        nImg.data[k + 2] = (1 / len) * 255;
+        nImg.data[k + 3] = 255;
+      }
+    }
+    nCtx.putImageData(nImg, 0, 0);
+
+    map.needsUpdate = true;
+    normal.needsUpdate = true;
+  };
+  img.src = realUrl;
+}
+
 /** Builds (and caches) normal + colour maps for a style at a block aspect ratio. */
 export function getGlassTextures(style: BlockStyle, aspect: number): Built {
   const key = `${style.id}@${aspect.toFixed(2)}`;
@@ -167,6 +275,13 @@ export function getGlassTextures(style: BlockStyle, aspect: number): Built {
     t.anisotropy = 4;
     t.needsUpdate = true;
   });
+
+  // Apply real photographic texture if available
+  const realUrl = REAL_TEXTURE_MAP[style.id] || REAL_TEXTURE_MAP[style.pattern];
+  if (realUrl) {
+    applyRealTexture(realUrl, aspect, mCanvas, mCtx, nCanvas, nCtx, map, normal);
+  }
+
   const built = { normal, map };
   cache.set(key, built);
   return built;
@@ -177,6 +292,10 @@ export function getGlassTextures(style: BlockStyle, aspect: number): Built {
  * Returns a data URL (client only).
  */
 export function renderSwatch(style: BlockStyle, size = 220): string {
+  const realUrl = REAL_TEXTURE_MAP[style.id] || REAL_TEXTURE_MAP[style.pattern];
+  if (realUrl) {
+    return realUrl;
+  }
   const c = document.createElement('canvas');
   c.width = c.height = size;
   const ctx = c.getContext('2d')!;
