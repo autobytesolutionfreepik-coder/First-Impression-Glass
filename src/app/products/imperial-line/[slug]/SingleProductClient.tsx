@@ -37,6 +37,7 @@ import CropFreeRounded from '@mui/icons-material/CropFreeRounded';
 import ViewInArRounded from '@mui/icons-material/ViewInArRounded';
 import ZoomInRounded from '@mui/icons-material/ZoomInRounded';
 import NightsStayOutlined from '@mui/icons-material/NightsStayOutlined';
+import OpenInNewRounded from '@mui/icons-material/OpenInNewRounded';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import FloatingActions from '@/components/layout/FloatingActions';
@@ -130,10 +131,48 @@ export default function SingleProductClient({ product }: { product: UnifiedImper
             </Box>
 
             <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', gap: 2, mb: 2 }}>
-              <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, bgcolor: 'rgba(62,193,243,0.15)', border: '1px solid rgba(62,193,243,0.3)', px: 1.5, py: 0.5 }}>
-                <Typography sx={{ fontFamily: fonts.ui, fontSize: 12, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#64B5F6' }}>
-                  {product.series}
-                </Typography>
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1.5 }}>
+                <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, bgcolor: 'rgba(62,193,243,0.15)', border: '1px solid rgba(62,193,243,0.3)', px: 1.5, py: 0.5 }}>
+                  <Typography sx={{ fontFamily: fonts.ui, fontSize: 12, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#64B5F6' }}>
+                    {product.series}
+                  </Typography>
+                </Box>
+                {product.sevesSku && (
+                  <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.75, bgcolor: 'rgba(255,255,255,0.08)', border: '1px solid rgba(255,255,255,0.18)', px: 1.25, py: 0.5 }}>
+                    <Typography sx={{ fontFamily: fonts.ui, fontSize: 12, fontWeight: 500, letterSpacing: '0.06em', color: '#B0BEC5' }}>
+                      SKU: <span style={{ color: '#fff', fontWeight: 700 }}>{product.sevesSku}</span>
+                    </Typography>
+                  </Box>
+                )}
+                {product.sevesUrl && (
+                  <Button
+                    component="a"
+                    href={product.sevesUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    size="small"
+                    endIcon={<OpenInNewRounded sx={{ fontSize: '14px !important' }} />}
+                    sx={{
+                      color: '#90caf9',
+                      borderColor: 'rgba(144, 202, 249, 0.4)',
+                      borderWidth: 1,
+                      borderStyle: 'solid',
+                      borderRadius: 0,
+                      py: 0.25,
+                      px: 1.25,
+                      fontSize: 12,
+                      fontFamily: fonts.ui,
+                      fontWeight: 600,
+                      textTransform: 'none',
+                      '&:hover': {
+                        bgcolor: 'rgba(144, 202, 249, 0.12)',
+                        borderColor: '#90caf9',
+                      },
+                    }}
+                  >
+                    Official Seves Spec ↗
+                  </Button>
+                )}
               </Box>
 
               <Button

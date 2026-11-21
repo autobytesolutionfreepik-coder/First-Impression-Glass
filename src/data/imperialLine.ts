@@ -6,6 +6,7 @@
 export type ImperialPattern = {
   id: string;
   slug: string;
+  aliasSlugs?: string[];
   name: string;
   series: '3" THINLINE® Series' | '4" PREMIERE® Series';
   thickness: '3"' | '4"';
@@ -25,11 +26,14 @@ export type ImperialPattern = {
   soundRating?: string;
   solarHeatGain?: string;
   uValue?: string;
+  sevesUrl?: string;
+  sevesSku?: string;
 };
 
 export type ImperialShape = {
   id: string;
   slug: string;
+  aliasSlugs?: string[];
   name: string;
   degree?: string;
   description: string;
@@ -39,6 +43,8 @@ export type ImperialShape = {
   actualDimensions: string;
   application: string;
   features: string[];
+  sevesUrl?: string;
+  sevesSku?: string;
 };
 
 export type FireRatedBlock = {
@@ -240,6 +246,7 @@ export const thinlinePatterns: ImperialPattern[] = [
   {
     id: 'thinline-alpha',
     slug: 'alpha',
+    aliasSlugs: ['883-alpha'],
     name: 'Alpha',
     series: '3" THINLINE® Series',
     thickness: '3"',
@@ -256,10 +263,13 @@ export const thinlinePatterns: ImperialPattern[] = [
     soundRating: 'STC 38',
     solarHeatGain: '0.72',
     uValue: '0.51 BTU/(hr·ft²·°F)',
+    sevesUrl: 'https://www.sevesglassblock.com/product/883-alpha/',
+    sevesSku: '883-ALPHA',
   },
   {
     id: 'thinline-nubio',
     slug: 'nubio',
+    aliasSlugs: ['8x8x3-nubio'],
     name: 'Nubio',
     series: '3" THINLINE® Series',
     thickness: '3"',
@@ -277,10 +287,13 @@ export const thinlinePatterns: ImperialPattern[] = [
     soundRating: 'STC 39',
     solarHeatGain: '0.68',
     uValue: '0.48 BTU/(hr·ft²·°F)',
+    sevesUrl: 'https://www.sevesglassblock.com/product/8x8x3-nubio/',
+    sevesSku: '883-NUBIO',
   },
   {
     id: 'thinline-aktis',
     slug: 'aktis',
+    aliasSlugs: ['883-aktis'],
     name: 'Aktis',
     series: '3" THINLINE® Series',
     thickness: '3"',
@@ -297,10 +310,13 @@ export const thinlinePatterns: ImperialPattern[] = [
     soundRating: 'STC 39',
     solarHeatGain: '0.62',
     uValue: '0.50 BTU/(hr·ft²·°F)',
+    sevesUrl: 'https://www.sevesglassblock.com/product/883-aktis/',
+    sevesSku: '883-AKTIS',
   },
   {
     id: 'thinline-clarity',
     slug: 'clarity',
+    aliasSlugs: ['8x8x3-clarity'],
     name: 'Clarity',
     series: '3" THINLINE® Series',
     thickness: '3"',
@@ -318,10 +334,13 @@ export const thinlinePatterns: ImperialPattern[] = [
     soundRating: 'STC 37',
     solarHeatGain: '0.78',
     uValue: '0.46 BTU/(hr·ft²·°F)',
+    sevesUrl: 'https://www.sevesglassblock.com/product/8x8x3-clarity/',
+    sevesSku: '883-CLARITY',
   },
   {
     id: 'thinline-ice',
     slug: 'ice',
+    aliasSlugs: ['8x8x3-icy', 'icy'],
     name: 'Ice',
     series: '3" THINLINE® Series',
     thickness: '3"',
@@ -338,10 +357,13 @@ export const thinlinePatterns: ImperialPattern[] = [
     soundRating: 'STC 39',
     solarHeatGain: '0.64',
     uValue: '0.49 BTU/(hr·ft²·°F)',
+    sevesUrl: 'https://www.sevesglassblock.com/product/8x8x3-icy/',
+    sevesSku: '883-ICY',
   },
   {
     id: 'thinline-diamond',
     slug: 'diamond',
+    aliasSlugs: ['8x8x3-dm', 'dm'],
     name: 'Diamond',
     series: '3" THINLINE® Series',
     thickness: '3"',
@@ -358,10 +380,13 @@ export const thinlinePatterns: ImperialPattern[] = [
     soundRating: 'STC 38',
     solarHeatGain: '0.66',
     uValue: '0.50 BTU/(hr·ft²·°F)',
+    sevesUrl: 'https://www.sevesglassblock.com/product/8x8x3-dm/',
+    sevesSku: '883-DM',
   },
   {
     id: 'thinline-bronze',
     slug: 'bronze',
+    aliasSlugs: ['883-bronze', '8x8x3-bronze'],
     name: 'Bronze',
     series: '3" THINLINE® Series',
     thickness: '3"',
@@ -378,6 +403,7 @@ export const thinlinePatterns: ImperialPattern[] = [
     soundRating: 'STC 39',
     solarHeatGain: '0.45',
     uValue: '0.51 BTU/(hr·ft²·°F)',
+    sevesSku: '883-BRONZE',
   },
 ];
 
@@ -386,6 +412,7 @@ export const premierePatterns: ImperialPattern[] = [
   {
     id: 'premiere-nubio',
     slug: 'nubio-4',
+    aliasSlugs: ['884-nubio'],
     name: 'Nubio (4" Premiere)',
     series: '4" PREMIERE® Series',
     thickness: '4"',
@@ -404,10 +431,13 @@ export const premierePatterns: ImperialPattern[] = [
     soundRating: 'STC 42',
     solarHeatGain: '0.65',
     uValue: '0.44 BTU/(hr·ft²·°F)',
+    sevesUrl: 'https://www.sevesglassblock.com/product/884-nubio/',
+    sevesSku: '884-NUBIO',
   },
   {
     id: 'premiere-alpha',
     slug: 'alpha-4',
+    aliasSlugs: ['884-alpha', '8x8x4-alpha'],
     name: 'Alpha (4" Premiere)',
     series: '4" PREMIERE® Series',
     thickness: '4"',
@@ -424,10 +454,12 @@ export const premierePatterns: ImperialPattern[] = [
     soundRating: 'STC 41',
     solarHeatGain: '0.70',
     uValue: '0.45 BTU/(hr·ft²·°F)',
+    sevesSku: '884-ALPHA',
   },
   {
     id: 'premiere-cortina',
     slug: 'cortina',
+    aliasSlugs: ['8x8x4-cortina'],
     name: 'Cortina',
     series: '4" PREMIERE® Series',
     thickness: '4"',
@@ -444,10 +476,13 @@ export const premierePatterns: ImperialPattern[] = [
     soundRating: 'STC 42',
     solarHeatGain: '0.67',
     uValue: '0.44 BTU/(hr·ft²·°F)',
+    sevesUrl: 'https://www.sevesglassblock.com/product/8x8x4-cortina/',
+    sevesSku: '884-CORTINA',
   },
   {
     id: 'premiere-clarity',
     slug: 'clarity-4',
+    aliasSlugs: ['8x8x4-clarity'],
     name: 'Clarity (4" Premiere)',
     series: '4" PREMIERE® Series',
     thickness: '4"',
@@ -466,10 +501,13 @@ export const premierePatterns: ImperialPattern[] = [
     soundRating: 'STC 41',
     solarHeatGain: '0.76',
     uValue: '0.43 BTU/(hr·ft²·°F)',
+    sevesUrl: 'https://www.sevesglassblock.com/product/8x8x4-clarity/',
+    sevesSku: '884-CLARITY',
   },
   {
     id: 'premiere-cross-ribbed',
     slug: 'cross-ribbed',
+    aliasSlugs: ['8x8x4-cross-ribbed'],
     name: 'Cross Ribbed',
     series: '4" PREMIERE® Series',
     thickness: '4"',
@@ -486,10 +524,13 @@ export const premierePatterns: ImperialPattern[] = [
     soundRating: 'STC 42',
     solarHeatGain: '0.69',
     uValue: '0.44 BTU/(hr·ft²·°F)',
+    sevesUrl: 'https://www.sevesglassblock.com/product/8x8x4-cross-ribbed/',
+    sevesSku: '884-CROSS-RIBBED',
   },
   {
     id: 'premiere-light-diffusing',
     slug: 'light-diffusing',
+    aliasSlugs: ['884-light-diffusing'],
     name: 'Light Diffusing',
     series: '4" PREMIERE® Series',
     thickness: '4"',
@@ -506,10 +547,13 @@ export const premierePatterns: ImperialPattern[] = [
     soundRating: 'STC 43',
     solarHeatGain: '0.58',
     uValue: '0.45 BTU/(hr·ft²·°F)',
+    sevesUrl: 'https://www.sevesglassblock.com/product/884-light-diffusing/',
+    sevesSku: '884-LIGHT-DIFFUSING',
   },
   {
     id: 'premiere-arctic',
     slug: 'arctic',
+    aliasSlugs: ['8x8x4-arctic'],
     name: 'Arctic',
     series: '4" PREMIERE® Series',
     thickness: '4"',
@@ -526,10 +570,13 @@ export const premierePatterns: ImperialPattern[] = [
     soundRating: 'STC 43',
     solarHeatGain: '0.60',
     uValue: '0.44 BTU/(hr·ft²·°F)',
+    sevesUrl: 'https://www.sevesglassblock.com/product/8x8x4-arctic/',
+    sevesSku: '884-ARCTIC',
   },
   {
     id: 'premiere-regent',
     slug: 'regent',
+    aliasSlugs: ['8x8x4-regent'],
     name: 'Regent',
     series: '4" PREMIERE® Series',
     thickness: '4"',
@@ -546,6 +593,8 @@ export const premierePatterns: ImperialPattern[] = [
     soundRating: 'STC 42',
     solarHeatGain: '0.65',
     uValue: '0.45 BTU/(hr·ft²·°F)',
+    sevesUrl: 'https://www.sevesglassblock.com/product/8x8x4-regent/',
+    sevesSku: '884-REGENT',
   },
 ];
 
@@ -554,6 +603,7 @@ export const premiereShapes: ImperialShape[] = [
   {
     id: 'shape-endblock',
     slug: 'end-block',
+    aliasSlugs: ['884-cortina-end-block'],
     name: '8" End Block',
     description: 'The rounded, finished surface on one edge makes the block virtually disappear when used on the edge of panels, step-down walls, or free-standing room dividers.',
     patternsAvailable: ['Nubio', 'Cortina'],
@@ -562,10 +612,13 @@ export const premiereShapes: ImperialShape[] = [
     actualDimensions: '7¾" × 7¾" × 3⅞"',
     application: 'Finished vertical and horizontal perimeter edges without needing caps or trim frames.',
     features: ['Smooth radiused rounded finished outer face', 'Eliminates need for metal caps, wood framing, or vinyl channels', 'Pairs with standard 8×8 and 6×8 Premiere blocks', 'Available in both Nubio wave and Cortina non-directional patterns'],
+    sevesUrl: 'https://www.sevesglassblock.com/product/884-cortina-end-block/',
+    sevesSku: '884-CORTINA-END-BLOCK',
   },
   {
     id: 'shape-double-end',
     slug: 'double-end',
+    aliasSlugs: ['884-cortina-double-end'],
     name: '8" Double End',
     description: 'Arched, soft edges to round out your design options or finish panels. Use with 8" End Block for stepped panels, shower door thresholds, and rounded tops.',
     patternsAvailable: ['Nubio', 'Cortina'],
@@ -574,10 +627,13 @@ export const premiereShapes: ImperialShape[] = [
     actualDimensions: '7¾" × 7¾" × 3⅞"',
     application: 'Stepped wall transitions, corner terminations, and rounded caps.',
     features: ['Two radiused corners forming an arched cap', 'Ideal for cascading stepped wall designs and shower returns', 'Factory molded structural glass corner radius', 'Matches Nubio and Cortina textures perfectly'],
+    sevesUrl: 'https://www.sevesglassblock.com/product/884-cortina-double-end/',
+    sevesSku: '884-CORTINA-DOUBLE-END',
   },
   {
     id: 'shape-allbend',
     slug: 'allbend',
+    aliasSlugs: ['4x8x4-nubio-all-bend-22-5'],
     name: '8" Allbend 22.5°',
     degree: '22.5°',
     description: 'A brilliant way to create smooth graceful curves and columns by forming consistent, tight curves. Ideally suited for freestanding curved walls and rounded shower enclosures.',
@@ -587,10 +643,13 @@ export const premiereShapes: ImperialShape[] = [
     actualDimensions: '8" Nominal Height × 22.5° Radius',
     application: '16 blocks create a full 360° circle; 4 blocks create a smooth 90° curve.',
     features: ['Engineered 22.5° angled side faces for continuous curves', 'Constructs freestanding circular shower enclosures and curved partitions', '16 units form an exact 360-degree round column', '4 units form a gradual sweeping 90-degree corner'],
+    sevesUrl: 'https://www.sevesglassblock.com/product/4x8x4-nubio-all-bend-22-5/',
+    sevesSku: '484-NUBIO-ALL-BEND-22-5',
   },
   {
     id: 'shape-tridron',
     slug: 'tridron',
+    aliasSlugs: ['4x8x4-nubio-45-angle'],
     name: '8" Tridron 45°',
     degree: '45°',
     description: 'The unique triangular shape of this block lets you create everything from 45-degree angles to full multi-faceted columns and circular configurations.',
@@ -600,10 +659,13 @@ export const premiereShapes: ImperialShape[] = [
     actualDimensions: '8" Nominal Height × 45° Facet',
     application: '45° wall corners, octagonal enclosures, and serpentine partition walls.',
     features: ['Precise 45-degree angled corner unit', 'Builds octagonal enclosures, corner returns, and faceted serpentine walls', 'Maintains continuous mortar joint alignment with standard blocks', 'Available in both Nubio and Cortina patterns'],
+    sevesUrl: 'https://www.sevesglassblock.com/product/4x8x4-nubio-45-angle/',
+    sevesSku: '484-NUBIO-45-ANGLE',
   },
   {
     id: 'shape-corner',
     slug: 'corner-90',
+    aliasSlugs: ['484-cortina-90-corner'],
     name: '8" Corner 90°',
     degree: '90°',
     description: 'Radiused corner unit allows you to form seamless 90-degree corners resulting in a gently rounded, continuous, mortar-matched glass face.',
@@ -613,6 +675,8 @@ export const premiereShapes: ImperialShape[] = [
     actualDimensions: '7¾" × 7¾" × 3⅞"',
     application: 'Square shower enclosures, 90° perimeter returns, and cubicle partitions.',
     features: ['Gently radiused 90-degree continuous glass corner', 'Eliminates bulky corner framing or sharp glass edges', 'Structural integrity matches standard 4" Premiere block', 'Matches both Nubio and Cortina texture surfaces'],
+    sevesUrl: 'https://www.sevesglassblock.com/product/484-cortina-90-corner/',
+    sevesSku: '484-CORTINA-90-CORNER',
   },
 ];
 
@@ -780,8 +844,8 @@ export const imperialFaqs = [
 
 /** Lookup helpers for Single Product Page */
 export function getAllImperialSlugs(): string[] {
-  const pSlugs = [...thinlinePatterns, ...premierePatterns].map((p) => p.slug);
-  const sSlugs = premiereShapes.map((s) => s.slug);
+  const pSlugs = [...thinlinePatterns, ...premierePatterns].flatMap((p) => [p.slug, ...(p.aliasSlugs || [])]);
+  const sSlugs = premiereShapes.flatMap((s) => [s.slug, ...(s.aliasSlugs || [])]);
   const fSlugs = fireRatedBlocks.map((f) => f.slug);
   return [...new Set([...pSlugs, ...sSlugs, ...fSlugs])];
 }
@@ -808,11 +872,15 @@ export type UnifiedImperialProduct = {
   soundRating?: string;
   uValue?: string;
   solarHeatGain?: string;
+  sevesUrl?: string;
+  sevesSku?: string;
 };
 
 export function getImperialProductBySlug(slug: string): UnifiedImperialProduct | null {
   // Check standard patterns
-  const p = [...thinlinePatterns, ...premierePatterns].find((item) => item.slug === slug);
+  const p = [...thinlinePatterns, ...premierePatterns].find(
+    (item) => item.slug === slug || (item.aliasSlugs && item.aliasSlugs.includes(slug))
+  );
   if (p) {
     return {
       slug: p.slug,
@@ -836,11 +904,15 @@ export function getImperialProductBySlug(slug: string): UnifiedImperialProduct |
       soundRating: p.soundRating || 'STC 39',
       uValue: p.uValue || '0.48 BTU/(hr·ft²·°F)',
       solarHeatGain: p.solarHeatGain || '0.68',
+      sevesUrl: p.sevesUrl,
+      sevesSku: p.sevesSku,
     };
   }
 
   // Check shapes
-  const s = premiereShapes.find((item) => item.slug === slug);
+  const s = premiereShapes.find(
+    (item) => item.slug === slug || (item.aliasSlugs && item.aliasSlugs.includes(slug))
+  );
   if (s) {
     return {
       slug: s.slug,
@@ -861,6 +933,8 @@ export function getImperialProductBySlug(slug: string): UnifiedImperialProduct |
       soundRating: 'STC 42',
       uValue: '0.44 BTU/(hr·ft²·°F)',
       solarHeatGain: '0.66',
+      sevesUrl: s.sevesUrl,
+      sevesSku: s.sevesSku,
     };
   }
 
@@ -887,6 +961,7 @@ export function getImperialProductBySlug(slug: string): UnifiedImperialProduct |
       soundRating: 'STC 45',
       uValue: '0.42 BTU/(hr·ft²·°F)',
       solarHeatGain: '0.62',
+      sevesSku: f.pattern.toUpperCase().replace(/\s+/g, '-'),
     };
   }
 
