@@ -345,7 +345,60 @@ export default function SingleProductClient({ product }: { product: UnifiedImper
                   )}
                 </Box>
 
-                <Box sx={{ mt: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
+                {/* Viewport Thumbnail Selector */}
+                <Box sx={{ mt: 1.5, display: 'flex', gap: 1.5, alignItems: 'center' }}>
+                  <ButtonBase
+                    onClick={() => setViewMode('3d')}
+                    sx={{
+                      width: 60,
+                      height: 60,
+                      position: 'relative',
+                      border: `2px solid ${viewMode === '3d' ? colors.primary : 'rgba(0,0,0,0.12)'}`,
+                      bgcolor: '#041627',
+                      color: '#fff',
+                      display: 'flex',
+                      flexDirection: 'column',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      p: 0.5,
+                      borderRadius: 0,
+                      transition: 'border-color .2s',
+                    }}
+                  >
+                    <AutoAwesomeRounded sx={{ fontSize: 18, color: '#64B5F6', mb: 0.25 }} />
+                    <Typography sx={{ fontFamily: fonts.ui, fontSize: 10, fontWeight: 700, color: '#fff', lineHeight: 1 }}>
+                      3D Wall
+                    </Typography>
+                  </ButtonBase>
+
+                  <ButtonBase
+                    onClick={() => setViewMode('photo')}
+                    sx={{
+                      width: 60,
+                      height: 60,
+                      position: 'relative',
+                      border: `2px solid ${viewMode === 'photo' ? colors.primary : 'rgba(0,0,0,0.12)'}`,
+                      bgcolor: '#f8f9fa',
+                      overflow: 'hidden',
+                      borderRadius: 0,
+                      transition: 'border-color .2s',
+                    }}
+                  >
+                    <Image
+                      src={product.image}
+                      alt={`${product.name} photo thumbnail`}
+                      fill
+                      style={{ objectFit: 'contain', padding: 4 }}
+                      sizes="60px"
+                    />
+                  </ButtonBase>
+
+                  <Typography sx={{ fontFamily: fonts.ui, fontSize: 12, color: colors.label, ml: 0.5 }}>
+                    Switch between <strong>Interactive 3D</strong> and <strong>Official Seves Photo</strong>
+                  </Typography>
+                </Box>
+
+                <Box sx={{ mt: 2, display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 1 }}>
                   <Typography sx={{ fontFamily: fonts.ui, fontSize: 13, color: colors.label }}>
                     Showing <strong>{product.name}</strong> in {product.thickness} Thickness ({product.actualThickness} Actual)
                   </Typography>

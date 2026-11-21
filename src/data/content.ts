@@ -174,10 +174,10 @@ export const imperialLine = {
   title: 'Imperial Line',
   intro: 'Select your Seves Glass Block Patterns that best suit you and your home.',
   products: [
-    { name: 'Alpha', text: 'This new circular pattern gives an exciting new way to bring more light and drama to any project.', image: '/images/im-alpha.png' },
-    { name: 'Nubio', text: 'Intersecting random wave pattern that provides an attractive appearance and excellent privacy. Smooth surfaces for easy cleaning.', image: '/images/im-nubio.png' },
-    { name: 'Aktis', text: 'Contemporary diamond prismatic design that creates maximum privacy and allows moderate light transmission.', image: '/images/im-aktis.png' },
-    { name: 'Clarity', text: 'Faces are smooth and undistorted to transmit the most light and allow ultimate visibility. This is your best choice for passive solar collection and visual clarity.', image: '/images/im-clarity.png' },
+    { name: 'Alpha', text: 'This new circular pattern gives an exciting new way to bring more light and drama to any project.', image: '/images/products/thin-alpha.jpg' },
+    { name: 'Nubio', text: 'Intersecting random wave pattern that provides an attractive appearance and excellent privacy. Smooth surfaces for easy cleaning.', image: '/images/products/thin-nubio.jpg' },
+    { name: 'Aktis', text: 'Contemporary diamond prismatic design that creates maximum privacy and allows moderate light transmission.', image: '/images/products/thin-aktis.png' },
+    { name: 'Clarity', text: 'Faces are smooth and undistorted to transmit the most light and allow ultimate visibility. This is your best choice for passive solar collection and visual clarity.', image: '/images/products/thin-clarity.jpg' },
   ] as Product[],
 };
 
