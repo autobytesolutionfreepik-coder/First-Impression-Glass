@@ -14,7 +14,7 @@ export const products: Product[] = [
     "category": "thinline",
     "group": "3\" Thinline® Patterns",
     "image": "/images/products/thinline/thinline-nubio.webp",
-    "face": "/images/products/thinline/thinline-nubio.webp",
+    "face": "/images/products/thinline/thinline-nubio-face.webp",
     "sizes": [
       "8” x 8” x 3”",
       "6” x 8” x 3”",
@@ -68,7 +68,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "mortar",
-      "face": "/images/products/thinline/thinline-nubio.webp"
+      "face": "/images/products/thinline/thinline-nubio-face.webp"
     },
     "sourcePage": 6
   },
@@ -79,7 +79,7 @@ export const products: Product[] = [
     "category": "thinline",
     "group": "3\" Thinline® Patterns",
     "image": "/images/products/thinline/thinline-nubio-bronze.webp",
-    "face": "/images/products/thinline/thinline-nubio-bronze.webp",
+    "face": "/images/products/thinline/thinline-nubio-bronze-face.webp",
     "sizes": [
       "8” x 8” x 3”",
       "6” x 8” x 3”",
@@ -125,7 +125,7 @@ export const products: Product[] = [
         "light": 33
       },
       "frame": "mortar",
-      "face": "/images/products/thinline/thinline-nubio-bronze.webp"
+      "face": "/images/products/thinline/thinline-nubio-bronze-face.webp"
     },
     "sourcePage": 6
   },
@@ -136,7 +136,7 @@ export const products: Product[] = [
     "category": "thinline",
     "group": "3\" Thinline® Patterns",
     "image": "/images/products/thinline/thinline-diamond-dm.webp",
-    "face": "/images/products/thinline/thinline-diamond-dm.webp",
+    "face": "/images/products/thinline/thinline-diamond-dm-face.webp",
     "sizes": [
       "8” x 8” x 3”",
       "6” x 8” x 3”",
@@ -190,7 +190,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "mortar",
-      "face": "/images/products/thinline/thinline-diamond-dm.webp"
+      "face": "/images/products/thinline/thinline-diamond-dm-face.webp"
     },
     "sourcePage": 6
   },
@@ -201,7 +201,7 @@ export const products: Product[] = [
     "category": "thinline",
     "group": "3\" Thinline® Patterns",
     "image": "/images/products/thinline/thinline-aktis.webp",
-    "face": "/images/products/thinline/thinline-aktis.webp",
+    "face": "/images/products/thinline/thinline-aktis-face.webp",
     "sizes": [
       "8” x 8” x 3”",
       "6” x 8” x 3”",
@@ -255,7 +255,7 @@ export const products: Product[] = [
         "light": 58
       },
       "frame": "mortar",
-      "face": "/images/products/thinline/thinline-aktis.webp"
+      "face": "/images/products/thinline/thinline-aktis-face.webp"
     },
     "sourcePage": 6
   },
@@ -266,7 +266,7 @@ export const products: Product[] = [
     "category": "thinline",
     "group": "3\" Thinline® Patterns",
     "image": "/images/products/thinline/thinline-ice.webp",
-    "face": "/images/products/thinline/thinline-ice.webp",
+    "face": "/images/products/thinline/thinline-ice-face.webp",
     "sizes": [
       "8” x 8” x 3”",
       "6” x 8” x 3”",
@@ -320,7 +320,7 @@ export const products: Product[] = [
         "light": 58
       },
       "frame": "mortar",
-      "face": "/images/products/thinline/thinline-ice.webp"
+      "face": "/images/products/thinline/thinline-ice-face.webp"
     },
     "sourcePage": 6
   },
@@ -331,7 +331,7 @@ export const products: Product[] = [
     "category": "thinline",
     "group": "3\" Thinline® Patterns",
     "image": "/images/products/thinline/thinline-clarity.webp",
-    "face": "/images/products/thinline/thinline-clarity.webp",
+    "face": "/images/products/thinline/thinline-clarity-face.webp",
     "sizes": [
       "8” x 8” x 3”",
       "6” x 8” x 3”",
@@ -385,7 +385,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/thinline/thinline-clarity.webp"
+      "face": "/images/products/thinline/thinline-clarity-face.webp"
     },
     "sourcePage": 6
   },
@@ -396,7 +396,7 @@ export const products: Product[] = [
     "category": "thinline",
     "group": "3\" Thinline® Patterns",
     "image": "/images/products/thinline/thinline-alpha.webp",
-    "face": "/images/products/thinline/thinline-alpha.webp",
+    "face": "/images/products/thinline/thinline-alpha-face.webp",
     "sizes": [
       "8” x 8” x 3”"
     ],
@@ -426,7 +426,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/thinline/thinline-alpha.webp"
+      "face": "/images/products/thinline/thinline-alpha-face.webp"
     },
     "sourcePage": 6
   },
@@ -437,7 +437,7 @@ export const products: Product[] = [
     "category": "premiere",
     "group": "4\" Premiere™ Patterns",
     "image": "/images/products/premiere/premiere-nubio.webp",
-    "face": "/images/products/premiere/premiere-nubio.webp",
+    "face": "/images/products/premiere/premiere-nubio-face.webp",
     "sizes": [
       "12” x 12” x4”",
       "8” x 8” x 4”",
@@ -499,7 +499,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "mortar",
-      "face": "/images/products/premiere/premiere-nubio.webp"
+      "face": "/images/products/premiere/premiere-nubio-face.webp"
     },
     "sourcePage": 8
   },
@@ -510,7 +510,7 @@ export const products: Product[] = [
     "category": "premiere",
     "group": "4\" Premiere™ Patterns",
     "image": "/images/products/premiere/premiere-clarity.webp",
-    "face": "/images/products/premiere/premiere-clarity.webp",
+    "face": "/images/products/premiere/premiere-clarity-face.webp",
     "sizes": [
       "12” x 12” x4”",
       "8” x 8” x 4”",
@@ -572,7 +572,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/premiere/premiere-clarity.webp"
+      "face": "/images/products/premiere/premiere-clarity-face.webp"
     },
     "sourcePage": 8
   },
@@ -583,7 +583,7 @@ export const products: Product[] = [
     "category": "premiere",
     "group": "4\" Premiere™ Patterns",
     "image": "/images/products/premiere/premiere-cortina.webp",
-    "face": "/images/products/premiere/premiere-cortina.webp",
+    "face": "/images/products/premiere/premiere-cortina-face.webp",
     "sizes": [
       "8” x 8” x 4”",
       "6” x 8” x 4”",
@@ -637,7 +637,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "mortar",
-      "face": "/images/products/premiere/premiere-cortina.webp"
+      "face": "/images/products/premiere/premiere-cortina-face.webp"
     },
     "sourcePage": 8
   },
@@ -648,7 +648,7 @@ export const products: Product[] = [
     "category": "premiere",
     "group": "4\" Premiere™ Patterns",
     "image": "/images/products/premiere/premiere-cross-ribbed.webp",
-    "face": "/images/products/premiere/premiere-cross-ribbed.webp",
+    "face": "/images/products/premiere/premiere-cross-ribbed-face.webp",
     "sizes": [
       "8” x 8” x 4”"
     ],
@@ -678,7 +678,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "mortar",
-      "face": "/images/products/premiere/premiere-cross-ribbed.webp"
+      "face": "/images/products/premiere/premiere-cross-ribbed-face.webp"
     },
     "sourcePage": 8
   },
@@ -689,7 +689,7 @@ export const products: Product[] = [
     "category": "premiere",
     "group": "4\" Premiere™ Patterns",
     "image": "/images/products/premiere/premiere-light-diffusing.webp",
-    "face": "/images/products/premiere/premiere-light-diffusing.webp",
+    "face": "/images/products/premiere/premiere-light-diffusing-face.webp",
     "sizes": [
       "8” x 8” x 4”"
     ],
@@ -719,7 +719,7 @@ export const products: Product[] = [
         "light": 58
       },
       "frame": "mortar",
-      "face": "/images/products/premiere/premiere-light-diffusing.webp"
+      "face": "/images/products/premiere/premiere-light-diffusing-face.webp"
     },
     "sourcePage": 8
   },
@@ -730,7 +730,7 @@ export const products: Product[] = [
     "category": "premiere",
     "group": "4\" Premiere™ Patterns",
     "image": "/images/products/premiere/premiere-tartan.webp",
-    "face": "/images/products/premiere/premiere-tartan.webp",
+    "face": "/images/products/premiere/premiere-tartan-face.webp",
     "sizes": [
       "8” x 8” x 4”"
     ],
@@ -760,7 +760,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "mortar",
-      "face": "/images/products/premiere/premiere-tartan.webp"
+      "face": "/images/products/premiere/premiere-tartan-face.webp"
     },
     "sourcePage": 8
   },
@@ -771,7 +771,7 @@ export const products: Product[] = [
     "category": "premiere",
     "group": "4\" Premiere™ Patterns",
     "image": "/images/products/premiere/premiere-argus-parallel-fluted.webp",
-    "face": "/images/products/premiere/premiere-argus-parallel-fluted.webp",
+    "face": "/images/products/premiere/premiere-argus-parallel-fluted-face.webp",
     "sizes": [
       "8” x 8” x 4”"
     ],
@@ -801,7 +801,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/premiere/premiere-argus-parallel-fluted.webp"
+      "face": "/images/products/premiere/premiere-argus-parallel-fluted-face.webp"
     },
     "sourcePage": 8
   },
@@ -812,7 +812,7 @@ export const products: Product[] = [
     "category": "premiere",
     "group": "4\" Premiere™ Patterns",
     "image": "/images/products/premiere/premiere-arctic.webp",
-    "face": "/images/products/premiere/premiere-arctic.webp",
+    "face": "/images/products/premiere/premiere-arctic-face.webp",
     "sizes": [
       "8” x 8” x 4”"
     ],
@@ -842,7 +842,7 @@ export const products: Product[] = [
         "light": 58
       },
       "frame": "mortar",
-      "face": "/images/products/premiere/premiere-arctic.webp"
+      "face": "/images/products/premiere/premiere-arctic-face.webp"
     },
     "sourcePage": 8
   },
@@ -853,7 +853,7 @@ export const products: Product[] = [
     "category": "premiere",
     "group": "4\" Premiere™ Patterns",
     "image": "/images/products/premiere/premiere-alpha.webp",
-    "face": "/images/products/premiere/premiere-alpha.webp",
+    "face": "/images/products/premiere/premiere-alpha-face.webp",
     "sizes": [
       "8” x 8” x 4”"
     ],
@@ -883,7 +883,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/premiere/premiere-alpha.webp"
+      "face": "/images/products/premiere/premiere-alpha-face.webp"
     },
     "sourcePage": 8
   },
@@ -894,7 +894,7 @@ export const products: Product[] = [
     "category": "premiere",
     "group": "4\" Premiere™ Patterns",
     "image": "/images/products/premiere/premiere-icescapes.webp",
-    "face": "/images/products/premiere/premiere-icescapes.webp",
+    "face": "/images/products/premiere/premiere-icescapes-face.webp",
     "sizes": [
       "12” x 12” x 4”"
     ],
@@ -924,7 +924,7 @@ export const products: Product[] = [
         "light": 58
       },
       "frame": "mortar",
-      "face": "/images/products/premiere/premiere-icescapes.webp"
+      "face": "/images/products/premiere/premiere-icescapes-face.webp"
     },
     "sourcePage": 8
   },
@@ -935,7 +935,7 @@ export const products: Product[] = [
     "category": "premiere",
     "group": "4\" Premiere™ Patterns",
     "image": "/images/products/premiere/premiere-cross-large.webp",
-    "face": "/images/products/premiere/premiere-cross-large.webp",
+    "face": "/images/products/premiere/premiere-cross-large-face.webp",
     "sizes": [
       "12” x 12” x 4”"
     ],
@@ -965,7 +965,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "mortar",
-      "face": "/images/products/premiere/premiere-cross-large.webp"
+      "face": "/images/products/premiere/premiere-cross-large-face.webp"
     },
     "sourcePage": 8
   },
@@ -976,7 +976,7 @@ export const products: Product[] = [
     "category": "premiere",
     "group": "4\" Premiere™ Patterns",
     "image": "/images/products/premiere/premiere-argus.webp",
-    "face": "/images/products/premiere/premiere-argus.webp",
+    "face": "/images/products/premiere/premiere-argus-face.webp",
     "sizes": [
       "6” x 6” x 4”",
       "8” x 8” x 4”"
@@ -1014,7 +1014,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/premiere/premiere-argus.webp"
+      "face": "/images/products/premiere/premiere-argus-face.webp"
     },
     "sourcePage": 8
   },
@@ -1025,7 +1025,7 @@ export const products: Product[] = [
     "category": "premiere",
     "group": "Special Shapes & Finishing Units",
     "image": "/images/products/premiere/premiere-allbend.webp",
-    "face": "/images/products/premiere/premiere-allbend.webp",
+    "face": "/images/products/premiere/premiere-allbend-face.webp",
     "description": "With its 22.5˚ design, this block is a brilliant way to create smooth graceful curves and columns with a consistency of mortar joint spacing.",
     "availableIn": "Nubio / Cortina",
     "viz": {
@@ -1046,7 +1046,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/premiere/premiere-allbend.webp"
+      "face": "/images/products/premiere/premiere-allbend-face.webp"
     },
     "sourcePage": 9
   },
@@ -1057,7 +1057,7 @@ export const products: Product[] = [
     "category": "premiere",
     "group": "Special Shapes & Finishing Units",
     "image": "/images/products/premiere/premiere-90-radius-corner.webp",
-    "face": "/images/products/premiere/premiere-90-radius-corner.webp",
+    "face": "/images/products/premiere/premiere-90-radius-corner-face.webp",
     "description": "This 90 Radius edged corner block results in a gentle rounded continuous glass face.",
     "availableIn": "Nubio / Cortina",
     "viz": {
@@ -1078,7 +1078,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/premiere/premiere-90-radius-corner.webp"
+      "face": "/images/products/premiere/premiere-90-radius-corner-face.webp"
     },
     "sourcePage": 9
   },
@@ -1089,7 +1089,7 @@ export const products: Product[] = [
     "category": "premiere",
     "group": "Special Shapes & Finishing Units",
     "image": "/images/products/premiere/premiere-endblock.webp",
-    "face": "/images/products/premiere/premiere-endblock.webp",
+    "face": "/images/products/premiere/premiere-endblock-face.webp",
     "description": "Rounded finishing block ideal for vertical and horizontal applications of panels, walls and dividers.",
     "availableIn": "Nubio / Cortina",
     "viz": {
@@ -1110,7 +1110,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/premiere/premiere-endblock.webp"
+      "face": "/images/products/premiere/premiere-endblock-face.webp"
     },
     "sourcePage": 9
   },
@@ -1121,7 +1121,7 @@ export const products: Product[] = [
     "category": "premiere",
     "group": "Special Shapes & Finishing Units",
     "image": "/images/products/premiere/premiere-double-end.webp",
-    "face": "/images/products/premiere/premiere-double-end.webp",
+    "face": "/images/products/premiere/premiere-double-end-face.webp",
     "diagram": "/images/products/premiere/premiere-double-end-diagram.webp",
     "description": "Curved block intended to transition EndBlock™ used in horizontal and vertical applications, or for step-down designs. (Used with 8x8x4 EndBlock™)",
     "availableIn": "Nubio / Cortina",
@@ -1143,7 +1143,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/premiere/premiere-double-end.webp"
+      "face": "/images/products/premiere/premiere-double-end-face.webp"
     },
     "sourcePage": 9
   },
@@ -1154,7 +1154,7 @@ export const products: Product[] = [
     "category": "premiere",
     "group": "Special Shapes & Finishing Units",
     "image": "/images/products/premiere/premiere-90-sharp-corner-4-premiere.webp",
-    "face": "/images/products/premiere/premiere-90-sharp-corner-4-premiere.webp",
+    "face": "/images/products/premiere/premiere-90-sharp-corner-4-premiere-face.webp",
     "diagram": "/images/products/premiere/premiere-90-sharp-corner-4-premiere-diagram.webp",
     "description": "The 90º ‘Sharp’ edged corner block is a design alternative to the 90º radius edged corner block. Intended for interior use only.",
     "viz": {
@@ -1175,7 +1175,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/premiere/premiere-90-sharp-corner-4-premiere.webp"
+      "face": "/images/products/premiere/premiere-90-sharp-corner-4-premiere-face.webp"
     },
     "sourcePage": 9
   },
@@ -1186,7 +1186,7 @@ export const products: Product[] = [
     "category": "premiere",
     "group": "Special Shapes & Finishing Units",
     "image": "/images/products/premiere/premiere-tridron.webp",
-    "face": "/images/products/premiere/premiere-tridron.webp",
+    "face": "/images/products/premiere/premiere-tridron-face.webp",
     "description": "This unique block lets you design walls with 45˚ increments. Intended for interior use only.",
     "availableIn": "Nubio / Cortina / Clarity",
     "viz": {
@@ -1207,7 +1207,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/premiere/premiere-tridron.webp"
+      "face": "/images/products/premiere/premiere-tridron-face.webp"
     },
     "sourcePage": 9
   },
@@ -1218,7 +1218,7 @@ export const products: Product[] = [
     "category": "premiere",
     "group": "Special Shapes & Finishing Units",
     "image": "/images/products/premiere/premiere-radial-tartan.webp",
-    "face": "/images/products/premiere/premiere-radial-tartan.webp",
+    "face": "/images/products/premiere/premiere-radial-tartan-face.webp",
     "description": "Made with the same classic historic pattern from the 1930s as the Tartan™. This block’s unique 12.5° design allow it to create a smooth 90° radius corner while utilizing a minimum of 7-block.",
     "availableIn": "Tartan™",
     "viz": {
@@ -1239,7 +1239,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "mortar",
-      "face": "/images/products/premiere/premiere-radial-tartan.webp"
+      "face": "/images/products/premiere/premiere-radial-tartan-face.webp"
     },
     "sourcePage": 9
   },
@@ -1250,7 +1250,7 @@ export const products: Product[] = [
     "category": "high-performance",
     "group": "THICKSET® Products",
     "image": "/images/products/high-performance/nubio-thickset-60.webp",
-    "face": "/images/products/high-performance/nubio-thickset-60.webp",
+    "face": "/images/products/high-performance/nubio-thickset-60-face.webp",
     "sizes": [
       "8” x 8” x 4”"
     ],
@@ -1275,7 +1275,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "mortar",
-      "face": "/images/products/high-performance/nubio-thickset-60.webp"
+      "face": "/images/products/high-performance/nubio-thickset-60-face.webp"
     },
     "sourcePage": 11
   },
@@ -1286,7 +1286,7 @@ export const products: Product[] = [
     "category": "high-performance",
     "group": "THICKSET® Products",
     "image": "/images/products/high-performance/spray-thickset-60.webp",
-    "face": "/images/products/high-performance/spray-thickset-60.webp",
+    "face": "/images/products/high-performance/spray-thickset-60-face.webp",
     "sizes": [
       "8” x 8” x 4”"
     ],
@@ -1311,7 +1311,7 @@ export const products: Product[] = [
         "light": 58
       },
       "frame": "mortar",
-      "face": "/images/products/high-performance/spray-thickset-60.webp"
+      "face": "/images/products/high-performance/spray-thickset-60-face.webp"
     },
     "sourcePage": 11
   },
@@ -1322,7 +1322,7 @@ export const products: Product[] = [
     "category": "high-performance",
     "group": "THICKSET® Products",
     "image": "/images/products/high-performance/clarity-thickset-60.webp",
-    "face": "/images/products/high-performance/clarity-thickset-60.webp",
+    "face": "/images/products/high-performance/clarity-thickset-60-face.webp",
     "sizes": [
       "8” x 8” x 4”"
     ],
@@ -1347,7 +1347,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/high-performance/clarity-thickset-60.webp"
+      "face": "/images/products/high-performance/clarity-thickset-60-face.webp"
     },
     "sourcePage": 11
   },
@@ -1358,7 +1358,7 @@ export const products: Product[] = [
     "category": "high-performance",
     "group": "THICKSET® Products",
     "image": "/images/products/high-performance/nubio-thickset-90.webp",
-    "face": "/images/products/high-performance/nubio-thickset-90.webp",
+    "face": "/images/products/high-performance/nubio-thickset-90-face.webp",
     "sizes": [
       "8” x 8” x 4”"
     ],
@@ -1383,7 +1383,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "mortar",
-      "face": "/images/products/high-performance/nubio-thickset-90.webp"
+      "face": "/images/products/high-performance/nubio-thickset-90-face.webp"
     },
     "sourcePage": 11
   },
@@ -1394,7 +1394,7 @@ export const products: Product[] = [
     "category": "high-performance",
     "group": "THICKSET® Products",
     "image": "/images/products/high-performance/clarity-thickset-90.webp",
-    "face": "/images/products/high-performance/clarity-thickset-90.webp",
+    "face": "/images/products/high-performance/clarity-thickset-90-face.webp",
     "sizes": [
       "8” x 8” x 4”",
       "6” x 6” x 4”"
@@ -1427,7 +1427,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/high-performance/clarity-thickset-90.webp"
+      "face": "/images/products/high-performance/clarity-thickset-90-face.webp"
     },
     "sourcePage": 11
   },
@@ -1438,7 +1438,7 @@ export const products: Product[] = [
     "category": "high-performance",
     "group": "THICKSET® Products",
     "image": "/images/products/high-performance/endura-thickset-90.webp",
-    "face": "/images/products/high-performance/endura-thickset-90.webp",
+    "face": "/images/products/high-performance/endura-thickset-90-face.webp",
     "sizes": [
       "8” x 8” x 4”"
     ],
@@ -1463,7 +1463,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "mortar",
-      "face": "/images/products/high-performance/endura-thickset-90.webp"
+      "face": "/images/products/high-performance/endura-thickset-90-face.webp"
     },
     "sourcePage": 11
   },
@@ -1474,7 +1474,7 @@ export const products: Product[] = [
     "category": "high-performance",
     "group": "VISTABRIK® Solid Glass Block",
     "image": "/images/products/high-performance/vistabrik-8-x-8-x-3.webp",
-    "face": "/images/products/high-performance/vistabrik-8-x-8-x-3.webp",
+    "face": "/images/products/high-performance/vistabrik-8-x-8-x-3-face.webp",
     "sizes": [
       "8” x 8” x 3”"
     ],
@@ -1498,7 +1498,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/high-performance/vistabrik-8-x-8-x-3.webp"
+      "face": "/images/products/high-performance/vistabrik-8-x-8-x-3-face.webp"
     },
     "sourcePage": 12
   },
@@ -1509,7 +1509,7 @@ export const products: Product[] = [
     "category": "high-performance",
     "group": "VISTABRIK® Solid Glass Block",
     "image": "/images/products/high-performance/vistabrik-8-x-8-x-3-stippled.webp",
-    "face": "/images/products/high-performance/vistabrik-8-x-8-x-3-stippled.webp",
+    "face": "/images/products/high-performance/vistabrik-8-x-8-x-3-stippled-face.webp",
     "sizes": [
       "8” x 8” x 3” Stippled Pattern"
     ],
@@ -1533,7 +1533,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/high-performance/vistabrik-8-x-8-x-3-stippled.webp"
+      "face": "/images/products/high-performance/vistabrik-8-x-8-x-3-stippled-face.webp"
     },
     "sourcePage": 12
   },
@@ -1544,7 +1544,7 @@ export const products: Product[] = [
     "category": "high-performance",
     "group": "VISTABRIK® Solid Glass Block",
     "image": "/images/products/high-performance/vistabrik-6-x-8-x-3.webp",
-    "face": "/images/products/high-performance/vistabrik-6-x-8-x-3.webp",
+    "face": "/images/products/high-performance/vistabrik-6-x-8-x-3-face.webp",
     "sizes": [
       "6” x 8” x 3”"
     ],
@@ -1568,7 +1568,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/high-performance/vistabrik-6-x-8-x-3.webp"
+      "face": "/images/products/high-performance/vistabrik-6-x-8-x-3-face.webp"
     },
     "sourcePage": 12
   },
@@ -1579,7 +1579,7 @@ export const products: Product[] = [
     "category": "high-performance",
     "group": "VISTABRIK® Solid Glass Block",
     "image": "/images/products/high-performance/vistabrik-4-x-8-x-3.webp",
-    "face": "/images/products/high-performance/vistabrik-4-x-8-x-3.webp",
+    "face": "/images/products/high-performance/vistabrik-4-x-8-x-3-face.webp",
     "sizes": [
       "4” x 8” x 3”"
     ],
@@ -1603,7 +1603,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/high-performance/vistabrik-4-x-8-x-3.webp"
+      "face": "/images/products/high-performance/vistabrik-4-x-8-x-3-face.webp"
     },
     "sourcePage": 12
   },
@@ -1614,7 +1614,7 @@ export const products: Product[] = [
     "category": "solid-glass-brick",
     "group": "Vetropieno™ Rettangolare",
     "image": "/images/products/solid-glass-brick/vetropieno-rettangolare-neutro.webp",
-    "face": "/images/products/solid-glass-brick/vetropieno-rettangolare-neutro.webp",
+    "face": "/images/products/solid-glass-brick/vetropieno-rettangolare-neutro-face.webp",
     "sizes": [
       "4.60” x 2.125” x 9.45”"
     ],
@@ -1639,7 +1639,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/solid-glass-brick/vetropieno-rettangolare-neutro.webp"
+      "face": "/images/products/solid-glass-brick/vetropieno-rettangolare-neutro-face.webp"
     },
     "sourcePage": 14
   },
@@ -1650,7 +1650,7 @@ export const products: Product[] = [
     "category": "solid-glass-brick",
     "group": "Vetropieno™ Rettangolare",
     "image": "/images/products/solid-glass-brick/vetropieno-rettangolare-blue.webp",
-    "face": "/images/products/solid-glass-brick/vetropieno-rettangolare-blue.webp",
+    "face": "/images/products/solid-glass-brick/vetropieno-rettangolare-blue-face.webp",
     "sizes": [
       "4.60” x 2.125” x 9.45”"
     ],
@@ -1675,7 +1675,7 @@ export const products: Product[] = [
         "light": 53
       },
       "frame": "mortar",
-      "face": "/images/products/solid-glass-brick/vetropieno-rettangolare-blue.webp"
+      "face": "/images/products/solid-glass-brick/vetropieno-rettangolare-blue-face.webp"
     },
     "sourcePage": 14
   },
@@ -1686,7 +1686,7 @@ export const products: Product[] = [
     "category": "solid-glass-brick",
     "group": "Vetropieno™ Rettangolare",
     "image": "/images/products/solid-glass-brick/vetropieno-rettangolare-nordica.webp",
-    "face": "/images/products/solid-glass-brick/vetropieno-rettangolare-nordica.webp",
+    "face": "/images/products/solid-glass-brick/vetropieno-rettangolare-nordica-face.webp",
     "sizes": [
       "4.60” x 2.125” x 9.45”"
     ],
@@ -1711,7 +1711,7 @@ export const products: Product[] = [
         "light": 53
       },
       "frame": "mortar",
-      "face": "/images/products/solid-glass-brick/vetropieno-rettangolare-nordica.webp"
+      "face": "/images/products/solid-glass-brick/vetropieno-rettangolare-nordica-face.webp"
     },
     "sourcePage": 14
   },
@@ -1722,7 +1722,7 @@ export const products: Product[] = [
     "category": "solid-glass-brick",
     "group": "Vetropieno™ Rettangolare",
     "image": "/images/products/solid-glass-brick/vetropieno-rettangolare-siena.webp",
-    "face": "/images/products/solid-glass-brick/vetropieno-rettangolare-siena.webp",
+    "face": "/images/products/solid-glass-brick/vetropieno-rettangolare-siena-face.webp",
     "sizes": [
       "4.60” x 2.125” x 9.45”"
     ],
@@ -1747,7 +1747,7 @@ export const products: Product[] = [
         "light": 53
       },
       "frame": "mortar",
-      "face": "/images/products/solid-glass-brick/vetropieno-rettangolare-siena.webp"
+      "face": "/images/products/solid-glass-brick/vetropieno-rettangolare-siena-face.webp"
     },
     "sourcePage": 14
   },
@@ -1758,7 +1758,7 @@ export const products: Product[] = [
     "category": "solid-glass-brick",
     "group": "Vetropieno™ Quadrato",
     "image": "/images/products/solid-glass-brick/vetropieno-quadrato-neutro.webp",
-    "face": "/images/products/solid-glass-brick/vetropieno-quadrato-neutro.webp",
+    "face": "/images/products/solid-glass-brick/vetropieno-quadrato-neutro-face.webp",
     "sizes": [
       "4.625” x 2.125” x 4.725”"
     ],
@@ -1783,7 +1783,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/solid-glass-brick/vetropieno-quadrato-neutro.webp"
+      "face": "/images/products/solid-glass-brick/vetropieno-quadrato-neutro-face.webp"
     },
     "sourcePage": 14
   },
@@ -1794,7 +1794,7 @@ export const products: Product[] = [
     "category": "solid-glass-brick",
     "group": "Vetropieno™ Quadrato",
     "image": "/images/products/solid-glass-brick/vetropieno-quadrato-blue.webp",
-    "face": "/images/products/solid-glass-brick/vetropieno-quadrato-blue.webp",
+    "face": "/images/products/solid-glass-brick/vetropieno-quadrato-blue-face.webp",
     "sizes": [
       "4.625” x 2.125” x 4.725”"
     ],
@@ -1819,7 +1819,7 @@ export const products: Product[] = [
         "light": 53
       },
       "frame": "mortar",
-      "face": "/images/products/solid-glass-brick/vetropieno-quadrato-blue.webp"
+      "face": "/images/products/solid-glass-brick/vetropieno-quadrato-blue-face.webp"
     },
     "sourcePage": 14
   },
@@ -1830,7 +1830,7 @@ export const products: Product[] = [
     "category": "solid-glass-brick",
     "group": "Vetropieno™ Quadrato",
     "image": "/images/products/solid-glass-brick/vetropieno-quadrato-nordica.webp",
-    "face": "/images/products/solid-glass-brick/vetropieno-quadrato-nordica.webp",
+    "face": "/images/products/solid-glass-brick/vetropieno-quadrato-nordica-face.webp",
     "sizes": [
       "4.625” x 2.125” x 4.725”"
     ],
@@ -1855,7 +1855,7 @@ export const products: Product[] = [
         "light": 53
       },
       "frame": "mortar",
-      "face": "/images/products/solid-glass-brick/vetropieno-quadrato-nordica.webp"
+      "face": "/images/products/solid-glass-brick/vetropieno-quadrato-nordica-face.webp"
     },
     "sourcePage": 14
   },
@@ -1866,7 +1866,7 @@ export const products: Product[] = [
     "category": "solid-glass-brick",
     "group": "Vetropieno™ Quadrato",
     "image": "/images/products/solid-glass-brick/vetropieno-quadrato-siena.webp",
-    "face": "/images/products/solid-glass-brick/vetropieno-quadrato-siena.webp",
+    "face": "/images/products/solid-glass-brick/vetropieno-quadrato-siena-face.webp",
     "sizes": [
       "4.625” x 2.125” x 4.725”"
     ],
@@ -1891,7 +1891,7 @@ export const products: Product[] = [
         "light": 53
       },
       "frame": "mortar",
-      "face": "/images/products/solid-glass-brick/vetropieno-quadrato-siena.webp"
+      "face": "/images/products/solid-glass-brick/vetropieno-quadrato-siena-face.webp"
     },
     "sourcePage": 14
   },
@@ -1902,7 +1902,7 @@ export const products: Product[] = [
     "category": "solid-glass-brick",
     "group": "Vetropieno Americano™",
     "image": "/images/products/solid-glass-brick/vetropieno-americano-rettangolare-clear.webp",
-    "face": "/images/products/solid-glass-brick/vetropieno-americano-rettangolare-clear.webp",
+    "face": "/images/products/solid-glass-brick/vetropieno-americano-rettangolare-clear-face.webp",
     "sizes": [
       "3.625” x 2.25” x 7.625”"
     ],
@@ -1927,7 +1927,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/solid-glass-brick/vetropieno-americano-rettangolare-clear.webp"
+      "face": "/images/products/solid-glass-brick/vetropieno-americano-rettangolare-clear-face.webp"
     },
     "sourcePage": 14
   },
@@ -1938,7 +1938,7 @@ export const products: Product[] = [
     "category": "solid-glass-brick",
     "group": "Vetropieno Americano™",
     "image": "/images/products/solid-glass-brick/vetropieno-americano-quadrato-clear.webp",
-    "face": "/images/products/solid-glass-brick/vetropieno-americano-quadrato-clear.webp",
+    "face": "/images/products/solid-glass-brick/vetropieno-americano-quadrato-clear-face.webp",
     "sizes": [
       "3.625” x 2.25” x 3.75”"
     ],
@@ -1963,7 +1963,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/solid-glass-brick/vetropieno-americano-quadrato-clear.webp"
+      "face": "/images/products/solid-glass-brick/vetropieno-americano-quadrato-clear-face.webp"
     },
     "sourcePage": 14
   },
@@ -1974,7 +1974,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-alpha.webp",
-    "face": "/images/products/basic-line/basic-line-alpha.webp",
+    "face": "/images/products/basic-line/basic-line-alpha-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2003,7 +2003,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-alpha.webp"
+      "face": "/images/products/basic-line/basic-line-alpha-face.webp"
     },
     "sourcePage": 37
   },
@@ -2014,7 +2014,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-cross-large.webp",
-    "face": "/images/products/basic-line/basic-line-cross-large.webp",
+    "face": "/images/products/basic-line/basic-line-cross-large-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2043,7 +2043,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-cross-large.webp"
+      "face": "/images/products/basic-line/basic-line-cross-large-face.webp"
     },
     "sourcePage": 37
   },
@@ -2054,7 +2054,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-cross-small.webp",
-    "face": "/images/products/basic-line/basic-line-cross-small.webp",
+    "face": "/images/products/basic-line/basic-line-cross-small-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2083,7 +2083,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-cross-small.webp"
+      "face": "/images/products/basic-line/basic-line-cross-small-face.webp"
     },
     "sourcePage": 37
   },
@@ -2094,7 +2094,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-arctic.webp",
-    "face": "/images/products/basic-line/basic-line-arctic.webp",
+    "face": "/images/products/basic-line/basic-line-arctic-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2123,7 +2123,7 @@ export const products: Product[] = [
         "light": 58
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-arctic.webp"
+      "face": "/images/products/basic-line/basic-line-arctic-face.webp"
     },
     "sourcePage": 37
   },
@@ -2134,7 +2134,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-clearview.webp",
-    "face": "/images/products/basic-line/basic-line-clearview.webp",
+    "face": "/images/products/basic-line/basic-line-clearview-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2163,7 +2163,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-clearview.webp"
+      "face": "/images/products/basic-line/basic-line-clearview-face.webp"
     },
     "sourcePage": 37
   },
@@ -2174,7 +2174,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-maya.webp",
-    "face": "/images/products/basic-line/basic-line-maya.webp",
+    "face": "/images/products/basic-line/basic-line-maya-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2203,7 +2203,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-maya.webp"
+      "face": "/images/products/basic-line/basic-line-maya-face.webp"
     },
     "sourcePage": 37
   },
@@ -2214,7 +2214,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-cuneis.webp",
-    "face": "/images/products/basic-line/basic-line-cuneis.webp",
+    "face": "/images/products/basic-line/basic-line-cuneis-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2243,7 +2243,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-cuneis.webp"
+      "face": "/images/products/basic-line/basic-line-cuneis-face.webp"
     },
     "sourcePage": 37
   },
@@ -2254,7 +2254,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-deco.webp",
-    "face": "/images/products/basic-line/basic-line-deco.webp",
+    "face": "/images/products/basic-line/basic-line-deco-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2283,7 +2283,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-deco.webp"
+      "face": "/images/products/basic-line/basic-line-deco-face.webp"
     },
     "sourcePage": 37
   },
@@ -2294,7 +2294,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-digona.webp",
-    "face": "/images/products/basic-line/basic-line-digona.webp",
+    "face": "/images/products/basic-line/basic-line-digona-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2323,7 +2323,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-digona.webp"
+      "face": "/images/products/basic-line/basic-line-digona-face.webp"
     },
     "sourcePage": 37
   },
@@ -2334,7 +2334,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-inca.webp",
-    "face": "/images/products/basic-line/basic-line-inca.webp",
+    "face": "/images/products/basic-line/basic-line-inca-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2363,7 +2363,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-inca.webp"
+      "face": "/images/products/basic-line/basic-line-inca-face.webp"
     },
     "sourcePage": 37
   },
@@ -2374,7 +2374,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-light-directing.webp",
-    "face": "/images/products/basic-line/basic-line-light-directing.webp",
+    "face": "/images/products/basic-line/basic-line-light-directing-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2403,7 +2403,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-light-directing.webp"
+      "face": "/images/products/basic-line/basic-line-light-directing-face.webp"
     },
     "sourcePage": 37
   },
@@ -2414,7 +2414,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-light-diffusing.webp",
-    "face": "/images/products/basic-line/basic-line-light-diffusing.webp",
+    "face": "/images/products/basic-line/basic-line-light-diffusing-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2443,7 +2443,7 @@ export const products: Product[] = [
         "light": 58
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-light-diffusing.webp"
+      "face": "/images/products/basic-line/basic-line-light-diffusing-face.webp"
     },
     "sourcePage": 37
   },
@@ -2454,7 +2454,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-lozenge.webp",
-    "face": "/images/products/basic-line/basic-line-lozenge.webp",
+    "face": "/images/products/basic-line/basic-line-lozenge-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2483,7 +2483,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-lozenge.webp"
+      "face": "/images/products/basic-line/basic-line-lozenge-face.webp"
     },
     "sourcePage": 37
   },
@@ -2494,7 +2494,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-optical.webp",
-    "face": "/images/products/basic-line/basic-line-optical.webp",
+    "face": "/images/products/basic-line/basic-line-optical-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2523,7 +2523,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-optical.webp"
+      "face": "/images/products/basic-line/basic-line-optical-face.webp"
     },
     "sourcePage": 37
   },
@@ -2534,7 +2534,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-paralline.webp",
-    "face": "/images/products/basic-line/basic-line-paralline.webp",
+    "face": "/images/products/basic-line/basic-line-paralline-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2563,7 +2563,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-paralline.webp"
+      "face": "/images/products/basic-line/basic-line-paralline-face.webp"
     },
     "sourcePage": 37
   },
@@ -2574,7 +2574,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-pyramid.webp",
-    "face": "/images/products/basic-line/basic-line-pyramid.webp",
+    "face": "/images/products/basic-line/basic-line-pyramid-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2603,7 +2603,7 @@ export const products: Product[] = [
         "light": 58
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-pyramid.webp"
+      "face": "/images/products/basic-line/basic-line-pyramid-face.webp"
     },
     "sourcePage": 37
   },
@@ -2614,7 +2614,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-marina.webp",
-    "face": "/images/products/basic-line/basic-line-marina.webp",
+    "face": "/images/products/basic-line/basic-line-marina-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2643,7 +2643,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-marina.webp"
+      "face": "/images/products/basic-line/basic-line-marina-face.webp"
     },
     "sourcePage": 37
   },
@@ -2654,7 +2654,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-midarc.webp",
-    "face": "/images/products/basic-line/basic-line-midarc.webp",
+    "face": "/images/products/basic-line/basic-line-midarc-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2683,7 +2683,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-midarc.webp"
+      "face": "/images/products/basic-line/basic-line-midarc-face.webp"
     },
     "sourcePage": 37
   },
@@ -2694,7 +2694,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-samba.webp",
-    "face": "/images/products/basic-line/basic-line-samba.webp",
+    "face": "/images/products/basic-line/basic-line-samba-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2723,7 +2723,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-samba.webp"
+      "face": "/images/products/basic-line/basic-line-samba-face.webp"
     },
     "sourcePage": 37
   },
@@ -2734,7 +2734,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-savona.webp",
-    "face": "/images/products/basic-line/basic-line-savona.webp",
+    "face": "/images/products/basic-line/basic-line-savona-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2763,7 +2763,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-savona.webp"
+      "face": "/images/products/basic-line/basic-line-savona-face.webp"
     },
     "sourcePage": 37
   },
@@ -2774,7 +2774,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-sponge.webp",
-    "face": "/images/products/basic-line/basic-line-sponge.webp",
+    "face": "/images/products/basic-line/basic-line-sponge-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2803,7 +2803,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-sponge.webp"
+      "face": "/images/products/basic-line/basic-line-sponge-face.webp"
     },
     "sourcePage": 37
   },
@@ -2814,7 +2814,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-stella.webp",
-    "face": "/images/products/basic-line/basic-line-stella.webp",
+    "face": "/images/products/basic-line/basic-line-stella-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2843,7 +2843,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-stella.webp"
+      "face": "/images/products/basic-line/basic-line-stella-face.webp"
     },
     "sourcePage": 37
   },
@@ -2854,7 +2854,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-wave.webp",
-    "face": "/images/products/basic-line/basic-line-wave.webp",
+    "face": "/images/products/basic-line/basic-line-wave-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2883,7 +2883,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-wave.webp"
+      "face": "/images/products/basic-line/basic-line-wave-face.webp"
     },
     "sourcePage": 37
   },
@@ -2894,7 +2894,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Clear Glass",
     "image": "/images/products/basic-line/basic-line-sona.webp",
-    "face": "/images/products/basic-line/basic-line-sona.webp",
+    "face": "/images/products/basic-line/basic-line-sona-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -2923,7 +2923,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-sona.webp"
+      "face": "/images/products/basic-line/basic-line-sona-face.webp"
     },
     "sourcePage": 37
   },
@@ -2934,7 +2934,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Half Blocks",
     "image": "/images/products/basic-line/basic-line-wave-half-block.webp",
-    "face": "/images/products/basic-line/basic-line-wave-half-block.webp",
+    "face": "/images/products/basic-line/basic-line-wave-half-block-face.webp",
     "sizes": [
       "19cm x 9cm x 8cm",
       "7.5” x 3.5” x 3”"
@@ -2963,7 +2963,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-wave-half-block.webp"
+      "face": "/images/products/basic-line/basic-line-wave-half-block-face.webp"
     },
     "sourcePage": 37
   },
@@ -2974,7 +2974,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Half Blocks",
     "image": "/images/products/basic-line/basic-line-clearview-half-block.webp",
-    "face": "/images/products/basic-line/basic-line-clearview-half-block.webp",
+    "face": "/images/products/basic-line/basic-line-clearview-half-block-face.webp",
     "sizes": [
       "19cm x 9cm x 8cm",
       "7.5” x 3.5” x 3”"
@@ -3003,7 +3003,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-clearview-half-block.webp"
+      "face": "/images/products/basic-line/basic-line-clearview-half-block-face.webp"
     },
     "sourcePage": 37
   },
@@ -3014,7 +3014,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Half Blocks",
     "image": "/images/products/basic-line/basic-line-arctic-half-block.webp",
-    "face": "/images/products/basic-line/basic-line-arctic-half-block.webp",
+    "face": "/images/products/basic-line/basic-line-arctic-half-block-face.webp",
     "sizes": [
       "19cm x 9cm x 8cm",
       "7.5” x 3.5” x 3”"
@@ -3043,7 +3043,7 @@ export const products: Product[] = [
         "light": 58
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-arctic-half-block.webp"
+      "face": "/images/products/basic-line/basic-line-arctic-half-block-face.webp"
     },
     "sourcePage": 37
   },
@@ -3054,7 +3054,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "More Shapes & Sizes",
     "image": "/images/products/basic-line/basic-line-cortina-19x19x5cm.webp",
-    "face": "/images/products/basic-line/basic-line-cortina-19x19x5cm.webp",
+    "face": "/images/products/basic-line/basic-line-cortina-19x19x5cm-face.webp",
     "sizes": [
       "19cm x 19cm x 5cm",
       "7.5” x 7.5” x 2”"
@@ -3077,7 +3077,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-cortina-19x19x5cm.webp"
+      "face": "/images/products/basic-line/basic-line-cortina-19x19x5cm-face.webp"
     },
     "sourcePage": 38
   },
@@ -3088,7 +3088,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "More Shapes & Sizes",
     "image": "/images/products/basic-line/basic-line-wave-19x19x5cm.webp",
-    "face": "/images/products/basic-line/basic-line-wave-19x19x5cm.webp",
+    "face": "/images/products/basic-line/basic-line-wave-19x19x5cm-face.webp",
     "sizes": [
       "19cm x 19cm x 5cm",
       "7.5” x 7.5” x 2”"
@@ -3111,7 +3111,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-wave-19x19x5cm.webp"
+      "face": "/images/products/basic-line/basic-line-wave-19x19x5cm-face.webp"
     },
     "sourcePage": 38
   },
@@ -3122,7 +3122,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "More Shapes & Sizes",
     "image": "/images/products/basic-line/basic-line-wave-24x24x8cm.webp",
-    "face": "/images/products/basic-line/basic-line-wave-24x24x8cm.webp",
+    "face": "/images/products/basic-line/basic-line-wave-24x24x8cm-face.webp",
     "sizes": [
       "24cm x 24cm x 8cm",
       "9.5” x 9.5” x 3”"
@@ -3145,7 +3145,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-wave-24x24x8cm.webp"
+      "face": "/images/products/basic-line/basic-line-wave-24x24x8cm-face.webp"
     },
     "sourcePage": 38
   },
@@ -3156,7 +3156,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "More Shapes & Sizes",
     "image": "/images/products/basic-line/basic-line-clearview-24x24x8cm.webp",
-    "face": "/images/products/basic-line/basic-line-clearview-24x24x8cm.webp",
+    "face": "/images/products/basic-line/basic-line-clearview-24x24x8cm-face.webp",
     "sizes": [
       "24cm x 24cm x 8cm",
       "9.5” x 9.5” x 3”"
@@ -3179,7 +3179,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-clearview-24x24x8cm.webp"
+      "face": "/images/products/basic-line/basic-line-clearview-24x24x8cm-face.webp"
     },
     "sourcePage": 38
   },
@@ -3190,7 +3190,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "More Shapes & Sizes",
     "image": "/images/products/basic-line/basic-line-cross-small-24x24x8cm.webp",
-    "face": "/images/products/basic-line/basic-line-cross-small-24x24x8cm.webp",
+    "face": "/images/products/basic-line/basic-line-cross-small-24x24x8cm-face.webp",
     "sizes": [
       "24cm x 24cm x 8cm",
       "9.5” x 9.5” x 3”"
@@ -3213,7 +3213,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-cross-small-24x24x8cm.webp"
+      "face": "/images/products/basic-line/basic-line-cross-small-24x24x8cm-face.webp"
     },
     "sourcePage": 38
   },
@@ -3224,7 +3224,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "More Shapes & Sizes",
     "image": "/images/products/basic-line/basic-line-clearview-11x24x8cm.webp",
-    "face": "/images/products/basic-line/basic-line-clearview-11x24x8cm.webp",
+    "face": "/images/products/basic-line/basic-line-clearview-11x24x8cm-face.webp",
     "sizes": [
       "11cm x 24cm x 8cm",
       "4.5” x 9.5” x 3”"
@@ -3247,7 +3247,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-clearview-11x24x8cm.webp"
+      "face": "/images/products/basic-line/basic-line-clearview-11x24x8cm-face.webp"
     },
     "sourcePage": 38
   },
@@ -3258,7 +3258,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "More Shapes & Sizes",
     "image": "/images/products/basic-line/basic-line-wave-11x24x8cm.webp",
-    "face": "/images/products/basic-line/basic-line-wave-11x24x8cm.webp",
+    "face": "/images/products/basic-line/basic-line-wave-11x24x8cm-face.webp",
     "sizes": [
       "11cm x 24cm x 8cm",
       "4.5” x 9.5” x 3”"
@@ -3281,7 +3281,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-wave-11x24x8cm.webp"
+      "face": "/images/products/basic-line/basic-line-wave-11x24x8cm-face.webp"
     },
     "sourcePage": 38
   },
@@ -3292,7 +3292,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "More Shapes & Sizes",
     "image": "/images/products/basic-line/basic-line-clearview-11x11x8cm.webp",
-    "face": "/images/products/basic-line/basic-line-clearview-11x11x8cm.webp",
+    "face": "/images/products/basic-line/basic-line-clearview-11x11x8cm-face.webp",
     "sizes": [
       "11cm x 11cm x 8cm",
       "4.5” x 4.5” x 3”"
@@ -3315,7 +3315,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-clearview-11x11x8cm.webp"
+      "face": "/images/products/basic-line/basic-line-clearview-11x11x8cm-face.webp"
     },
     "sourcePage": 38
   },
@@ -3326,7 +3326,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "More Shapes & Sizes",
     "image": "/images/products/basic-line/basic-line-wave-11x11x8cm.webp",
-    "face": "/images/products/basic-line/basic-line-wave-11x11x8cm.webp",
+    "face": "/images/products/basic-line/basic-line-wave-11x11x8cm-face.webp",
     "sizes": [
       "11cm x 11cm x 8cm",
       "4.5” x 4.5” x 3”"
@@ -3349,7 +3349,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-wave-11x11x8cm.webp"
+      "face": "/images/products/basic-line/basic-line-wave-11x11x8cm-face.webp"
     },
     "sourcePage": 38
   },
@@ -3360,7 +3360,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Special Shapes & Finishing Units",
     "image": "/images/products/basic-line/basic-line-allbend.webp",
-    "face": "/images/products/basic-line/basic-line-allbend.webp",
+    "face": "/images/products/basic-line/basic-line-allbend-face.webp",
     "sizes": [
       "8cm x 19cm x 8cm (3” x 7.5” x 3”)"
     ],
@@ -3384,7 +3384,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-allbend.webp"
+      "face": "/images/products/basic-line/basic-line-allbend-face.webp"
     },
     "sourcePage": 39
   },
@@ -3395,7 +3395,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Special Shapes & Finishing Units",
     "image": "/images/products/basic-line/basic-line-90-radius-corner.webp",
-    "face": "/images/products/basic-line/basic-line-90-radius-corner.webp",
+    "face": "/images/products/basic-line/basic-line-90-radius-corner-face.webp",
     "diagram": "/images/products/basic-line/basic-line-90-radius-corner-diagram.webp",
     "sizes": [
       "8cm x 19cm x 8cm (3” x 7.5” x 3”)"
@@ -3420,7 +3420,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-90-radius-corner.webp"
+      "face": "/images/products/basic-line/basic-line-90-radius-corner-face.webp"
     },
     "sourcePage": 39
   },
@@ -3431,7 +3431,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Special Shapes & Finishing Units",
     "image": "/images/products/basic-line/basic-line-linear-end.webp",
-    "face": "/images/products/basic-line/basic-line-linear-end.webp",
+    "face": "/images/products/basic-line/basic-line-linear-end-face.webp",
     "diagram": "/images/products/basic-line/basic-line-linear-end-diagram.webp",
     "sizes": [
       "19cm x 19cm x 8cm (7.5” x 7.5” x 3”)"
@@ -3456,7 +3456,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-linear-end.webp"
+      "face": "/images/products/basic-line/basic-line-linear-end-face.webp"
     },
     "sourcePage": 39
   },
@@ -3467,7 +3467,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Special Shapes & Finishing Units",
     "image": "/images/products/basic-line/basic-line-double-end-block.webp",
-    "face": "/images/products/basic-line/basic-line-double-end-block.webp",
+    "face": "/images/products/basic-line/basic-line-double-end-block-face.webp",
     "diagram": "/images/products/basic-line/basic-line-double-end-block-diagram.webp",
     "sizes": [
       "19cm x 19cm x 8cm (7.5” x 7.5” x 3”)"
@@ -3492,7 +3492,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-double-end-block.webp"
+      "face": "/images/products/basic-line/basic-line-double-end-block-face.webp"
     },
     "sourcePage": 39
   },
@@ -3503,7 +3503,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Special Shapes & Finishing Units",
     "image": "/images/products/basic-line/basic-line-90-sharp-corner-basic.webp",
-    "face": "/images/products/basic-line/basic-line-90-sharp-corner-basic.webp",
+    "face": "/images/products/basic-line/basic-line-90-sharp-corner-basic-face.webp",
     "sizes": [
       "13cm x 19cm x 8cm (5-3/16” x 7.5” x 3”)"
     ],
@@ -3527,7 +3527,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-90-sharp-corner-basic.webp"
+      "face": "/images/products/basic-line/basic-line-90-sharp-corner-basic-face.webp"
     },
     "sourcePage": 39
   },
@@ -3538,7 +3538,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Janus Collection",
     "image": "/images/products/basic-line/basic-line-janus-cloudy.webp",
-    "face": "/images/products/basic-line/basic-line-janus-cloudy.webp",
+    "face": "/images/products/basic-line/basic-line-janus-cloudy-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -3562,7 +3562,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-janus-cloudy.webp"
+      "face": "/images/products/basic-line/basic-line-janus-cloudy-face.webp"
     },
     "sourcePage": 39
   },
@@ -3573,7 +3573,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Janus Collection",
     "image": "/images/products/basic-line/basic-line-janus-storty.webp",
-    "face": "/images/products/basic-line/basic-line-janus-storty.webp",
+    "face": "/images/products/basic-line/basic-line-janus-storty-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -3597,7 +3597,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-janus-storty.webp"
+      "face": "/images/products/basic-line/basic-line-janus-storty-face.webp"
     },
     "sourcePage": 39
   },
@@ -3608,7 +3608,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Janus Collection",
     "image": "/images/products/basic-line/basic-line-janus-frozen.webp",
-    "face": "/images/products/basic-line/basic-line-janus-frozen.webp",
+    "face": "/images/products/basic-line/basic-line-janus-frozen-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -3632,7 +3632,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-janus-frozen.webp"
+      "face": "/images/products/basic-line/basic-line-janus-frozen-face.webp"
     },
     "sourcePage": 39
   },
@@ -3643,7 +3643,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Soft Shades (colored glass)",
     "image": "/images/products/basic-line/basic-line-soft-shades-blue.webp",
-    "face": "/images/products/basic-line/basic-line-soft-shades-blue.webp",
+    "face": "/images/products/basic-line/basic-line-soft-shades-blue-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -3668,7 +3668,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-soft-shades-blue.webp"
+      "face": "/images/products/basic-line/basic-line-soft-shades-blue-face.webp"
     },
     "sourcePage": 41
   },
@@ -3679,7 +3679,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Soft Shades (colored glass)",
     "image": "/images/products/basic-line/basic-line-soft-shades-azure.webp",
-    "face": "/images/products/basic-line/basic-line-soft-shades-azure.webp",
+    "face": "/images/products/basic-line/basic-line-soft-shades-azure-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -3704,7 +3704,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-soft-shades-azure.webp"
+      "face": "/images/products/basic-line/basic-line-soft-shades-azure-face.webp"
     },
     "sourcePage": 41
   },
@@ -3715,7 +3715,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Soft Shades (colored glass)",
     "image": "/images/products/basic-line/basic-line-soft-shades-green.webp",
-    "face": "/images/products/basic-line/basic-line-soft-shades-green.webp",
+    "face": "/images/products/basic-line/basic-line-soft-shades-green-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -3740,7 +3740,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-soft-shades-green.webp"
+      "face": "/images/products/basic-line/basic-line-soft-shades-green-face.webp"
     },
     "sourcePage": 41
   },
@@ -3751,7 +3751,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Soft Shades (colored glass)",
     "image": "/images/products/basic-line/basic-line-soft-shades-turquoise.webp",
-    "face": "/images/products/basic-line/basic-line-soft-shades-turquoise.webp",
+    "face": "/images/products/basic-line/basic-line-soft-shades-turquoise-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -3776,7 +3776,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-soft-shades-turquoise.webp"
+      "face": "/images/products/basic-line/basic-line-soft-shades-turquoise-face.webp"
     },
     "sourcePage": 41
   },
@@ -3787,7 +3787,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Soft Shades (colored glass)",
     "image": "/images/products/basic-line/basic-line-soft-shades-grey.webp",
-    "face": "/images/products/basic-line/basic-line-soft-shades-grey.webp",
+    "face": "/images/products/basic-line/basic-line-soft-shades-grey-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -3812,7 +3812,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-soft-shades-grey.webp"
+      "face": "/images/products/basic-line/basic-line-soft-shades-grey-face.webp"
     },
     "sourcePage": 41
   },
@@ -3823,7 +3823,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Soft Shades (colored glass)",
     "image": "/images/products/basic-line/basic-line-soft-shades-brown.webp",
-    "face": "/images/products/basic-line/basic-line-soft-shades-brown.webp",
+    "face": "/images/products/basic-line/basic-line-soft-shades-brown-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -3848,7 +3848,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-soft-shades-brown.webp"
+      "face": "/images/products/basic-line/basic-line-soft-shades-brown-face.webp"
     },
     "sourcePage": 41
   },
@@ -3859,7 +3859,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Soft Shades (colored glass)",
     "image": "/images/products/basic-line/basic-line-soft-shades-pink.webp",
-    "face": "/images/products/basic-line/basic-line-soft-shades-pink.webp",
+    "face": "/images/products/basic-line/basic-line-soft-shades-pink-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -3884,7 +3884,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-soft-shades-pink.webp"
+      "face": "/images/products/basic-line/basic-line-soft-shades-pink-face.webp"
     },
     "sourcePage": 41
   },
@@ -3895,7 +3895,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Color Finishing Units",
     "image": "/images/products/basic-line/basic-line-linear-end-azure.webp",
-    "face": "/images/products/basic-line/basic-line-linear-end-azure.webp",
+    "face": "/images/products/basic-line/basic-line-linear-end-azure-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -3920,7 +3920,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-linear-end-azure.webp"
+      "face": "/images/products/basic-line/basic-line-linear-end-azure-face.webp"
     },
     "sourcePage": 41
   },
@@ -3931,7 +3931,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Color Finishing Units",
     "image": "/images/products/basic-line/basic-line-linear-end-green.webp",
-    "face": "/images/products/basic-line/basic-line-linear-end-green.webp",
+    "face": "/images/products/basic-line/basic-line-linear-end-green-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -3956,7 +3956,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-linear-end-green.webp"
+      "face": "/images/products/basic-line/basic-line-linear-end-green-face.webp"
     },
     "sourcePage": 41
   },
@@ -3967,7 +3967,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Color Finishing Units",
     "image": "/images/products/basic-line/basic-line-linear-end-brown.webp",
-    "face": "/images/products/basic-line/basic-line-linear-end-brown.webp",
+    "face": "/images/products/basic-line/basic-line-linear-end-brown-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -3992,7 +3992,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-linear-end-brown.webp"
+      "face": "/images/products/basic-line/basic-line-linear-end-brown-face.webp"
     },
     "sourcePage": 41
   },
@@ -4003,7 +4003,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Color Finishing Units",
     "image": "/images/products/basic-line/basic-line-double-end-azure.webp",
-    "face": "/images/products/basic-line/basic-line-double-end-azure.webp",
+    "face": "/images/products/basic-line/basic-line-double-end-azure-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4028,7 +4028,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-double-end-azure.webp"
+      "face": "/images/products/basic-line/basic-line-double-end-azure-face.webp"
     },
     "sourcePage": 41
   },
@@ -4039,7 +4039,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Color Finishing Units",
     "image": "/images/products/basic-line/basic-line-double-end-green.webp",
-    "face": "/images/products/basic-line/basic-line-double-end-green.webp",
+    "face": "/images/products/basic-line/basic-line-double-end-green-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4064,7 +4064,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-double-end-green.webp"
+      "face": "/images/products/basic-line/basic-line-double-end-green-face.webp"
     },
     "sourcePage": 41
   },
@@ -4075,7 +4075,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Color Finishing Units",
     "image": "/images/products/basic-line/basic-line-double-end-brown.webp",
-    "face": "/images/products/basic-line/basic-line-double-end-brown.webp",
+    "face": "/images/products/basic-line/basic-line-double-end-brown-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4100,7 +4100,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-double-end-brown.webp"
+      "face": "/images/products/basic-line/basic-line-double-end-brown-face.webp"
     },
     "sourcePage": 41
   },
@@ -4111,7 +4111,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Brilly (injected color)",
     "image": "/images/products/basic-line/basic-line-brilly-emerald.webp",
-    "face": "/images/products/basic-line/basic-line-brilly-emerald.webp",
+    "face": "/images/products/basic-line/basic-line-brilly-emerald-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4137,7 +4137,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-brilly-emerald.webp"
+      "face": "/images/products/basic-line/basic-line-brilly-emerald-face.webp"
     },
     "sourcePage": 41
   },
@@ -4148,7 +4148,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Brilly (injected color)",
     "image": "/images/products/basic-line/basic-line-brilly-blue.webp",
-    "face": "/images/products/basic-line/basic-line-brilly-blue.webp",
+    "face": "/images/products/basic-line/basic-line-brilly-blue-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4174,7 +4174,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-brilly-blue.webp"
+      "face": "/images/products/basic-line/basic-line-brilly-blue-face.webp"
     },
     "sourcePage": 41
   },
@@ -4185,7 +4185,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Brilly (injected color)",
     "image": "/images/products/basic-line/basic-line-brilly-red.webp",
-    "face": "/images/products/basic-line/basic-line-brilly-red.webp",
+    "face": "/images/products/basic-line/basic-line-brilly-red-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4211,7 +4211,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-brilly-red.webp"
+      "face": "/images/products/basic-line/basic-line-brilly-red-face.webp"
     },
     "sourcePage": 41
   },
@@ -4222,7 +4222,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Brilly (injected color)",
     "image": "/images/products/basic-line/basic-line-brilly-yellow.webp",
-    "face": "/images/products/basic-line/basic-line-brilly-yellow.webp",
+    "face": "/images/products/basic-line/basic-line-brilly-yellow-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4248,7 +4248,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-brilly-yellow.webp"
+      "face": "/images/products/basic-line/basic-line-brilly-yellow-face.webp"
     },
     "sourcePage": 41
   },
@@ -4259,7 +4259,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Brilly (injected color)",
     "image": "/images/products/basic-line/basic-line-brilly-bronze.webp",
-    "face": "/images/products/basic-line/basic-line-brilly-bronze.webp",
+    "face": "/images/products/basic-line/basic-line-brilly-bronze-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4285,7 +4285,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-brilly-bronze.webp"
+      "face": "/images/products/basic-line/basic-line-brilly-bronze-face.webp"
     },
     "sourcePage": 41
   },
@@ -4296,7 +4296,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Brilly (injected color)",
     "image": "/images/products/basic-line/basic-line-brilly-violet.webp",
-    "face": "/images/products/basic-line/basic-line-brilly-violet.webp",
+    "face": "/images/products/basic-line/basic-line-brilly-violet-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4322,7 +4322,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-brilly-violet.webp"
+      "face": "/images/products/basic-line/basic-line-brilly-violet-face.webp"
     },
     "sourcePage": 41
   },
@@ -4333,7 +4333,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Brilly (injected color)",
     "image": "/images/products/basic-line/basic-line-brilly-turquoise.webp",
-    "face": "/images/products/basic-line/basic-line-brilly-turquoise.webp",
+    "face": "/images/products/basic-line/basic-line-brilly-turquoise-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4359,7 +4359,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-brilly-turquoise.webp"
+      "face": "/images/products/basic-line/basic-line-brilly-turquoise-face.webp"
     },
     "sourcePage": 41
   },
@@ -4370,7 +4370,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Brilly (injected color)",
     "image": "/images/products/basic-line/basic-line-brilly-orange.webp",
-    "face": "/images/products/basic-line/basic-line-brilly-orange.webp",
+    "face": "/images/products/basic-line/basic-line-brilly-orange-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4396,7 +4396,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-brilly-orange.webp"
+      "face": "/images/products/basic-line/basic-line-brilly-orange-face.webp"
     },
     "sourcePage": 41
   },
@@ -4407,7 +4407,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Brilly (injected color)",
     "image": "/images/products/basic-line/basic-line-brilly-ruby.webp",
-    "face": "/images/products/basic-line/basic-line-brilly-ruby.webp",
+    "face": "/images/products/basic-line/basic-line-brilly-ruby-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4433,7 +4433,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-brilly-ruby.webp"
+      "face": "/images/products/basic-line/basic-line-brilly-ruby-face.webp"
     },
     "sourcePage": 41
   },
@@ -4444,7 +4444,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Brilly (injected color)",
     "image": "/images/products/basic-line/basic-line-brilly-white-clearview-100.webp",
-    "face": "/images/products/basic-line/basic-line-brilly-white-clearview-100.webp",
+    "face": "/images/products/basic-line/basic-line-brilly-white-clearview-100-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4470,7 +4470,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-brilly-white-clearview-100.webp"
+      "face": "/images/products/basic-line/basic-line-brilly-white-clearview-100-face.webp"
     },
     "sourcePage": 41
   },
@@ -4481,7 +4481,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Brilly (injected color)",
     "image": "/images/products/basic-line/basic-line-brilly-yellow-100.webp",
-    "face": "/images/products/basic-line/basic-line-brilly-yellow-100.webp",
+    "face": "/images/products/basic-line/basic-line-brilly-yellow-100-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4507,7 +4507,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-brilly-yellow-100.webp"
+      "face": "/images/products/basic-line/basic-line-brilly-yellow-100-face.webp"
     },
     "sourcePage": 41
   },
@@ -4518,7 +4518,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Brilly (injected color)",
     "image": "/images/products/basic-line/basic-line-brilly-red-100.webp",
-    "face": "/images/products/basic-line/basic-line-brilly-red-100.webp",
+    "face": "/images/products/basic-line/basic-line-brilly-red-100-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4544,7 +4544,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-brilly-red-100.webp"
+      "face": "/images/products/basic-line/basic-line-brilly-red-100-face.webp"
     },
     "sourcePage": 41
   },
@@ -4555,7 +4555,7 @@ export const products: Product[] = [
     "category": "basic-line",
     "group": "Brilly (injected color)",
     "image": "/images/products/basic-line/basic-line-brilly-blue-100.webp",
-    "face": "/images/products/basic-line/basic-line-brilly-blue-100.webp",
+    "face": "/images/products/basic-line/basic-line-brilly-blue-100-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4581,7 +4581,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/basic-line/basic-line-brilly-blue-100.webp"
+      "face": "/images/products/basic-line/basic-line-brilly-blue-100-face.webp"
     },
     "sourcePage": 41
   },
@@ -4592,7 +4592,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19",
     "image": "/images/products/design-line/pegasus-q19-neutro-wave.webp",
-    "face": "/images/products/design-line/pegasus-q19-neutro-wave.webp",
+    "face": "/images/products/design-line/pegasus-q19-neutro-wave-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4623,7 +4623,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-neutro-wave.webp"
+      "face": "/images/products/design-line/pegasus-q19-neutro-wave-face.webp"
     },
     "sourcePage": 43
   },
@@ -4634,7 +4634,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19",
     "image": "/images/products/design-line/pegasus-q19-neutro-smooth.webp",
-    "face": "/images/products/design-line/pegasus-q19-neutro-smooth.webp",
+    "face": "/images/products/design-line/pegasus-q19-neutro-smooth-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4665,7 +4665,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-neutro-smooth.webp"
+      "face": "/images/products/design-line/pegasus-q19-neutro-smooth-face.webp"
     },
     "sourcePage": 43
   },
@@ -4676,7 +4676,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19",
     "image": "/images/products/design-line/pegasus-q19-siena-wave.webp",
-    "face": "/images/products/design-line/pegasus-q19-siena-wave.webp",
+    "face": "/images/products/design-line/pegasus-q19-siena-wave-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4707,7 +4707,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-siena-wave.webp"
+      "face": "/images/products/design-line/pegasus-q19-siena-wave-face.webp"
     },
     "sourcePage": 43
   },
@@ -4718,7 +4718,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19",
     "image": "/images/products/design-line/pegasus-q19-siena-smooth.webp",
-    "face": "/images/products/design-line/pegasus-q19-siena-smooth.webp",
+    "face": "/images/products/design-line/pegasus-q19-siena-smooth-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4749,7 +4749,7 @@ export const products: Product[] = [
         "light": 53
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-siena-smooth.webp"
+      "face": "/images/products/design-line/pegasus-q19-siena-smooth-face.webp"
     },
     "sourcePage": 43
   },
@@ -4760,7 +4760,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19",
     "image": "/images/products/design-line/pegasus-q19-nordica-wave.webp",
-    "face": "/images/products/design-line/pegasus-q19-nordica-wave.webp",
+    "face": "/images/products/design-line/pegasus-q19-nordica-wave-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4791,7 +4791,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-nordica-wave.webp"
+      "face": "/images/products/design-line/pegasus-q19-nordica-wave-face.webp"
     },
     "sourcePage": 43
   },
@@ -4802,7 +4802,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19",
     "image": "/images/products/design-line/pegasus-q19-nordica-smooth.webp",
-    "face": "/images/products/design-line/pegasus-q19-nordica-smooth.webp",
+    "face": "/images/products/design-line/pegasus-q19-nordica-smooth-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4833,7 +4833,7 @@ export const products: Product[] = [
         "light": 53
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-nordica-smooth.webp"
+      "face": "/images/products/design-line/pegasus-q19-nordica-smooth-face.webp"
     },
     "sourcePage": 43
   },
@@ -4844,7 +4844,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19",
     "image": "/images/products/design-line/pegasus-q19-blue-wave.webp",
-    "face": "/images/products/design-line/pegasus-q19-blue-wave.webp",
+    "face": "/images/products/design-line/pegasus-q19-blue-wave-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4875,7 +4875,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-blue-wave.webp"
+      "face": "/images/products/design-line/pegasus-q19-blue-wave-face.webp"
     },
     "sourcePage": 43
   },
@@ -4886,7 +4886,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19",
     "image": "/images/products/design-line/pegasus-q19-blue-smooth.webp",
-    "face": "/images/products/design-line/pegasus-q19-blue-smooth.webp",
+    "face": "/images/products/design-line/pegasus-q19-blue-smooth-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -4917,7 +4917,7 @@ export const products: Product[] = [
         "light": 53
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-blue-smooth.webp"
+      "face": "/images/products/design-line/pegasus-q19-blue-smooth-face.webp"
     },
     "sourcePage": 43
   },
@@ -4928,7 +4928,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus R09",
     "image": "/images/products/design-line/pegasus-r09-blue-wave.webp",
-    "face": "/images/products/design-line/pegasus-r09-blue-wave.webp",
+    "face": "/images/products/design-line/pegasus-r09-blue-wave-face.webp",
     "sizes": [
       "19cm x 9cm x 8cm",
       "7.5” x 3.5” x 3”"
@@ -4959,7 +4959,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-r09-blue-wave.webp"
+      "face": "/images/products/design-line/pegasus-r09-blue-wave-face.webp"
     },
     "sourcePage": 43
   },
@@ -4970,7 +4970,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus R09",
     "image": "/images/products/design-line/pegasus-r09-neutro-wave.webp",
-    "face": "/images/products/design-line/pegasus-r09-neutro-wave.webp",
+    "face": "/images/products/design-line/pegasus-r09-neutro-wave-face.webp",
     "sizes": [
       "19cm x 9cm x 8cm",
       "7.5” x 3.5” x 3”"
@@ -5001,7 +5001,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-r09-neutro-wave.webp"
+      "face": "/images/products/design-line/pegasus-r09-neutro-wave-face.webp"
     },
     "sourcePage": 43
   },
@@ -5012,7 +5012,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus R09",
     "image": "/images/products/design-line/pegasus-r09-neutro-smooth.webp",
-    "face": "/images/products/design-line/pegasus-r09-neutro-smooth.webp",
+    "face": "/images/products/design-line/pegasus-r09-neutro-smooth-face.webp",
     "sizes": [
       "19cm x 9cm x 8cm",
       "7.5” x 3.5” x 3”"
@@ -5043,7 +5043,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-r09-neutro-smooth.webp"
+      "face": "/images/products/design-line/pegasus-r09-neutro-smooth-face.webp"
     },
     "sourcePage": 43
   },
@@ -5054,7 +5054,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus R09",
     "image": "/images/products/design-line/pegasus-r09-nordica-wave.webp",
-    "face": "/images/products/design-line/pegasus-r09-nordica-wave.webp",
+    "face": "/images/products/design-line/pegasus-r09-nordica-wave-face.webp",
     "sizes": [
       "19cm x 9cm x 8cm",
       "7.5” x 3.5” x 3”"
@@ -5085,7 +5085,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-r09-nordica-wave.webp"
+      "face": "/images/products/design-line/pegasus-r09-nordica-wave-face.webp"
     },
     "sourcePage": 43
   },
@@ -5096,7 +5096,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus R09",
     "image": "/images/products/design-line/pegasus-r09-siena-wave.webp",
-    "face": "/images/products/design-line/pegasus-r09-siena-wave.webp",
+    "face": "/images/products/design-line/pegasus-r09-siena-wave-face.webp",
     "sizes": [
       "19cm x 9cm x 8cm",
       "7.5” x 3.5” x 3”"
@@ -5127,7 +5127,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-r09-siena-wave.webp"
+      "face": "/images/products/design-line/pegasus-r09-siena-wave-face.webp"
     },
     "sourcePage": 43
   },
@@ -5138,7 +5138,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Special Shapes & Finishing Units",
     "image": "/images/products/design-line/pegasus-terminal-lineare.webp",
-    "face": "/images/products/design-line/pegasus-terminal-lineare.webp",
+    "face": "/images/products/design-line/pegasus-terminal-lineare-face.webp",
     "diagram": "/images/products/design-line/pegasus-terminal-lineare-diagram.webp",
     "sizes": [
       "19cm x 19cm x 8cm (7.5” x 7.5” x 3”)"
@@ -5162,7 +5162,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-terminal-lineare.webp"
+      "face": "/images/products/design-line/pegasus-terminal-lineare-face.webp"
     },
     "sourcePage": 44
   },
@@ -5173,7 +5173,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Special Shapes & Finishing Units",
     "image": "/images/products/design-line/pegasus-terminal-curvo.webp",
-    "face": "/images/products/design-line/pegasus-terminal-curvo.webp",
+    "face": "/images/products/design-line/pegasus-terminal-curvo-face.webp",
     "diagram": "/images/products/design-line/pegasus-terminal-curvo-diagram.webp",
     "sizes": [
       "19cm x 19cm x 8cm (7.5” x 7.5” x 3”)"
@@ -5197,7 +5197,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-terminal-curvo.webp"
+      "face": "/images/products/design-line/pegasus-terminal-curvo-face.webp"
     },
     "sourcePage": 44
   },
@@ -5208,7 +5208,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Special Shapes & Finishing Units",
     "image": "/images/products/design-line/90-sharp-corner-pegasus.webp",
-    "face": "/images/products/design-line/90-sharp-corner-pegasus.webp",
+    "face": "/images/products/design-line/90-sharp-corner-pegasus-face.webp",
     "sizes": [
       "13cm x 19cm x 8cm (5-3/16” x 7.5” x 3”)"
     ],
@@ -5231,7 +5231,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/90-sharp-corner-pegasus.webp"
+      "face": "/images/products/design-line/90-sharp-corner-pegasus-face.webp"
     },
     "sourcePage": 44
   },
@@ -5242,7 +5242,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Special Shapes & Finishing Units",
     "image": "/images/products/design-line/pegasus-angolare-corner.webp",
-    "face": "/images/products/design-line/pegasus-angolare-corner.webp",
+    "face": "/images/products/design-line/pegasus-angolare-corner-face.webp",
     "diagram": "/images/products/design-line/pegasus-angolare-corner-diagram.webp",
     "sizes": [
       "10cm x 19cm x 8cm (4” x 7.5” x 3”)"
@@ -5266,7 +5266,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-angolare-corner.webp"
+      "face": "/images/products/design-line/pegasus-angolare-corner-face.webp"
     },
     "sourcePage": 44
   },
@@ -5277,7 +5277,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 Metalized",
     "image": "/images/products/design-line/pegasus-q19-metalized-blue-wave.webp",
-    "face": "/images/products/design-line/pegasus-q19-metalized-blue-wave.webp",
+    "face": "/images/products/design-line/pegasus-q19-metalized-blue-wave-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -5302,7 +5302,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-metalized-blue-wave.webp"
+      "face": "/images/products/design-line/pegasus-q19-metalized-blue-wave-face.webp"
     },
     "sourcePage": 46
   },
@@ -5313,7 +5313,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 Metalized",
     "image": "/images/products/design-line/pegasus-q19-metalized-nordica-wave.webp",
-    "face": "/images/products/design-line/pegasus-q19-metalized-nordica-wave.webp",
+    "face": "/images/products/design-line/pegasus-q19-metalized-nordica-wave-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -5338,7 +5338,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-metalized-nordica-wave.webp"
+      "face": "/images/products/design-line/pegasus-q19-metalized-nordica-wave-face.webp"
     },
     "sourcePage": 46
   },
@@ -5349,7 +5349,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 Metalized",
     "image": "/images/products/design-line/pegasus-q19-metalized-siena-wave.webp",
-    "face": "/images/products/design-line/pegasus-q19-metalized-siena-wave.webp",
+    "face": "/images/products/design-line/pegasus-q19-metalized-siena-wave-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -5374,7 +5374,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-metalized-siena-wave.webp"
+      "face": "/images/products/design-line/pegasus-q19-metalized-siena-wave-face.webp"
     },
     "sourcePage": 46
   },
@@ -5385,7 +5385,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 Metalized",
     "image": "/images/products/design-line/pegasus-q19-metalized-neutro-wave.webp",
-    "face": "/images/products/design-line/pegasus-q19-metalized-neutro-wave.webp",
+    "face": "/images/products/design-line/pegasus-q19-metalized-neutro-wave-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -5410,7 +5410,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-metalized-neutro-wave.webp"
+      "face": "/images/products/design-line/pegasus-q19-metalized-neutro-wave-face.webp"
     },
     "sourcePage": 46
   },
@@ -5421,7 +5421,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 Metalized",
     "image": "/images/products/design-line/pegasus-q19-metalized-neutro-smooth.webp",
-    "face": "/images/products/design-line/pegasus-q19-metalized-neutro-smooth.webp",
+    "face": "/images/products/design-line/pegasus-q19-metalized-neutro-smooth-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -5446,7 +5446,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-metalized-neutro-smooth.webp"
+      "face": "/images/products/design-line/pegasus-q19-metalized-neutro-smooth-face.webp"
     },
     "sourcePage": 46
   },
@@ -5457,7 +5457,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus R09 Metalized",
     "image": "/images/products/design-line/pegasus-r09-metalized-blue-wave.webp",
-    "face": "/images/products/design-line/pegasus-r09-metalized-blue-wave.webp",
+    "face": "/images/products/design-line/pegasus-r09-metalized-blue-wave-face.webp",
     "sizes": [
       "19cm x 9cm x 8cm",
       "7.5” x 3.5” x 3”"
@@ -5482,7 +5482,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-r09-metalized-blue-wave.webp"
+      "face": "/images/products/design-line/pegasus-r09-metalized-blue-wave-face.webp"
     },
     "sourcePage": 46
   },
@@ -5493,7 +5493,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus R09 Metalized",
     "image": "/images/products/design-line/pegasus-r09-metalized-nordica-wave.webp",
-    "face": "/images/products/design-line/pegasus-r09-metalized-nordica-wave.webp",
+    "face": "/images/products/design-line/pegasus-r09-metalized-nordica-wave-face.webp",
     "sizes": [
       "19cm x 9cm x 8cm",
       "7.5” x 3.5” x 3”"
@@ -5518,7 +5518,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-r09-metalized-nordica-wave.webp"
+      "face": "/images/products/design-line/pegasus-r09-metalized-nordica-wave-face.webp"
     },
     "sourcePage": 46
   },
@@ -5529,7 +5529,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus R09 Metalized",
     "image": "/images/products/design-line/pegasus-r09-metalized-siena-wave.webp",
-    "face": "/images/products/design-line/pegasus-r09-metalized-siena-wave.webp",
+    "face": "/images/products/design-line/pegasus-r09-metalized-siena-wave-face.webp",
     "sizes": [
       "19cm x 9cm x 8cm",
       "7.5” x 3.5” x 3”"
@@ -5554,7 +5554,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-r09-metalized-siena-wave.webp"
+      "face": "/images/products/design-line/pegasus-r09-metalized-siena-wave-face.webp"
     },
     "sourcePage": 46
   },
@@ -5565,7 +5565,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus R09 Metalized",
     "image": "/images/products/design-line/pegasus-r09-metalized-neutro-wave.webp",
-    "face": "/images/products/design-line/pegasus-r09-metalized-neutro-wave.webp",
+    "face": "/images/products/design-line/pegasus-r09-metalized-neutro-wave-face.webp",
     "sizes": [
       "19cm x 9cm x 8cm",
       "7.5” x 3.5” x 3”"
@@ -5590,7 +5590,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-r09-metalized-neutro-wave.webp"
+      "face": "/images/products/design-line/pegasus-r09-metalized-neutro-wave-face.webp"
     },
     "sourcePage": 46
   },
@@ -5601,7 +5601,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus R09 Metalized",
     "image": "/images/products/design-line/pegasus-r09-metalized-neutro-smooth.webp",
-    "face": "/images/products/design-line/pegasus-r09-metalized-neutro-smooth.webp",
+    "face": "/images/products/design-line/pegasus-r09-metalized-neutro-smooth-face.webp",
     "sizes": [
       "19cm x 9cm x 8cm",
       "7.5” x 3.5” x 3”"
@@ -5626,7 +5626,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-r09-metalized-neutro-smooth.webp"
+      "face": "/images/products/design-line/pegasus-r09-metalized-neutro-smooth-face.webp"
     },
     "sourcePage": 46
   },
@@ -5637,7 +5637,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Metalized Special Shapes",
     "image": "/images/products/design-line/pegasus-terminal-lineare-metalized.webp",
-    "face": "/images/products/design-line/pegasus-terminal-lineare-metalized.webp",
+    "face": "/images/products/design-line/pegasus-terminal-lineare-metalized-face.webp",
     "diagram": "/images/products/design-line/pegasus-terminal-lineare-metalized-diagram.webp",
     "sizes": [
       "19cm x 19cm x 8cm (7.5” x 7.5” x 3”)"
@@ -5661,7 +5661,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-terminal-lineare-metalized.webp"
+      "face": "/images/products/design-line/pegasus-terminal-lineare-metalized-face.webp"
     },
     "sourcePage": 47
   },
@@ -5672,7 +5672,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Metalized Special Shapes",
     "image": "/images/products/design-line/pegasus-terminal-curvo-metalized.webp",
-    "face": "/images/products/design-line/pegasus-terminal-curvo-metalized.webp",
+    "face": "/images/products/design-line/pegasus-terminal-curvo-metalized-face.webp",
     "diagram": "/images/products/design-line/pegasus-terminal-curvo-metalized-diagram.webp",
     "sizes": [
       "19cm x 19cm x 8cm (7.5” x 7.5” x 3”)"
@@ -5696,7 +5696,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-terminal-curvo-metalized.webp"
+      "face": "/images/products/design-line/pegasus-terminal-curvo-metalized-face.webp"
     },
     "sourcePage": 47
   },
@@ -5707,7 +5707,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Metalized Special Shapes",
     "image": "/images/products/design-line/90-sharp-corner-pegasus-metalized.webp",
-    "face": "/images/products/design-line/90-sharp-corner-pegasus-metalized.webp",
+    "face": "/images/products/design-line/90-sharp-corner-pegasus-metalized-face.webp",
     "sizes": [
       "13cm x 19cm x 8cm (5 3/16” x 7.5” x 3”)"
     ],
@@ -5730,7 +5730,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/90-sharp-corner-pegasus-metalized.webp"
+      "face": "/images/products/design-line/90-sharp-corner-pegasus-metalized-face.webp"
     },
     "sourcePage": 47
   },
@@ -5741,7 +5741,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Metalized Special Shapes",
     "image": "/images/products/design-line/pegasus-angolare-corner-metalized.webp",
-    "face": "/images/products/design-line/pegasus-angolare-corner-metalized.webp",
+    "face": "/images/products/design-line/pegasus-angolare-corner-metalized-face.webp",
     "diagram": "/images/products/design-line/pegasus-angolare-corner-metalized-diagram.webp",
     "sizes": [
       "10cm x 19cm x 8cm (4” x 7.5” x 3”)"
@@ -5765,7 +5765,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-angolare-corner-metalized.webp"
+      "face": "/images/products/design-line/pegasus-angolare-corner-metalized-face.webp"
     },
     "sourcePage": 47
   },
@@ -5776,7 +5776,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – New Color Collection",
     "image": "/images/products/design-line/pegasus-q19-nero.webp",
-    "face": "/images/products/design-line/pegasus-q19-nero.webp",
+    "face": "/images/products/design-line/pegasus-q19-nero-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -5802,7 +5802,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-nero.webp"
+      "face": "/images/products/design-line/pegasus-q19-nero-face.webp"
     },
     "sourcePage": 48
   },
@@ -5813,7 +5813,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – New Color Collection",
     "image": "/images/products/design-line/pegasus-q19-ardesia.webp",
-    "face": "/images/products/design-line/pegasus-q19-ardesia.webp",
+    "face": "/images/products/design-line/pegasus-q19-ardesia-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -5839,7 +5839,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-ardesia.webp"
+      "face": "/images/products/design-line/pegasus-q19-ardesia-face.webp"
     },
     "sourcePage": 48
   },
@@ -5850,7 +5850,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – New Color Collection",
     "image": "/images/products/design-line/pegasus-q19-bianco.webp",
-    "face": "/images/products/design-line/pegasus-q19-bianco.webp",
+    "face": "/images/products/design-line/pegasus-q19-bianco-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -5876,7 +5876,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-bianco.webp"
+      "face": "/images/products/design-line/pegasus-q19-bianco-face.webp"
     },
     "sourcePage": 48
   },
@@ -5887,7 +5887,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – New Color Collection",
     "image": "/images/products/design-line/pegasus-q19-cedro.webp",
-    "face": "/images/products/design-line/pegasus-q19-cedro.webp",
+    "face": "/images/products/design-line/pegasus-q19-cedro-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -5913,7 +5913,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-cedro.webp"
+      "face": "/images/products/design-line/pegasus-q19-cedro-face.webp"
     },
     "sourcePage": 48
   },
@@ -5924,7 +5924,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – New Color Collection",
     "image": "/images/products/design-line/pegasus-q19-scarlatto.webp",
-    "face": "/images/products/design-line/pegasus-q19-scarlatto.webp",
+    "face": "/images/products/design-line/pegasus-q19-scarlatto-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -5950,7 +5950,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-scarlatto.webp"
+      "face": "/images/products/design-line/pegasus-q19-scarlatto-face.webp"
     },
     "sourcePage": 48
   },
@@ -5961,7 +5961,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – New Color Collection",
     "image": "/images/products/design-line/pegasus-q19-indaco.webp",
-    "face": "/images/products/design-line/pegasus-q19-indaco.webp",
+    "face": "/images/products/design-line/pegasus-q19-indaco-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -5987,7 +5987,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-indaco.webp"
+      "face": "/images/products/design-line/pegasus-q19-indaco-face.webp"
     },
     "sourcePage": 48
   },
@@ -5998,7 +5998,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – New Color Collection",
     "image": "/images/products/design-line/pegasus-q19-cobalto.webp",
-    "face": "/images/products/design-line/pegasus-q19-cobalto.webp",
+    "face": "/images/products/design-line/pegasus-q19-cobalto-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6024,7 +6024,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-cobalto.webp"
+      "face": "/images/products/design-line/pegasus-q19-cobalto-face.webp"
     },
     "sourcePage": 48
   },
@@ -6035,7 +6035,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – New Color Collection",
     "image": "/images/products/design-line/pegasus-q19-tortora.webp",
-    "face": "/images/products/design-line/pegasus-q19-tortora.webp",
+    "face": "/images/products/design-line/pegasus-q19-tortora-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6061,7 +6061,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-tortora.webp"
+      "face": "/images/products/design-line/pegasus-q19-tortora-face.webp"
     },
     "sourcePage": 48
   },
@@ -6072,7 +6072,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – New Color Collection",
     "image": "/images/products/design-line/pegasus-q19-avorio.webp",
-    "face": "/images/products/design-line/pegasus-q19-avorio.webp",
+    "face": "/images/products/design-line/pegasus-q19-avorio-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6098,7 +6098,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-avorio.webp"
+      "face": "/images/products/design-line/pegasus-q19-avorio-face.webp"
     },
     "sourcePage": 48
   },
@@ -6109,7 +6109,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – New Color Collection",
     "image": "/images/products/design-line/pegasus-q19-ocra.webp",
-    "face": "/images/products/design-line/pegasus-q19-ocra.webp",
+    "face": "/images/products/design-line/pegasus-q19-ocra-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6135,7 +6135,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-ocra.webp"
+      "face": "/images/products/design-line/pegasus-q19-ocra-face.webp"
     },
     "sourcePage": 48
   },
@@ -6146,7 +6146,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – New Color Collection",
     "image": "/images/products/design-line/pegasus-q19-oro.webp",
-    "face": "/images/products/design-line/pegasus-q19-oro.webp",
+    "face": "/images/products/design-line/pegasus-q19-oro-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6172,7 +6172,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-oro.webp"
+      "face": "/images/products/design-line/pegasus-q19-oro-face.webp"
     },
     "sourcePage": 48
   },
@@ -6183,7 +6183,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – New Color Collection",
     "image": "/images/products/design-line/pegasus-q19-magenta.webp",
-    "face": "/images/products/design-line/pegasus-q19-magenta.webp",
+    "face": "/images/products/design-line/pegasus-q19-magenta-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6209,7 +6209,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-magenta.webp"
+      "face": "/images/products/design-line/pegasus-q19-magenta-face.webp"
     },
     "sourcePage": 48
   },
@@ -6220,7 +6220,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – New Color Collection",
     "image": "/images/products/design-line/pegasus-q19-kiwi.webp",
-    "face": "/images/products/design-line/pegasus-q19-kiwi.webp",
+    "face": "/images/products/design-line/pegasus-q19-kiwi-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6246,7 +6246,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-kiwi.webp"
+      "face": "/images/products/design-line/pegasus-q19-kiwi-face.webp"
     },
     "sourcePage": 48
   },
@@ -6257,7 +6257,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – New Color Collection",
     "image": "/images/products/design-line/pegasus-q19-muschio.webp",
-    "face": "/images/products/design-line/pegasus-q19-muschio.webp",
+    "face": "/images/products/design-line/pegasus-q19-muschio-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6283,7 +6283,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-muschio.webp"
+      "face": "/images/products/design-line/pegasus-q19-muschio-face.webp"
     },
     "sourcePage": 48
   },
@@ -6294,7 +6294,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – New Color Collection",
     "image": "/images/products/design-line/pegasus-q19-smeraldo.webp",
-    "face": "/images/products/design-line/pegasus-q19-smeraldo.webp",
+    "face": "/images/products/design-line/pegasus-q19-smeraldo-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6320,7 +6320,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-smeraldo.webp"
+      "face": "/images/products/design-line/pegasus-q19-smeraldo-face.webp"
     },
     "sourcePage": 48
   },
@@ -6331,7 +6331,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – New Color Collection",
     "image": "/images/products/design-line/pegasus-q19-malva.webp",
-    "face": "/images/products/design-line/pegasus-q19-malva.webp",
+    "face": "/images/products/design-line/pegasus-q19-malva-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6357,7 +6357,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-q19-malva.webp"
+      "face": "/images/products/design-line/pegasus-q19-malva-face.webp"
     },
     "sourcePage": 48
   },
@@ -6368,7 +6368,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – Mendini Collection",
     "image": "/images/products/design-line/pegasus-mendini-agata.webp",
-    "face": "/images/products/design-line/pegasus-mendini-agata.webp",
+    "face": "/images/products/design-line/pegasus-mendini-agata-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6394,7 +6394,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-mendini-agata.webp"
+      "face": "/images/products/design-line/pegasus-mendini-agata-face.webp"
     },
     "sourcePage": 49
   },
@@ -6405,7 +6405,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – Mendini Collection",
     "image": "/images/products/design-line/pegasus-mendini-ambra.webp",
-    "face": "/images/products/design-line/pegasus-mendini-ambra.webp",
+    "face": "/images/products/design-line/pegasus-mendini-ambra-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6431,7 +6431,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-mendini-ambra.webp"
+      "face": "/images/products/design-line/pegasus-mendini-ambra-face.webp"
     },
     "sourcePage": 49
   },
@@ -6442,7 +6442,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – Mendini Collection",
     "image": "/images/products/design-line/pegasus-mendini-amethista.webp",
-    "face": "/images/products/design-line/pegasus-mendini-amethista.webp",
+    "face": "/images/products/design-line/pegasus-mendini-amethista-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6468,7 +6468,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-mendini-amethista.webp"
+      "face": "/images/products/design-line/pegasus-mendini-amethista-face.webp"
     },
     "sourcePage": 49
   },
@@ -6479,7 +6479,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – Mendini Collection",
     "image": "/images/products/design-line/pegasus-mendini-berillo.webp",
-    "face": "/images/products/design-line/pegasus-mendini-berillo.webp",
+    "face": "/images/products/design-line/pegasus-mendini-berillo-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6505,7 +6505,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-mendini-berillo.webp"
+      "face": "/images/products/design-line/pegasus-mendini-berillo-face.webp"
     },
     "sourcePage": 49
   },
@@ -6516,7 +6516,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – Mendini Collection",
     "image": "/images/products/design-line/pegasus-mendini-black-30.webp",
-    "face": "/images/products/design-line/pegasus-mendini-black-30.webp",
+    "face": "/images/products/design-line/pegasus-mendini-black-30-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6542,7 +6542,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-mendini-black-30.webp"
+      "face": "/images/products/design-line/pegasus-mendini-black-30-face.webp"
     },
     "sourcePage": 49
   },
@@ -6553,7 +6553,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – Mendini Collection",
     "image": "/images/products/design-line/pegasus-mendini-black-100.webp",
-    "face": "/images/products/design-line/pegasus-mendini-black-100.webp",
+    "face": "/images/products/design-line/pegasus-mendini-black-100-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6579,7 +6579,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-mendini-black-100.webp"
+      "face": "/images/products/design-line/pegasus-mendini-black-100-face.webp"
     },
     "sourcePage": 49
   },
@@ -6590,7 +6590,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – Mendini Collection",
     "image": "/images/products/design-line/pegasus-mendini-citrino.webp",
-    "face": "/images/products/design-line/pegasus-mendini-citrino.webp",
+    "face": "/images/products/design-line/pegasus-mendini-citrino-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6616,7 +6616,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-mendini-citrino.webp"
+      "face": "/images/products/design-line/pegasus-mendini-citrino-face.webp"
     },
     "sourcePage": 49
   },
@@ -6627,7 +6627,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – Mendini Collection",
     "image": "/images/products/design-line/pegasus-mendini-corallo.webp",
-    "face": "/images/products/design-line/pegasus-mendini-corallo.webp",
+    "face": "/images/products/design-line/pegasus-mendini-corallo-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6653,7 +6653,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-mendini-corallo.webp"
+      "face": "/images/products/design-line/pegasus-mendini-corallo-face.webp"
     },
     "sourcePage": 49
   },
@@ -6664,7 +6664,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – Mendini Collection",
     "image": "/images/products/design-line/pegasus-mendini-giada.webp",
-    "face": "/images/products/design-line/pegasus-mendini-giada.webp",
+    "face": "/images/products/design-line/pegasus-mendini-giada-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6690,7 +6690,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-mendini-giada.webp"
+      "face": "/images/products/design-line/pegasus-mendini-giada-face.webp"
     },
     "sourcePage": 49
   },
@@ -6701,7 +6701,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – Mendini Collection",
     "image": "/images/products/design-line/pegasus-mendini-malachite.webp",
-    "face": "/images/products/design-line/pegasus-mendini-malachite.webp",
+    "face": "/images/products/design-line/pegasus-mendini-malachite-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6727,7 +6727,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-mendini-malachite.webp"
+      "face": "/images/products/design-line/pegasus-mendini-malachite-face.webp"
     },
     "sourcePage": 49
   },
@@ -6738,7 +6738,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – Mendini Collection",
     "image": "/images/products/design-line/pegasus-mendini-rubino.webp",
-    "face": "/images/products/design-line/pegasus-mendini-rubino.webp",
+    "face": "/images/products/design-line/pegasus-mendini-rubino-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6764,7 +6764,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-mendini-rubino.webp"
+      "face": "/images/products/design-line/pegasus-mendini-rubino-face.webp"
     },
     "sourcePage": 49
   },
@@ -6775,7 +6775,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – Mendini Collection",
     "image": "/images/products/design-line/pegasus-mendini-topazio.webp",
-    "face": "/images/products/design-line/pegasus-mendini-topazio.webp",
+    "face": "/images/products/design-line/pegasus-mendini-topazio-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6801,7 +6801,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-mendini-topazio.webp"
+      "face": "/images/products/design-line/pegasus-mendini-topazio-face.webp"
     },
     "sourcePage": 49
   },
@@ -6812,7 +6812,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – Mendini Collection",
     "image": "/images/products/design-line/pegasus-mendini-tormalina.webp",
-    "face": "/images/products/design-line/pegasus-mendini-tormalina.webp",
+    "face": "/images/products/design-line/pegasus-mendini-tormalina-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6838,7 +6838,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-mendini-tormalina.webp"
+      "face": "/images/products/design-line/pegasus-mendini-tormalina-face.webp"
     },
     "sourcePage": 49
   },
@@ -6849,7 +6849,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – Mendini Collection",
     "image": "/images/products/design-line/pegasus-mendini-white-30.webp",
-    "face": "/images/products/design-line/pegasus-mendini-white-30.webp",
+    "face": "/images/products/design-line/pegasus-mendini-white-30-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6875,7 +6875,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-mendini-white-30.webp"
+      "face": "/images/products/design-line/pegasus-mendini-white-30-face.webp"
     },
     "sourcePage": 49
   },
@@ -6886,7 +6886,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – Mendini Collection",
     "image": "/images/products/design-line/pegasus-mendini-white-100.webp",
-    "face": "/images/products/design-line/pegasus-mendini-white-100.webp",
+    "face": "/images/products/design-line/pegasus-mendini-white-100-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6912,7 +6912,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-mendini-white-100.webp"
+      "face": "/images/products/design-line/pegasus-mendini-white-100-face.webp"
     },
     "sourcePage": 49
   },
@@ -6923,7 +6923,7 @@ export const products: Product[] = [
     "category": "design-line",
     "group": "Pegasus Q19 – Mendini Collection",
     "image": "/images/products/design-line/pegasus-mendini-zaffro.webp",
-    "face": "/images/products/design-line/pegasus-mendini-zaffro.webp",
+    "face": "/images/products/design-line/pegasus-mendini-zaffro-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
@@ -6949,7 +6949,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "mortar",
-      "face": "/images/products/design-line/pegasus-mendini-zaffro.webp"
+      "face": "/images/products/design-line/pegasus-mendini-zaffro-face.webp"
     },
     "sourcePage": 49
   },
@@ -6960,7 +6960,7 @@ export const products: Product[] = [
     "category": "doric",
     "group": "Doric Q19",
     "image": "/images/products/doric/doric-q19-metalized.webp",
-    "face": "/images/products/doric/doric-q19-metalized.webp",
+    "face": "/images/products/doric/doric-q19-metalized-face.webp",
     "gallery": [
       "/images/products/doric/doric-q19-metalized-alt.webp"
     ],
@@ -6989,7 +6989,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "vinyl",
-      "face": "/images/products/doric/doric-q19-metalized.webp"
+      "face": "/images/products/doric/doric-q19-metalized-face.webp"
     },
     "sourcePage": 50
   },
@@ -7000,7 +7000,7 @@ export const products: Product[] = [
     "category": "doric",
     "group": "Doric Q19",
     "image": "/images/products/doric/doric-q19-frosted.webp",
-    "face": "/images/products/doric/doric-q19-frosted.webp",
+    "face": "/images/products/doric/doric-q19-frosted-face.webp",
     "gallery": [
       "/images/products/doric/doric-q19-frosted-alt.webp"
     ],
@@ -7029,7 +7029,7 @@ export const products: Product[] = [
         "light": 58
       },
       "frame": "vinyl",
-      "face": "/images/products/doric/doric-q19-frosted.webp"
+      "face": "/images/products/doric/doric-q19-frosted-face.webp"
     },
     "sourcePage": 50
   },
@@ -7040,7 +7040,7 @@ export const products: Product[] = [
     "category": "doric",
     "group": "Doric Q19",
     "image": "/images/products/doric/doric-q19-transparent.webp",
-    "face": "/images/products/doric/doric-q19-transparent.webp",
+    "face": "/images/products/doric/doric-q19-transparent-face.webp",
     "gallery": [
       "/images/products/doric/doric-q19-transparent-alt.webp"
     ],
@@ -7069,7 +7069,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "vinyl",
-      "face": "/images/products/doric/doric-q19-transparent.webp"
+      "face": "/images/products/doric/doric-q19-transparent-face.webp"
     },
     "sourcePage": 50
   },
@@ -7080,7 +7080,7 @@ export const products: Product[] = [
     "category": "doric",
     "group": "Doric Q30",
     "image": "/images/products/doric/doric-q30-metalized.webp",
-    "face": "/images/products/doric/doric-q30-metalized.webp",
+    "face": "/images/products/doric/doric-q30-metalized-face.webp",
     "sizes": [
       "30cm x 30cm x 8cm",
       "11.75” x 11.75” x 3”"
@@ -7105,7 +7105,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "vinyl",
-      "face": "/images/products/doric/doric-q30-metalized.webp"
+      "face": "/images/products/doric/doric-q30-metalized-face.webp"
     },
     "sourcePage": 50
   },
@@ -7116,7 +7116,7 @@ export const products: Product[] = [
     "category": "doric",
     "group": "Doric Q30",
     "image": "/images/products/doric/doric-q30-frosted.webp",
-    "face": "/images/products/doric/doric-q30-frosted.webp",
+    "face": "/images/products/doric/doric-q30-frosted-face.webp",
     "sizes": [
       "30cm x 30cm x 8cm",
       "11.75” x 11.75” x 3”"
@@ -7141,7 +7141,7 @@ export const products: Product[] = [
         "light": 58
       },
       "frame": "vinyl",
-      "face": "/images/products/doric/doric-q30-frosted.webp"
+      "face": "/images/products/doric/doric-q30-frosted-face.webp"
     },
     "sourcePage": 50
   },
@@ -7152,7 +7152,7 @@ export const products: Product[] = [
     "category": "doric",
     "group": "Doric Q30",
     "image": "/images/products/doric/doric-q30-transparent.webp",
-    "face": "/images/products/doric/doric-q30-transparent.webp",
+    "face": "/images/products/doric/doric-q30-transparent-face.webp",
     "sizes": [
       "30cm x 30cm x 8cm",
       "11.75” x 11.75” x 3”"
@@ -7177,7 +7177,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "vinyl",
-      "face": "/images/products/doric/doric-q30-transparent.webp"
+      "face": "/images/products/doric/doric-q30-transparent-face.webp"
     },
     "sourcePage": 50
   },
@@ -7188,7 +7188,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Classic Type",
     "image": "/images/products/myminiglass/myminiglass-classic-blueberry.webp",
-    "face": "/images/products/myminiglass/myminiglass-classic-blueberry.webp",
+    "face": "/images/products/myminiglass/myminiglass-classic-blueberry-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -7212,7 +7212,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-classic-blueberry.webp"
+      "face": "/images/products/myminiglass/myminiglass-classic-blueberry-face.webp"
     },
     "sourcePage": 54
   },
@@ -7223,7 +7223,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Classic Type",
     "image": "/images/products/myminiglass/myminiglass-classic-mint.webp",
-    "face": "/images/products/myminiglass/myminiglass-classic-mint.webp",
+    "face": "/images/products/myminiglass/myminiglass-classic-mint-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -7247,7 +7247,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-classic-mint.webp"
+      "face": "/images/products/myminiglass/myminiglass-classic-mint-face.webp"
     },
     "sourcePage": 54
   },
@@ -7258,7 +7258,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Classic Type",
     "image": "/images/products/myminiglass/myminiglass-classic-licorice.webp",
-    "face": "/images/products/myminiglass/myminiglass-classic-licorice.webp",
+    "face": "/images/products/myminiglass/myminiglass-classic-licorice-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -7282,7 +7282,7 @@ export const products: Product[] = [
         "light": 23
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-classic-licorice.webp"
+      "face": "/images/products/myminiglass/myminiglass-classic-licorice-face.webp"
     },
     "sourcePage": 54
   },
@@ -7293,7 +7293,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Classic Type",
     "image": "/images/products/myminiglass/myminiglass-classic-cherry.webp",
-    "face": "/images/products/myminiglass/myminiglass-classic-cherry.webp",
+    "face": "/images/products/myminiglass/myminiglass-classic-cherry-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -7317,7 +7317,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-classic-cherry.webp"
+      "face": "/images/products/myminiglass/myminiglass-classic-cherry-face.webp"
     },
     "sourcePage": 54
   },
@@ -7328,7 +7328,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Classic Type",
     "image": "/images/products/myminiglass/myminiglass-classic-apricot.webp",
-    "face": "/images/products/myminiglass/myminiglass-classic-apricot.webp",
+    "face": "/images/products/myminiglass/myminiglass-classic-apricot-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -7352,7 +7352,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-classic-apricot.webp"
+      "face": "/images/products/myminiglass/myminiglass-classic-apricot-face.webp"
     },
     "sourcePage": 54
   },
@@ -7363,7 +7363,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Classic Type",
     "image": "/images/products/myminiglass/myminiglass-classic-vanilla.webp",
-    "face": "/images/products/myminiglass/myminiglass-classic-vanilla.webp",
+    "face": "/images/products/myminiglass/myminiglass-classic-vanilla-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -7387,7 +7387,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-classic-vanilla.webp"
+      "face": "/images/products/myminiglass/myminiglass-classic-vanilla-face.webp"
     },
     "sourcePage": 54
   },
@@ -7398,7 +7398,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Classic Type",
     "image": "/images/products/myminiglass/myminiglass-classic-arctic.webp",
-    "face": "/images/products/myminiglass/myminiglass-classic-arctic.webp",
+    "face": "/images/products/myminiglass/myminiglass-classic-arctic-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -7422,7 +7422,7 @@ export const products: Product[] = [
         "light": 58
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-classic-arctic.webp"
+      "face": "/images/products/myminiglass/myminiglass-classic-arctic-face.webp"
     },
     "sourcePage": 54
   },
@@ -7433,7 +7433,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Special Shapes & Finishing Units",
     "image": "/images/products/myminiglass/myminiglass-linear-end.webp",
-    "face": "/images/products/myminiglass/myminiglass-linear-end.webp",
+    "face": "/images/products/myminiglass/myminiglass-linear-end-face.webp",
     "diagram": "/images/products/myminiglass/myminiglass-linear-end-diagram.webp",
     "sizes": [
       "6” x 6” x 3”"
@@ -7458,7 +7458,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-linear-end.webp"
+      "face": "/images/products/myminiglass/myminiglass-linear-end-face.webp"
     },
     "sourcePage": 54
   },
@@ -7469,7 +7469,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Special Shapes & Finishing Units",
     "image": "/images/products/myminiglass/myminiglass-curved-end.webp",
-    "face": "/images/products/myminiglass/myminiglass-curved-end.webp",
+    "face": "/images/products/myminiglass/myminiglass-curved-end-face.webp",
     "diagram": "/images/products/myminiglass/myminiglass-curved-end-diagram.webp",
     "sizes": [
       "6” x 6” x 3”"
@@ -7494,7 +7494,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-curved-end.webp"
+      "face": "/images/products/myminiglass/myminiglass-curved-end-face.webp"
     },
     "sourcePage": 54
   },
@@ -7505,7 +7505,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Special Shapes & Finishing Units",
     "image": "/images/products/myminiglass/90-corner-myminiglass.webp",
-    "face": "/images/products/myminiglass/90-corner-myminiglass.webp",
+    "face": "/images/products/myminiglass/90-corner-myminiglass-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -7529,7 +7529,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/90-corner-myminiglass.webp"
+      "face": "/images/products/myminiglass/90-corner-myminiglass-face.webp"
     },
     "sourcePage": 54
   },
@@ -7540,7 +7540,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Very Natural Type",
     "image": "/images/products/myminiglass/myminiglass-very-natural-white.webp",
-    "face": "/images/products/myminiglass/myminiglass-very-natural-white.webp",
+    "face": "/images/products/myminiglass/myminiglass-very-natural-white-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -7565,7 +7565,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-very-natural-white.webp"
+      "face": "/images/products/myminiglass/myminiglass-very-natural-white-face.webp"
     },
     "sourcePage": 55
   },
@@ -7576,7 +7576,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Very Natural Type",
     "image": "/images/products/myminiglass/myminiglass-very-natural-bronze.webp",
-    "face": "/images/products/myminiglass/myminiglass-very-natural-bronze.webp",
+    "face": "/images/products/myminiglass/myminiglass-very-natural-bronze-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -7601,7 +7601,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-very-natural-bronze.webp"
+      "face": "/images/products/myminiglass/myminiglass-very-natural-bronze-face.webp"
     },
     "sourcePage": 55
   },
@@ -7612,7 +7612,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Very Natural Type",
     "image": "/images/products/myminiglass/myminiglass-very-natural-green.webp",
-    "face": "/images/products/myminiglass/myminiglass-very-natural-green.webp",
+    "face": "/images/products/myminiglass/myminiglass-very-natural-green-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -7637,7 +7637,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-very-natural-green.webp"
+      "face": "/images/products/myminiglass/myminiglass-very-natural-green-face.webp"
     },
     "sourcePage": 55
   },
@@ -7648,7 +7648,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Sophisticated Type",
     "image": "/images/products/myminiglass/myminiglass-sophisticated-blue.webp",
-    "face": "/images/products/myminiglass/myminiglass-sophisticated-blue.webp",
+    "face": "/images/products/myminiglass/myminiglass-sophisticated-blue-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -7673,7 +7673,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-sophisticated-blue.webp"
+      "face": "/images/products/myminiglass/myminiglass-sophisticated-blue-face.webp"
     },
     "sourcePage": 55
   },
@@ -7684,7 +7684,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Sophisticated Type",
     "image": "/images/products/myminiglass/myminiglass-sophisticated-violet.webp",
-    "face": "/images/products/myminiglass/myminiglass-sophisticated-violet.webp",
+    "face": "/images/products/myminiglass/myminiglass-sophisticated-violet-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -7709,7 +7709,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-sophisticated-violet.webp"
+      "face": "/images/products/myminiglass/myminiglass-sophisticated-violet-face.webp"
     },
     "sourcePage": 55
   },
@@ -7720,7 +7720,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Sophisticated Type",
     "image": "/images/products/myminiglass/myminiglass-sophisticated-ruby.webp",
-    "face": "/images/products/myminiglass/myminiglass-sophisticated-ruby.webp",
+    "face": "/images/products/myminiglass/myminiglass-sophisticated-ruby-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -7745,7 +7745,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-sophisticated-ruby.webp"
+      "face": "/images/products/myminiglass/myminiglass-sophisticated-ruby-face.webp"
     },
     "sourcePage": 55
   },
@@ -7756,7 +7756,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Romantic Type",
     "image": "/images/products/myminiglass/myminiglass-romantic-white.webp",
-    "face": "/images/products/myminiglass/myminiglass-romantic-white.webp",
+    "face": "/images/products/myminiglass/myminiglass-romantic-white-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -7781,7 +7781,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-romantic-white.webp"
+      "face": "/images/products/myminiglass/myminiglass-romantic-white-face.webp"
     },
     "sourcePage": 55
   },
@@ -7792,7 +7792,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Romantic Type",
     "image": "/images/products/myminiglass/myminiglass-romantic-pink.webp",
-    "face": "/images/products/myminiglass/myminiglass-romantic-pink.webp",
+    "face": "/images/products/myminiglass/myminiglass-romantic-pink-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -7817,7 +7817,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-romantic-pink.webp"
+      "face": "/images/products/myminiglass/myminiglass-romantic-pink-face.webp"
     },
     "sourcePage": 55
   },
@@ -7828,7 +7828,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Romantic Type",
     "image": "/images/products/myminiglass/myminiglass-romantic-violet.webp",
-    "face": "/images/products/myminiglass/myminiglass-romantic-violet.webp",
+    "face": "/images/products/myminiglass/myminiglass-romantic-violet-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -7853,7 +7853,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-romantic-violet.webp"
+      "face": "/images/products/myminiglass/myminiglass-romantic-violet-face.webp"
     },
     "sourcePage": 55
   },
@@ -7864,7 +7864,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Romantic Type",
     "image": "/images/products/myminiglass/myminiglass-romantic-ruby.webp",
-    "face": "/images/products/myminiglass/myminiglass-romantic-ruby.webp",
+    "face": "/images/products/myminiglass/myminiglass-romantic-ruby-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -7889,7 +7889,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-romantic-ruby.webp"
+      "face": "/images/products/myminiglass/myminiglass-romantic-ruby-face.webp"
     },
     "sourcePage": 55
   },
@@ -7900,7 +7900,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Futuristic Type",
     "image": "/images/products/myminiglass/myminiglass-futuristic-white-100.webp",
-    "face": "/images/products/myminiglass/myminiglass-futuristic-white-100.webp",
+    "face": "/images/products/myminiglass/myminiglass-futuristic-white-100-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -7925,7 +7925,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-futuristic-white-100.webp"
+      "face": "/images/products/myminiglass/myminiglass-futuristic-white-100-face.webp"
     },
     "sourcePage": 56
   },
@@ -7936,7 +7936,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Futuristic Type",
     "image": "/images/products/myminiglass/myminiglass-futuristic-black-100.webp",
-    "face": "/images/products/myminiglass/myminiglass-futuristic-black-100.webp",
+    "face": "/images/products/myminiglass/myminiglass-futuristic-black-100-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -7961,7 +7961,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-futuristic-black-100.webp"
+      "face": "/images/products/myminiglass/myminiglass-futuristic-black-100-face.webp"
     },
     "sourcePage": 56
   },
@@ -7972,7 +7972,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Futuristic Type",
     "image": "/images/products/myminiglass/myminiglass-futuristic-black-30.webp",
-    "face": "/images/products/myminiglass/myminiglass-futuristic-black-30.webp",
+    "face": "/images/products/myminiglass/myminiglass-futuristic-black-30-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -7997,7 +7997,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-futuristic-black-30.webp"
+      "face": "/images/products/myminiglass/myminiglass-futuristic-black-30-face.webp"
     },
     "sourcePage": 56
   },
@@ -8008,7 +8008,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Futuristic Type",
     "image": "/images/products/myminiglass/myminiglass-futuristic-blue.webp",
-    "face": "/images/products/myminiglass/myminiglass-futuristic-blue.webp",
+    "face": "/images/products/myminiglass/myminiglass-futuristic-blue-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -8033,7 +8033,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-futuristic-blue.webp"
+      "face": "/images/products/myminiglass/myminiglass-futuristic-blue-face.webp"
     },
     "sourcePage": 56
   },
@@ -8044,7 +8044,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Daredevil Type",
     "image": "/images/products/myminiglass/myminiglass-daredevil-black.webp",
-    "face": "/images/products/myminiglass/myminiglass-daredevil-black.webp",
+    "face": "/images/products/myminiglass/myminiglass-daredevil-black-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -8069,7 +8069,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-daredevil-black.webp"
+      "face": "/images/products/myminiglass/myminiglass-daredevil-black-face.webp"
     },
     "sourcePage": 56
   },
@@ -8080,7 +8080,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Daredevil Type",
     "image": "/images/products/myminiglass/myminiglass-daredevil-yellow.webp",
-    "face": "/images/products/myminiglass/myminiglass-daredevil-yellow.webp",
+    "face": "/images/products/myminiglass/myminiglass-daredevil-yellow-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -8105,7 +8105,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-daredevil-yellow.webp"
+      "face": "/images/products/myminiglass/myminiglass-daredevil-yellow-face.webp"
     },
     "sourcePage": 56
   },
@@ -8116,7 +8116,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Daredevil Type",
     "image": "/images/products/myminiglass/myminiglass-daredevil-red.webp",
-    "face": "/images/products/myminiglass/myminiglass-daredevil-red.webp",
+    "face": "/images/products/myminiglass/myminiglass-daredevil-red-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -8141,7 +8141,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-daredevil-red.webp"
+      "face": "/images/products/myminiglass/myminiglass-daredevil-red-face.webp"
     },
     "sourcePage": 56
   },
@@ -8152,7 +8152,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Daredevil Type",
     "image": "/images/products/myminiglass/myminiglass-daredevil-blue.webp",
-    "face": "/images/products/myminiglass/myminiglass-daredevil-blue.webp",
+    "face": "/images/products/myminiglass/myminiglass-daredevil-blue-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -8177,7 +8177,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-daredevil-blue.webp"
+      "face": "/images/products/myminiglass/myminiglass-daredevil-blue-face.webp"
     },
     "sourcePage": 56
   },
@@ -8188,7 +8188,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Vegan Type",
     "image": "/images/products/myminiglass/myminiglass-vegan-green.webp",
-    "face": "/images/products/myminiglass/myminiglass-vegan-green.webp",
+    "face": "/images/products/myminiglass/myminiglass-vegan-green-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -8213,7 +8213,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-vegan-green.webp"
+      "face": "/images/products/myminiglass/myminiglass-vegan-green-face.webp"
     },
     "sourcePage": 56
   },
@@ -8224,7 +8224,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Vegan Type",
     "image": "/images/products/myminiglass/myminiglass-vegan-yellow.webp",
-    "face": "/images/products/myminiglass/myminiglass-vegan-yellow.webp",
+    "face": "/images/products/myminiglass/myminiglass-vegan-yellow-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -8249,7 +8249,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-vegan-yellow.webp"
+      "face": "/images/products/myminiglass/myminiglass-vegan-yellow-face.webp"
     },
     "sourcePage": 56
   },
@@ -8260,7 +8260,7 @@ export const products: Product[] = [
     "category": "myminiglass",
     "group": "Vegan Type",
     "image": "/images/products/myminiglass/myminiglass-vegan-emerald.webp",
-    "face": "/images/products/myminiglass/myminiglass-vegan-emerald.webp",
+    "face": "/images/products/myminiglass/myminiglass-vegan-emerald-face.webp",
     "sizes": [
       "6” x 6” x 3”"
     ],
@@ -8285,7 +8285,7 @@ export const products: Product[] = [
         "light": 43
       },
       "frame": "vinyl",
-      "face": "/images/products/myminiglass/myminiglass-vegan-emerald.webp"
+      "face": "/images/products/myminiglass/myminiglass-vegan-emerald-face.webp"
     },
     "sourcePage": 56
   },
@@ -8296,7 +8296,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Horizontal Pavers",
     "image": "/images/products/pavers-orbis/paver-clearview-sahara-1s-11x11x6cm.webp",
-    "face": "/images/products/pavers-orbis/paver-clearview-sahara-1s-11x11x6cm.webp",
+    "face": "/images/products/pavers-orbis/paver-clearview-sahara-1s-11x11x6cm-face.webp",
     "sizes": [
       "11cm x 11cm x 6cm"
     ],
@@ -8319,7 +8319,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/paver-clearview-sahara-1s-11x11x6cm.webp"
+      "face": "/images/products/pavers-orbis/paver-clearview-sahara-1s-11x11x6cm-face.webp"
     },
     "sourcePage": 58
   },
@@ -8330,7 +8330,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Horizontal Pavers",
     "image": "/images/products/pavers-orbis/paver-clearview-11x11x6cm.webp",
-    "face": "/images/products/pavers-orbis/paver-clearview-11x11x6cm.webp",
+    "face": "/images/products/pavers-orbis/paver-clearview-11x11x6cm-face.webp",
     "sizes": [
       "11cm x 11cm x 6cm"
     ],
@@ -8353,7 +8353,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/paver-clearview-11x11x6cm.webp"
+      "face": "/images/products/pavers-orbis/paver-clearview-11x11x6cm-face.webp"
     },
     "sourcePage": 58
   },
@@ -8364,7 +8364,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Horizontal Pavers",
     "image": "/images/products/pavers-orbis/paver-circles-14x14x5cm.webp",
-    "face": "/images/products/pavers-orbis/paver-circles-14x14x5cm.webp",
+    "face": "/images/products/pavers-orbis/paver-circles-14x14x5cm-face.webp",
     "sizes": [
       "14cm x 14cm x 5cm"
     ],
@@ -8387,7 +8387,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/paver-circles-14x14x5cm.webp"
+      "face": "/images/products/pavers-orbis/paver-circles-14x14x5cm-face.webp"
     },
     "sourcePage": 58
   },
@@ -8398,7 +8398,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Horizontal Pavers",
     "image": "/images/products/pavers-orbis/paver-circles-19x19x7cm.webp",
-    "face": "/images/products/pavers-orbis/paver-circles-19x19x7cm.webp",
+    "face": "/images/products/pavers-orbis/paver-circles-19x19x7cm-face.webp",
     "sizes": [
       "19cm x 19cm x 7cm"
     ],
@@ -8421,7 +8421,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/paver-circles-19x19x7cm.webp"
+      "face": "/images/products/pavers-orbis/paver-circles-19x19x7cm-face.webp"
     },
     "sourcePage": 58
   },
@@ -8432,7 +8432,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Horizontal Pavers",
     "image": "/images/products/pavers-orbis/paver-bg-dots-satinated-1s-19x19x8cm.webp",
-    "face": "/images/products/pavers-orbis/paver-bg-dots-satinated-1s-19x19x8cm.webp",
+    "face": "/images/products/pavers-orbis/paver-bg-dots-satinated-1s-19x19x8cm-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm"
     ],
@@ -8455,7 +8455,7 @@ export const products: Product[] = [
         "light": 58
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/paver-bg-dots-satinated-1s-19x19x8cm.webp"
+      "face": "/images/products/pavers-orbis/paver-bg-dots-satinated-1s-19x19x8cm-face.webp"
     },
     "sourcePage": 58
   },
@@ -8466,7 +8466,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Horizontal Pavers",
     "image": "/images/products/pavers-orbis/paver-bg-clearview-sahara-1s-19x19x10cm.webp",
-    "face": "/images/products/pavers-orbis/paver-bg-clearview-sahara-1s-19x19x10cm.webp",
+    "face": "/images/products/pavers-orbis/paver-bg-clearview-sahara-1s-19x19x10cm-face.webp",
     "sizes": [
       "19cm x 19cm x 10cm"
     ],
@@ -8489,7 +8489,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/paver-bg-clearview-sahara-1s-19x19x10cm.webp"
+      "face": "/images/products/pavers-orbis/paver-bg-clearview-sahara-1s-19x19x10cm-face.webp"
     },
     "sourcePage": 58
   },
@@ -8500,7 +8500,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Horizontal Pavers",
     "image": "/images/products/pavers-orbis/paver-bg-clearview-sahara-2s-19x19x10cm.webp",
-    "face": "/images/products/pavers-orbis/paver-bg-clearview-sahara-2s-19x19x10cm.webp",
+    "face": "/images/products/pavers-orbis/paver-bg-clearview-sahara-2s-19x19x10cm-face.webp",
     "sizes": [
       "19cm x 19cm x 10cm"
     ],
@@ -8523,7 +8523,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/paver-bg-clearview-sahara-2s-19x19x10cm.webp"
+      "face": "/images/products/pavers-orbis/paver-bg-clearview-sahara-2s-19x19x10cm-face.webp"
     },
     "sourcePage": 58
   },
@@ -8534,7 +8534,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Horizontal Pavers",
     "image": "/images/products/pavers-orbis/paver-bg-circles-14x14x11cm.webp",
-    "face": "/images/products/pavers-orbis/paver-bg-circles-14x14x11cm.webp",
+    "face": "/images/products/pavers-orbis/paver-bg-circles-14x14x11cm-face.webp",
     "sizes": [
       "14cm x 14cm x 11cm"
     ],
@@ -8557,7 +8557,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/paver-bg-circles-14x14x11cm.webp"
+      "face": "/images/products/pavers-orbis/paver-bg-circles-14x14x11cm-face.webp"
     },
     "sourcePage": 58
   },
@@ -8568,7 +8568,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Horizontal Pavers",
     "image": "/images/products/pavers-orbis/paver-bg-clearview-19x19x10cm.webp",
-    "face": "/images/products/pavers-orbis/paver-bg-clearview-19x19x10cm.webp",
+    "face": "/images/products/pavers-orbis/paver-bg-clearview-19x19x10cm-face.webp",
     "sizes": [
       "19cm x 19cm x 10cm"
     ],
@@ -8591,7 +8591,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/paver-bg-clearview-19x19x10cm.webp"
+      "face": "/images/products/pavers-orbis/paver-bg-clearview-19x19x10cm-face.webp"
     },
     "sourcePage": 58
   },
@@ -8602,7 +8602,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Horizontal Pavers",
     "image": "/images/products/pavers-orbis/paver-bg-circles-19x19x8cm.webp",
-    "face": "/images/products/pavers-orbis/paver-bg-circles-19x19x8cm.webp",
+    "face": "/images/products/pavers-orbis/paver-bg-circles-19x19x8cm-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm"
     ],
@@ -8625,7 +8625,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/paver-bg-circles-19x19x8cm.webp"
+      "face": "/images/products/pavers-orbis/paver-bg-circles-19x19x8cm-face.webp"
     },
     "sourcePage": 58
   },
@@ -8636,7 +8636,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Horizontal Pavers",
     "image": "/images/products/pavers-orbis/paver-bg-dots-19x19x8cm.webp",
-    "face": "/images/products/pavers-orbis/paver-bg-dots-19x19x8cm.webp",
+    "face": "/images/products/pavers-orbis/paver-bg-dots-19x19x8cm-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm"
     ],
@@ -8659,7 +8659,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/paver-bg-dots-19x19x8cm.webp"
+      "face": "/images/products/pavers-orbis/paver-bg-dots-19x19x8cm-face.webp"
     },
     "sourcePage": 58
   },
@@ -8670,7 +8670,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Horizontal Pavers",
     "image": "/images/products/pavers-orbis/paver-bg-clearview-19x19x8cm.webp",
-    "face": "/images/products/pavers-orbis/paver-bg-clearview-19x19x8cm.webp",
+    "face": "/images/products/pavers-orbis/paver-bg-clearview-19x19x8cm-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm"
     ],
@@ -8693,7 +8693,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/paver-bg-clearview-19x19x8cm.webp"
+      "face": "/images/products/pavers-orbis/paver-bg-clearview-19x19x8cm-face.webp"
     },
     "sourcePage": 58
   },
@@ -8704,7 +8704,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Horizontal Pavers",
     "image": "/images/products/pavers-orbis/paver-bg-clearview-sahara-1s-19x19x8cm.webp",
-    "face": "/images/products/pavers-orbis/paver-bg-clearview-sahara-1s-19x19x8cm.webp",
+    "face": "/images/products/pavers-orbis/paver-bg-clearview-sahara-1s-19x19x8cm-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm"
     ],
@@ -8727,7 +8727,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/paver-bg-clearview-sahara-1s-19x19x8cm.webp"
+      "face": "/images/products/pavers-orbis/paver-bg-clearview-sahara-1s-19x19x8cm-face.webp"
     },
     "sourcePage": 58
   },
@@ -8738,7 +8738,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Horizontal Pavers",
     "image": "/images/products/pavers-orbis/paver-bg-clearview-sahara-2s-19x19x8cm.webp",
-    "face": "/images/products/pavers-orbis/paver-bg-clearview-sahara-2s-19x19x8cm.webp",
+    "face": "/images/products/pavers-orbis/paver-bg-clearview-sahara-2s-19x19x8cm-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm"
     ],
@@ -8761,7 +8761,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/paver-bg-clearview-sahara-2s-19x19x8cm.webp"
+      "face": "/images/products/pavers-orbis/paver-bg-clearview-sahara-2s-19x19x8cm-face.webp"
     },
     "sourcePage": 58
   },
@@ -8772,7 +8772,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Horizontal Pavers",
     "image": "/images/products/pavers-orbis/paver-prisma-16x16x3cm.webp",
-    "face": "/images/products/pavers-orbis/paver-prisma-16x16x3cm.webp",
+    "face": "/images/products/pavers-orbis/paver-prisma-16x16x3cm-face.webp",
     "sizes": [
       "16cm x 16cm x 3cm"
     ],
@@ -8795,7 +8795,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/paver-prisma-16x16x3cm.webp"
+      "face": "/images/products/pavers-orbis/paver-prisma-16x16x3cm-face.webp"
     },
     "sourcePage": 58
   },
@@ -8806,7 +8806,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Horizontal Pavers",
     "image": "/images/products/pavers-orbis/paver-circles-20x20x2cm.webp",
-    "face": "/images/products/pavers-orbis/paver-circles-20x20x2cm.webp",
+    "face": "/images/products/pavers-orbis/paver-circles-20x20x2cm-face.webp",
     "sizes": [
       "20cm x 20cm x 2cm"
     ],
@@ -8829,7 +8829,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/paver-circles-20x20x2cm.webp"
+      "face": "/images/products/pavers-orbis/paver-circles-20x20x2cm-face.webp"
     },
     "sourcePage": 58
   },
@@ -8840,7 +8840,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Horizontal Pavers",
     "image": "/images/products/pavers-orbis/paver-prisma-20x20x2cm.webp",
-    "face": "/images/products/pavers-orbis/paver-prisma-20x20x2cm.webp",
+    "face": "/images/products/pavers-orbis/paver-prisma-20x20x2cm-face.webp",
     "sizes": [
       "20cm x 20cm x 2cm"
     ],
@@ -8863,7 +8863,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/paver-prisma-20x20x2cm.webp"
+      "face": "/images/products/pavers-orbis/paver-prisma-20x20x2cm-face.webp"
     },
     "sourcePage": 58
   },
@@ -8874,7 +8874,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Orbis",
     "image": "/images/products/pavers-orbis/orbis-bg-r19-10.webp",
-    "face": "/images/products/pavers-orbis/orbis-bg-r19-10.webp",
+    "face": "/images/products/pavers-orbis/orbis-bg-r19-10-face.webp",
     "description": "Orbis is a unique option for both horizontal and vertical applications — maximum strength with a flair for design. Metric sizes.",
     "viz": {
       "sizes": [
@@ -8894,7 +8894,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/orbis-bg-r19-10.webp"
+      "face": "/images/products/pavers-orbis/orbis-bg-r19-10-face.webp"
     },
     "sourcePage": 58
   },
@@ -8905,7 +8905,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Orbis",
     "image": "/images/products/pavers-orbis/orbis-bg-r19-10-sahara-2s.webp",
-    "face": "/images/products/pavers-orbis/orbis-bg-r19-10-sahara-2s.webp",
+    "face": "/images/products/pavers-orbis/orbis-bg-r19-10-sahara-2s-face.webp",
     "description": "Orbis is a unique option for both horizontal and vertical applications — maximum strength with a flair for design. Metric sizes.",
     "viz": {
       "sizes": [
@@ -8925,7 +8925,7 @@ export const products: Product[] = [
         "light": 58
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/orbis-bg-r19-10-sahara-2s.webp"
+      "face": "/images/products/pavers-orbis/orbis-bg-r19-10-sahara-2s-face.webp"
     },
     "sourcePage": 58
   },
@@ -8936,7 +8936,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Orbis",
     "image": "/images/products/pavers-orbis/orbis-bg-r19-10-sahara-1s.webp",
-    "face": "/images/products/pavers-orbis/orbis-bg-r19-10-sahara-1s.webp",
+    "face": "/images/products/pavers-orbis/orbis-bg-r19-10-sahara-1s-face.webp",
     "description": "Orbis is a unique option for both horizontal and vertical applications — maximum strength with a flair for design. Metric sizes.",
     "viz": {
       "sizes": [
@@ -8956,7 +8956,7 @@ export const products: Product[] = [
         "light": 58
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/orbis-bg-r19-10-sahara-1s.webp"
+      "face": "/images/products/pavers-orbis/orbis-bg-r19-10-sahara-1s-face.webp"
     },
     "sourcePage": 58
   },
@@ -8967,7 +8967,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Orbis",
     "image": "/images/products/pavers-orbis/orbis-br-19-5.webp",
-    "face": "/images/products/pavers-orbis/orbis-br-19-5.webp",
+    "face": "/images/products/pavers-orbis/orbis-br-19-5-face.webp",
     "description": "Orbis is a unique option for both horizontal and vertical applications — maximum strength with a flair for design. Metric sizes.",
     "viz": {
       "sizes": [
@@ -8987,7 +8987,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/orbis-br-19-5.webp"
+      "face": "/images/products/pavers-orbis/orbis-br-19-5-face.webp"
     },
     "sourcePage": 58
   },
@@ -8998,7 +8998,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Orbis",
     "image": "/images/products/pavers-orbis/orbis-br19-5-sahara-1s.webp",
-    "face": "/images/products/pavers-orbis/orbis-br19-5-sahara-1s.webp",
+    "face": "/images/products/pavers-orbis/orbis-br19-5-sahara-1s-face.webp",
     "description": "Orbis is a unique option for both horizontal and vertical applications — maximum strength with a flair for design. Metric sizes.",
     "viz": {
       "sizes": [
@@ -9018,7 +9018,7 @@ export const products: Product[] = [
         "light": 58
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/orbis-br19-5-sahara-1s.webp"
+      "face": "/images/products/pavers-orbis/orbis-br19-5-sahara-1s-face.webp"
     },
     "sourcePage": 58
   },
@@ -9029,7 +9029,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Orbis",
     "image": "/images/products/pavers-orbis/orbis-br11-6-clearview.webp",
-    "face": "/images/products/pavers-orbis/orbis-br11-6-clearview.webp",
+    "face": "/images/products/pavers-orbis/orbis-br11-6-clearview-face.webp",
     "description": "Orbis is a unique option for both horizontal and vertical applications — maximum strength with a flair for design. Metric sizes.",
     "viz": {
       "sizes": [
@@ -9049,7 +9049,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/orbis-br11-6-clearview.webp"
+      "face": "/images/products/pavers-orbis/orbis-br11-6-clearview-face.webp"
     },
     "sourcePage": 58
   },
@@ -9060,7 +9060,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Orbis",
     "image": "/images/products/pavers-orbis/orbis-br11-6-clearview-sahara-1s.webp",
-    "face": "/images/products/pavers-orbis/orbis-br11-6-clearview-sahara-1s.webp",
+    "face": "/images/products/pavers-orbis/orbis-br11-6-clearview-sahara-1s-face.webp",
     "description": "Orbis is a unique option for both horizontal and vertical applications — maximum strength with a flair for design. Metric sizes.",
     "viz": {
       "sizes": [
@@ -9080,7 +9080,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/orbis-br11-6-clearview-sahara-1s.webp"
+      "face": "/images/products/pavers-orbis/orbis-br11-6-clearview-sahara-1s-face.webp"
     },
     "sourcePage": 58
   },
@@ -9091,7 +9091,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Fire Resistant Pavers",
     "image": "/images/products/pavers-orbis/bg-1919-8-30f-clearview.webp",
-    "face": "/images/products/pavers-orbis/bg-1919-8-30f-clearview.webp",
+    "face": "/images/products/pavers-orbis/bg-1919-8-30f-clearview-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm"
     ],
@@ -9115,7 +9115,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/bg-1919-8-30f-clearview.webp"
+      "face": "/images/products/pavers-orbis/bg-1919-8-30f-clearview-face.webp"
     },
     "sourcePage": 59
   },
@@ -9126,7 +9126,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Fire Resistant Pavers",
     "image": "/images/products/pavers-orbis/bg-1919-8-30f-clearview-frosted-2s.webp",
-    "face": "/images/products/pavers-orbis/bg-1919-8-30f-clearview-frosted-2s.webp",
+    "face": "/images/products/pavers-orbis/bg-1919-8-30f-clearview-frosted-2s-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm"
     ],
@@ -9150,7 +9150,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/bg-1919-8-30f-clearview-frosted-2s.webp"
+      "face": "/images/products/pavers-orbis/bg-1919-8-30f-clearview-frosted-2s-face.webp"
     },
     "sourcePage": 59
   },
@@ -9161,7 +9161,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Fire Resistant Pavers",
     "image": "/images/products/pavers-orbis/bg-1919-8-30f-clearview-frosted-1s.webp",
-    "face": "/images/products/pavers-orbis/bg-1919-8-30f-clearview-frosted-1s.webp",
+    "face": "/images/products/pavers-orbis/bg-1919-8-30f-clearview-frosted-1s-face.webp",
     "sizes": [
       "19cm x 19cm x 8cm"
     ],
@@ -9185,7 +9185,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/bg-1919-8-30f-clearview-frosted-1s.webp"
+      "face": "/images/products/pavers-orbis/bg-1919-8-30f-clearview-frosted-1s-face.webp"
     },
     "sourcePage": 59
   },
@@ -9196,7 +9196,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Fire Resistant Pavers",
     "image": "/images/products/pavers-orbis/bg-1919-16-60f-clearview.webp",
-    "face": "/images/products/pavers-orbis/bg-1919-16-60f-clearview.webp",
+    "face": "/images/products/pavers-orbis/bg-1919-16-60f-clearview-face.webp",
     "sizes": [
       "19cm x 19cm x 16cm"
     ],
@@ -9220,7 +9220,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/bg-1919-16-60f-clearview.webp"
+      "face": "/images/products/pavers-orbis/bg-1919-16-60f-clearview-face.webp"
     },
     "sourcePage": 59
   },
@@ -9231,7 +9231,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Fire Resistant Pavers",
     "image": "/images/products/pavers-orbis/bg-1919-16-60f-clearview-frosted-2s.webp",
-    "face": "/images/products/pavers-orbis/bg-1919-16-60f-clearview-frosted-2s.webp",
+    "face": "/images/products/pavers-orbis/bg-1919-16-60f-clearview-frosted-2s-face.webp",
     "sizes": [
       "19cm x 19cm x 16cm"
     ],
@@ -9255,7 +9255,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/bg-1919-16-60f-clearview-frosted-2s.webp"
+      "face": "/images/products/pavers-orbis/bg-1919-16-60f-clearview-frosted-2s-face.webp"
     },
     "sourcePage": 59
   },
@@ -9266,7 +9266,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Fire Resistant Pavers",
     "image": "/images/products/pavers-orbis/bg-1919-16-60f-clearview-frosted-1s.webp",
-    "face": "/images/products/pavers-orbis/bg-1919-16-60f-clearview-frosted-1s.webp",
+    "face": "/images/products/pavers-orbis/bg-1919-16-60f-clearview-frosted-1s-face.webp",
     "sizes": [
       "19cm x 19cm x 16cm"
     ],
@@ -9290,7 +9290,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/bg-1919-16-60f-clearview-frosted-1s.webp"
+      "face": "/images/products/pavers-orbis/bg-1919-16-60f-clearview-frosted-1s-face.webp"
     },
     "sourcePage": 59
   },
@@ -9301,7 +9301,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Fire Resistant Pavers",
     "image": "/images/products/pavers-orbis/bg-1919-16-90f-clearview.webp",
-    "face": "/images/products/pavers-orbis/bg-1919-16-90f-clearview.webp",
+    "face": "/images/products/pavers-orbis/bg-1919-16-90f-clearview-face.webp",
     "sizes": [
       "19cm x 19cm x 16cm"
     ],
@@ -9325,7 +9325,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/bg-1919-16-90f-clearview.webp"
+      "face": "/images/products/pavers-orbis/bg-1919-16-90f-clearview-face.webp"
     },
     "sourcePage": 59
   },
@@ -9336,7 +9336,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Fire Resistant Pavers",
     "image": "/images/products/pavers-orbis/bg-1919-16-90f-clearview-frosted-2s.webp",
-    "face": "/images/products/pavers-orbis/bg-1919-16-90f-clearview-frosted-2s.webp",
+    "face": "/images/products/pavers-orbis/bg-1919-16-90f-clearview-frosted-2s-face.webp",
     "sizes": [
       "19cm x 19cm x 16cm"
     ],
@@ -9360,7 +9360,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/bg-1919-16-90f-clearview-frosted-2s.webp"
+      "face": "/images/products/pavers-orbis/bg-1919-16-90f-clearview-frosted-2s-face.webp"
     },
     "sourcePage": 59
   },
@@ -9371,7 +9371,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Fire Resistant Pavers",
     "image": "/images/products/pavers-orbis/bg-1919-16-90f-clearview-frosted-1s.webp",
-    "face": "/images/products/pavers-orbis/bg-1919-16-90f-clearview-frosted-1s.webp",
+    "face": "/images/products/pavers-orbis/bg-1919-16-90f-clearview-frosted-1s-face.webp",
     "sizes": [
       "19cm x 19cm x 16cm"
     ],
@@ -9395,7 +9395,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/bg-1919-16-90f-clearview-frosted-1s.webp"
+      "face": "/images/products/pavers-orbis/bg-1919-16-90f-clearview-frosted-1s-face.webp"
     },
     "sourcePage": 59
   },
@@ -9406,7 +9406,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Historical Pavers",
     "image": "/images/products/pavers-orbis/historical-paver-9cm-x-9cm-x-1-9cm.webp",
-    "face": "/images/products/pavers-orbis/historical-paver-9cm-x-9cm-x-1-9cm.webp",
+    "face": "/images/products/pavers-orbis/historical-paver-9cm-x-9cm-x-1-9cm-face.webp",
     "sizes": [
       "9cm x 9cm x 1.9cm"
     ],
@@ -9429,7 +9429,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/historical-paver-9cm-x-9cm-x-1-9cm.webp"
+      "face": "/images/products/pavers-orbis/historical-paver-9cm-x-9cm-x-1-9cm-face.webp"
     },
     "sourcePage": 59
   },
@@ -9440,7 +9440,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Historical Pavers",
     "image": "/images/products/pavers-orbis/historical-paver-9cm-x-9cm-x-2-5cm.webp",
-    "face": "/images/products/pavers-orbis/historical-paver-9cm-x-9cm-x-2-5cm.webp",
+    "face": "/images/products/pavers-orbis/historical-paver-9cm-x-9cm-x-2-5cm-face.webp",
     "sizes": [
       "9cm x 9cm x 2.5cm"
     ],
@@ -9463,7 +9463,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/historical-paver-9cm-x-9cm-x-2-5cm.webp"
+      "face": "/images/products/pavers-orbis/historical-paver-9cm-x-9cm-x-2-5cm-face.webp"
     },
     "sourcePage": 59
   },
@@ -9474,7 +9474,7 @@ export const products: Product[] = [
     "category": "pavers-orbis",
     "group": "Historical Pavers",
     "image": "/images/products/pavers-orbis/historical-paver-7cm-x-7cm-x-4-8cm.webp",
-    "face": "/images/products/pavers-orbis/historical-paver-7cm-x-7cm-x-4-8cm.webp",
+    "face": "/images/products/pavers-orbis/historical-paver-7cm-x-7cm-x-4-8cm-face.webp",
     "sizes": [
       "7cm x 7cm x 4.8cm"
     ],
@@ -9497,7 +9497,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "mortar",
-      "face": "/images/products/pavers-orbis/historical-paver-7cm-x-7cm-x-4-8cm.webp"
+      "face": "/images/products/pavers-orbis/historical-paver-7cm-x-7cm-x-4-8cm-face.webp"
     },
     "sourcePage": 59
   },
@@ -9508,7 +9508,7 @@ export const products: Product[] = [
     "category": "lightwise-systems",
     "group": "LightWise® Architectural Systems",
     "image": "/images/products/lightwise-systems/hurricane-resistant-glass-block-windows.webp",
-    "face": "/images/products/lightwise-systems/hurricane-resistant-glass-block-windows.webp",
+    "face": "/images/products/lightwise-systems/hurricane-resistant-glass-block-windows-face.webp",
     "description": "Prefabricated glass block windows framed by a 2-piece aluminum channel that protect buildings and occupants from hurricane winds and flying debris.",
     "certifications": [
       "Miami/Dade NOA 20-1110.06",
@@ -9544,7 +9544,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "vinyl",
-      "face": "/images/products/high-performance/nubio-thickset-90.webp"
+      "face": "/images/products/high-performance/nubio-thickset-90-face.webp"
     },
     "sourcePage": 75
   },
@@ -9555,7 +9555,7 @@ export const products: Product[] = [
     "category": "lightwise-systems",
     "group": "LightWise® Architectural Systems",
     "image": "/images/products/lightwise-systems/tornado-resistant-glass-block-windows.webp",
-    "face": "/images/products/lightwise-systems/tornado-resistant-glass-block-windows.webp",
+    "face": "/images/products/lightwise-systems/tornado-resistant-glass-block-windows-face.webp",
     "description": "Laminated VISTABRIK® solid glass block in a steel frame and grid — resists wind speeds of 250 MPH for safe rooms, shelters, schools and government facilities.",
     "certifications": [
       "FEMA 361 & FEMA 320",
@@ -9585,7 +9585,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "vinyl",
-      "face": "/images/products/high-performance/vistabrik-8-x-8-x-3.webp"
+      "face": "/images/products/high-performance/vistabrik-8-x-8-x-3-face.webp"
     },
     "sourcePage": 77
   },
@@ -9596,7 +9596,7 @@ export const products: Product[] = [
     "category": "lightwise-systems",
     "group": "LightWise® Architectural Systems",
     "image": "/images/products/lightwise-systems/blast-resistant-glass-block-panels.webp",
-    "face": "/images/products/lightwise-systems/blast-resistant-glass-block-panels.webp",
+    "face": "/images/products/lightwise-systems/blast-resistant-glass-block-panels-face.webp",
     "description": "Glass block panels that let in light while protecting occupants from blast — for military facilities, airports, government offices, embassies and courthouses.",
     "certifications": [
       "ASTM F 1642",
@@ -9626,7 +9626,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "vinyl",
-      "face": "/images/products/high-performance/clarity-thickset-90.webp"
+      "face": "/images/products/high-performance/clarity-thickset-90-face.webp"
     },
     "sourcePage": 79
   },
@@ -9637,7 +9637,7 @@ export const products: Product[] = [
     "category": "lightwise-systems",
     "group": "LightWise® Architectural Systems",
     "image": "/images/products/lightwise-systems/security-detention-windows.webp",
-    "face": "/images/products/lightwise-systems/security-detention-windows.webp",
+    "face": "/images/products/lightwise-systems/security-detention-windows-face.webp",
     "description": "VISTABRIK® solid glass block in steel frames and grids for prisons, detention centers, correctional facilities, jails and police departments.",
     "certifications": [
       "UL-752 Levels 1–6 (laminated)",
@@ -9667,7 +9667,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "vinyl",
-      "face": "/images/products/high-performance/vistabrik-8-x-8-x-3-stippled.webp"
+      "face": "/images/products/high-performance/vistabrik-8-x-8-x-3-stippled-face.webp"
     },
     "sourcePage": 81
   },
@@ -9678,7 +9678,7 @@ export const products: Product[] = [
     "category": "lightwise-systems",
     "group": "LightWise® Architectural Systems",
     "image": "/images/products/lightwise-systems/commercial-glass-block-panels.webp",
-    "face": "/images/products/lightwise-systems/commercial-glass-block-panels.webp",
+    "face": "/images/products/lightwise-systems/commercial-glass-block-panels-face.webp",
     "description": "Prefabricated commercial glass block panels designed to be set in a 2-piece aluminum framing system. Numerous pattern options from the Imperial Line let you select various levels of light transmission and privacy.",
     "viz": {
       "sizes": [
@@ -9698,7 +9698,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "vinyl",
-      "face": "/images/products/premiere/premiere-nubio.webp"
+      "face": "/images/products/premiere/premiere-nubio-face.webp"
     },
     "sourcePage": 70
   },
@@ -9709,7 +9709,7 @@ export const products: Product[] = [
     "category": "lightwise-systems",
     "group": "LightWise® Architectural Systems",
     "image": "/images/products/lightwise-systems/solar-wall-tubes.webp",
-    "face": "/images/products/lightwise-systems/solar-wall-tubes.webp",
+    "face": "/images/products/lightwise-systems/solar-wall-tubes-face.webp",
     "description": "Solar Wall Tubes are perfect for commercial buildings with multi-width walls where daylighting, light transmission and overall well-being of occupants is important. Available in 8” and 16” modules in varying depths.",
     "viz": {
       "sizes": [
@@ -9729,7 +9729,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "vinyl",
-      "face": "/images/products/high-performance/vistabrik-8-x-8-x-3.webp"
+      "face": "/images/products/high-performance/vistabrik-8-x-8-x-3-face.webp"
     },
     "sourcePage": 70
   },
@@ -9740,7 +9740,7 @@ export const products: Product[] = [
     "category": "lightwise-systems",
     "group": "LightWise® Architectural Systems",
     "image": "/images/products/lightwise-systems/horizontal-precast-concrete-panels.webp",
-    "face": "/images/products/lightwise-systems/horizontal-precast-concrete-panels.webp",
+    "face": "/images/products/lightwise-systems/horizontal-precast-concrete-panels-face.webp",
     "description": "Horizontal concrete & glass paver panels allow light to be shared between levels of a building. Light travels down through the floor by day to lighten the space below and glows from underfoot by night.",
     "viz": {
       "sizes": [
@@ -9760,7 +9760,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "vinyl",
-      "face": "/images/products/pavers-orbis/paver-bg-clearview-19x19x8cm.webp"
+      "face": "/images/products/pavers-orbis/paver-bg-clearview-19x19x8cm-face.webp"
     },
     "sourcePage": 70
   },
@@ -9771,7 +9771,7 @@ export const products: Product[] = [
     "category": "pre-assembled",
     "group": "Block Patterns",
     "image": "/images/products/pre-assembled/lightwise-residential-window-clearview.webp",
-    "face": "/images/products/pre-assembled/lightwise-residential-window-clearview.webp",
+    "face": "/images/products/pre-assembled/lightwise-residential-window-clearview-face.webp",
     "sizes": [
       "3” Thinline® glass block"
     ],
@@ -9805,7 +9805,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "vinyl",
-      "face": "/images/products/pre-assembled/lightwise-residential-window-clearview.webp"
+      "face": "/images/products/pre-assembled/lightwise-residential-window-clearview-face.webp"
     },
     "sourcePage": 83
   },
@@ -9816,7 +9816,7 @@ export const products: Product[] = [
     "category": "pre-assembled",
     "group": "Block Patterns",
     "image": "/images/products/pre-assembled/lightwise-residential-window-cross-small.webp",
-    "face": "/images/products/pre-assembled/lightwise-residential-window-cross-small.webp",
+    "face": "/images/products/pre-assembled/lightwise-residential-window-cross-small-face.webp",
     "sizes": [
       "3” Thinline® glass block"
     ],
@@ -9850,7 +9850,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "vinyl",
-      "face": "/images/products/pre-assembled/lightwise-residential-window-cross-small.webp"
+      "face": "/images/products/pre-assembled/lightwise-residential-window-cross-small-face.webp"
     },
     "sourcePage": 83
   },
@@ -9861,7 +9861,7 @@ export const products: Product[] = [
     "category": "pre-assembled",
     "group": "Block Patterns",
     "image": "/images/products/pre-assembled/lightwise-residential-window-pyramid.webp",
-    "face": "/images/products/pre-assembled/lightwise-residential-window-pyramid.webp",
+    "face": "/images/products/pre-assembled/lightwise-residential-window-pyramid-face.webp",
     "sizes": [
       "3” Thinline® glass block"
     ],
@@ -9895,7 +9895,7 @@ export const products: Product[] = [
         "light": 58
       },
       "frame": "vinyl",
-      "face": "/images/products/pre-assembled/lightwise-residential-window-pyramid.webp"
+      "face": "/images/products/pre-assembled/lightwise-residential-window-pyramid-face.webp"
     },
     "sourcePage": 83
   },
@@ -9906,7 +9906,7 @@ export const products: Product[] = [
     "category": "pre-assembled",
     "group": "Block Patterns",
     "image": "/images/products/pre-assembled/lightwise-residential-window-savona.webp",
-    "face": "/images/products/pre-assembled/lightwise-residential-window-savona.webp",
+    "face": "/images/products/pre-assembled/lightwise-residential-window-savona-face.webp",
     "sizes": [
       "3” Thinline® glass block"
     ],
@@ -9940,7 +9940,7 @@ export const products: Product[] = [
         "light": 68
       },
       "frame": "vinyl",
-      "face": "/images/products/pre-assembled/lightwise-residential-window-savona.webp"
+      "face": "/images/products/pre-assembled/lightwise-residential-window-savona-face.webp"
     },
     "sourcePage": 83
   },
@@ -9951,7 +9951,7 @@ export const products: Product[] = [
     "category": "pre-assembled",
     "group": "Block Patterns",
     "image": "/images/products/pre-assembled/lightwise-residential-window-wave.webp",
-    "face": "/images/products/pre-assembled/lightwise-residential-window-wave.webp",
+    "face": "/images/products/pre-assembled/lightwise-residential-window-wave-face.webp",
     "sizes": [
       "3” Thinline® glass block"
     ],
@@ -9985,7 +9985,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "vinyl",
-      "face": "/images/products/pre-assembled/lightwise-residential-window-wave.webp"
+      "face": "/images/products/pre-assembled/lightwise-residential-window-wave-face.webp"
     },
     "sourcePage": 83
   },
@@ -9996,7 +9996,7 @@ export const products: Product[] = [
     "category": "decobloc",
     "group": "Crafting Blocks",
     "image": "/images/products/decobloc/decobloc-wave-7-5-x-7-5-x-3.webp",
-    "face": "/images/products/decobloc/decobloc-wave-7-5-x-7-5-x-3.webp",
+    "face": "/images/products/decobloc/decobloc-wave-7-5-x-7-5-x-3-face.webp",
     "sizes": [
       "7½” x 7½” x 3”"
     ],
@@ -10020,7 +10020,7 @@ export const products: Product[] = [
         "light": 78
       },
       "frame": "vinyl",
-      "face": "/images/products/decobloc/decobloc-wave-7-5-x-7-5-x-3.webp"
+      "face": "/images/products/decobloc/decobloc-wave-7-5-x-7-5-x-3-face.webp"
     },
     "sourcePage": 84
   },
@@ -10031,7 +10031,7 @@ export const products: Product[] = [
     "category": "decobloc",
     "group": "Crafting Blocks",
     "image": "/images/products/decobloc/decobloc-clearview-7-5-x-7-5-x-3.webp",
-    "face": "/images/products/decobloc/decobloc-clearview-7-5-x-7-5-x-3.webp",
+    "face": "/images/products/decobloc/decobloc-clearview-7-5-x-7-5-x-3-face.webp",
     "sizes": [
       "7½” x 7½” x 3”"
     ],
@@ -10055,7 +10055,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "vinyl",
-      "face": "/images/products/decobloc/decobloc-clearview-7-5-x-7-5-x-3.webp"
+      "face": "/images/products/decobloc/decobloc-clearview-7-5-x-7-5-x-3-face.webp"
     },
     "sourcePage": 84
   },
@@ -10066,7 +10066,7 @@ export const products: Product[] = [
     "category": "decobloc",
     "group": "Crafting Blocks",
     "image": "/images/products/decobloc/decobloc-clearview-5-75-x-5-75-x-3.webp",
-    "face": "/images/products/decobloc/decobloc-clearview-5-75-x-5-75-x-3.webp",
+    "face": "/images/products/decobloc/decobloc-clearview-5-75-x-5-75-x-3-face.webp",
     "sizes": [
       "5¾” x 5¾” x 3”"
     ],
@@ -10090,7 +10090,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "vinyl",
-      "face": "/images/products/decobloc/decobloc-clearview-5-75-x-5-75-x-3.webp"
+      "face": "/images/products/decobloc/decobloc-clearview-5-75-x-5-75-x-3-face.webp"
     },
     "sourcePage": 84
   },
@@ -10101,7 +10101,7 @@ export const products: Product[] = [
     "category": "decobloc",
     "group": "Crafting Blocks",
     "image": "/images/products/decobloc/decobloc-clearview-7-75-x-3-75-x-3.webp",
-    "face": "/images/products/decobloc/decobloc-clearview-7-75-x-3-75-x-3.webp",
+    "face": "/images/products/decobloc/decobloc-clearview-7-75-x-3-75-x-3-face.webp",
     "sizes": [
       "7¾” x 3¾” x 3”"
     ],
@@ -10125,7 +10125,7 @@ export const products: Product[] = [
         "light": 88
       },
       "frame": "vinyl",
-      "face": "/images/products/decobloc/decobloc-clearview-7-75-x-3-75-x-3.webp"
+      "face": "/images/products/decobloc/decobloc-clearview-7-75-x-3-75-x-3-face.webp"
     },
     "sourcePage": 84
   }
