@@ -6,7 +6,21 @@ import Select from '@mui/material/Select';
 import SearchRounded from '@mui/icons-material/SearchRounded';
 import KeyboardArrowDownRounded from '@mui/icons-material/KeyboardArrowDownRounded';
 import ProductLineSection from '@/components/ui/ProductLineSection';
-import { fancyPatterns, highPerformance, imperialLine, imperialSeries, solidGlassBrick } from '@/data/content';
+import {
+  basicLine,
+  decoblocLine,
+  designLine,
+  doricLine,
+  fancyPatterns,
+  highPerformance,
+  imperialLine,
+  imperialSeries,
+  lightWiseLine,
+  myMiniGlassLine,
+  paversOrbisLine,
+  preAssembledLine,
+  solidGlassBrick,
+} from '@/data/content';
 import { colors, fonts } from '@/theme/tokens';
 
 function SeriesPicker() {
@@ -63,6 +77,70 @@ export default function Products() {
         aside={<SeriesPicker />}
         ctaHref="/products/imperial-line"
         ctaLabel="Explore Full Imperial Line & 3D Visualizer"
+      />
+      <ProductLineSection
+        {...basicLine}
+        band="grey"
+        card="white"
+        framedImage
+        ctaHref="/products/basic-line"
+        ctaLabel="Explore Full Basic Line & Data"
+      />
+      <ProductLineSection
+        {...designLine}
+        band="white"
+        card="grey"
+        framedImage
+        ctaHref="/products/design-line"
+        ctaLabel="Explore Design Line (Pegasus & Mendini)"
+      />
+      <ProductLineSection
+        {...doricLine}
+        band="grey"
+        card="white"
+        framedImage
+        ctaHref="/products/doric"
+        ctaLabel="Explore Doric Collection (Q19 & Q30)"
+      />
+      <ProductLineSection
+        {...myMiniGlassLine}
+        band="white"
+        card="grey"
+        framedImage
+        ctaHref="/products/myminiglass"
+        ctaLabel="Explore MYMINIGLASS™ (7 Types & Data)"
+      />
+      <ProductLineSection
+        {...paversOrbisLine}
+        band="grey"
+        card="white"
+        framedImage
+        ctaHref="/products/pavers-orbis"
+        ctaLabel="Explore Horizontal Pavers & Orbis"
+      />
+      <ProductLineSection
+        {...lightWiseLine}
+        band="white"
+        card="grey"
+        framedImage
+        ctaHref="/products/lightwise-systems"
+        ctaLabel="Explore Hurricane, Tornado, Blast & Security"
+      />
+      <ProductLineSection
+        {...preAssembledLine}
+        band="grey"
+        card="white"
+        framedImage
+        ctaHref="/products/pre-assembled"
+        ctaLabel="Explore Pre-Assembled Windows"
+      />
+      <ProductLineSection
+        {...decoblocLine}
+        band="white"
+        card="grey"
+        framedImage
+        ctaHref="/products/decobloc"
+        ctaLabel="Explore DECOBLOC™ Crafting Blocks"
       />
     </Box>
   );
