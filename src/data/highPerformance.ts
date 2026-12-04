@@ -43,7 +43,7 @@ export const thicksetProducts: HighPerformanceProduct[] = [
     fireRating: '60-Minute Fire Rating',
     description:
       'Provides a 60-minute fire rating. Intersecting random wave patterns, provide an attractive appearance, providing maximum light transmission and subtle visual distortion.',
-    image: '/images/products/hp-thickset-nubio.jpg',
+    image: '/images/products/high-performance/nubio-thickset-60.webp',
   },
   {
     id: 'nubio-thickset-90',
@@ -53,7 +53,7 @@ export const thicksetProducts: HighPerformanceProduct[] = [
     fireRating: '90-Minute Fire Rating',
     description:
       'Provides a 90-minute fire rating. Intersecting random wave patterns, provide an attractive appearance, providing maximum light transmission and subtle visual distortion.',
-    image: '/images/products/hp-thickset-nubio.jpg',
+    image: '/images/products/high-performance/nubio-thickset-60.webp',
   },
   {
     id: 'spray-thickset-60',
@@ -63,7 +63,7 @@ export const thicksetProducts: HighPerformanceProduct[] = [
     fireRating: '60-Minute Fire Rating',
     description:
       'Provides a 60-minute fire rating. Pattern is a combination of frosted and a fine grid design of closely spaced ridges. Pattern offers moderate light transmission and maximum degree of privacy.',
-    image: '/images/products/hp-thickset-spray.jpg',
+    image: '/images/products/high-performance/spray-thickset-60.webp',
   },
   {
     id: 'clarity-thickset-90',
@@ -73,7 +73,7 @@ export const thicksetProducts: HighPerformanceProduct[] = [
     fireRating: '90-Minute Fire Rating',
     description:
       'Provides a 90-minute fire rating. Faces are smooth and undistorted to transmit the most light and allow ultimate visibility. The best choice for passive solar collection and visual clarity.',
-    image: '/images/products/hp-thickset-clarity.jpg',
+    image: '/images/products/high-performance/clarity-thickset-60.webp',
   },
   {
     id: 'clarity-thickset-60',
@@ -83,7 +83,7 @@ export const thicksetProducts: HighPerformanceProduct[] = [
     fireRating: '60-Minute Fire Rating',
     description:
       'Provides a 60-minute fire rating. Faces are smooth and undistorted to transmit the most light and allow ultimate visibility. The best choice for passive solar collection and visual clarity.',
-    image: '/images/products/hp-thickset-clarity.jpg',
+    image: '/images/products/high-performance/clarity-thickset-60.webp',
   },
   {
     id: 'endura-thickset-90',
@@ -93,7 +93,7 @@ export const thicksetProducts: HighPerformanceProduct[] = [
     fireRating: '90-Minute Fire Rating',
     description:
       'Provides a 90-minute fire rating. The pattern has narrow flutes that run vertical on one face and horizontal on the opposite face, providing moderate light transmission and maximum privacy.',
-    image: '/images/products/hp-thickset-endura.jpg',
+    image: '/images/products/high-performance/endura-thickset-90.webp',
   },
 ];
 
@@ -112,7 +112,7 @@ export const vistabrikProducts: HighPerformanceProduct[] = [
     fireRating: '45, 60 & 90 Minute Fire-Rated',
     description: '3" solid glass block. Clear visibility, durable, impact and vandal resistant with maximum light transmission.',
     note: '*(Also in 8" × 8" × 1.5" Pavers)',
-    image: '/images/products/hp-vistabrik-8x8.jpg',
+    image: '/images/products/high-performance/vistabrik-8-x-8-x-3.webp',
   },
   {
     id: 'vistabrik-6x8x3',
@@ -121,7 +121,7 @@ export const vistabrikProducts: HighPerformanceProduct[] = [
     sizes: ['6" × 8" × 3"'],
     fireRating: '45, 60 & 90 Minute Fire-Rated',
     description: '3" solid glass block. Clear visibility, durable, impact and vandal resistant with maximum light transmission.',
-    image: '/images/products/hp-vistabrik-6x8.jpg',
+    image: '/images/products/high-performance/vistabrik-6-x-8-x-3.webp',
   },
   {
     id: 'vistabrik-8x8x3-stippled',
@@ -131,7 +131,7 @@ export const vistabrikProducts: HighPerformanceProduct[] = [
     fireRating: '45, 60 & 90 Minute Fire-Rated',
     description: '3" solid glass block with stipple finish to add privacy. Durable, impact and vandal resistant with good light transmission.',
     note: '*(Also in 8" × 8" × 1.5" Pavers)',
-    image: '/images/products/hp-vistabrik-stippled.jpg',
+    image: '/images/products/high-performance/vistabrik-8-x-8-x-3-stippled.webp',
   },
   {
     id: 'vistabrik-4x8x3',
@@ -140,7 +140,7 @@ export const vistabrikProducts: HighPerformanceProduct[] = [
     sizes: ['4" × 8" × 3"'],
     fireRating: '45, 60 & 90 Minute Fire-Rated',
     description: '3" solid glass block. Clear visibility, durable, impact and vandal resistant with maximum light transmission.',
-    image: '/images/products/hp-vistabrik-4x8.jpg',
+    image: '/images/products/high-performance/vistabrik-4-x-8-x-3.webp',
   },
 ];
 
@@ -160,7 +160,7 @@ export const solidGlassBrickProducts: HighPerformanceProduct[] = [
     description:
       'Provides a 90-minute fire rating. 100% solid glass bricks in clear and 3-designer colors. Glass bricks deliver a unique visual and light transparency unlike those of standard hollow brick.',
     colors: ['Neutro', 'Blue', 'Nordica', 'Siena'],
-    image: '/images/products/brick-vetropieno-rettangolare.jpg',
+    image: '/images/products/solid-glass-brick/vetropieno-rettangolare-neutro.webp',
   },
   {
     id: 'vetropieno-americano-rettangolare',
@@ -171,7 +171,7 @@ export const solidGlassBrickProducts: HighPerformanceProduct[] = [
     description:
       'Provides a 90-minute fire rating. 100% solid glass bricks in clear. Glass bricks deliver a unique visual and light transparency unlike those of standard hollow brick. (Sized to correlate with modular US brick sizes.)',
     colors: ['Neutro (Clear)'],
-    image: '/images/products/brick-vetropieno-americano-rettangolare.jpg',
+    image: '/images/products/solid-glass-brick/vetropieno-americano-rettangolare-clear.webp',
   },
   {
     id: 'vetropieno-quadrato',
@@ -182,7 +182,7 @@ export const solidGlassBrickProducts: HighPerformanceProduct[] = [
     description:
       'Provides a 90-minute fire rating. 100% solid glass block in clear and 3-designer colors. Can be used in conjunction with Vetropieno™ Rettangolare to create running bond pattern.',
     colors: ['Neutro', 'Blue', 'Nordica', 'Siena'],
-    image: '/images/products/brick-vetropieno-quadrato.jpg',
+    image: '/images/products/solid-glass-brick/vetropieno-quadrato-neutro.webp',
   },
   {
     id: 'vetropieno-americano-quadrato',
@@ -193,7 +193,7 @@ export const solidGlassBrickProducts: HighPerformanceProduct[] = [
     description:
       'Provides a 90-minute fire rating. 100% solid glass block in clear. Can be used in conjunction with Vetropieno Americano™ Rettangolare to create running bond pattern.',
     colors: ['Neutro (Clear)'],
-    image: '/images/products/brick-vetropieno-americano-quadrato.jpg',
+    image: '/images/products/solid-glass-brick/vetropieno-americano-quadrato-clear.webp',
   },
 ];
 

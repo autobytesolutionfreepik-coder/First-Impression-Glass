@@ -128,22 +128,22 @@ export const highPerformance = {
     {
       name: 'Nubio · THICKSET® 60 & 90',
       text: '8"×8"×4" — Provides 60 or 90-minute fire ratings (UL-9 / NFPA 257). Intersecting random wave patterns provide maximum light transmission and subtle visual distortion. THICKSET® 90 is Miami/Dade & Texas Windstorm approved.',
-      image: '/images/products/hp-thickset-nubio.jpg',
+      image: '/images/products/high-performance/nubio-thickset-60.webp',
     },
     {
       name: 'Clarity · THICKSET® 60 & 90',
       text: '8"×8"×4" | 6"×6"×4" — Provides 60 or 90-minute fire ratings. Smooth, undistorted faces transmit the most light and allow ultimate visibility for passive solar collection.',
-      image: '/images/products/hp-thickset-clarity.jpg',
+      image: '/images/products/high-performance/clarity-thickset-60.webp',
     },
     {
       name: 'Spray & Endura · THICKSET®',
       text: '8"×8"×4" — Spray THICKSET® 60 combines frosted and fine-grid privacy; Endura THICKSET® 90 features narrow perpendicular flutes for 90-minute fire resistance and maximum privacy.',
-      image: '/images/products/hp-thickset-endura.jpg',
+      image: '/images/products/high-performance/endura-thickset-90.webp',
     },
     {
       name: 'VISTABRIK® Solid Glass Block',
       text: '8"×8"×3", 6"×8"×3", 4"×8"×3" & Stippled — 3" solid glass block (45, 60 & 90-min fire rated) engineered for ballistic, hurricane, vandal, and high-impact security applications.',
-      image: '/images/products/hp-vistabrik-8x8.jpg',
+      image: '/images/products/high-performance/vistabrik-8-x-8-x-3.webp',
     },
   ] as Product[],
 };
@@ -157,22 +157,22 @@ export const solidGlassBrick = {
     {
       name: 'Vetropieno™ Rettangolare',
       text: '4.60" × 2.125" × 9.45" — 90-minute fire rating. 100% solid glass bricks in Neutro (Clear) and 3 designer colors (Blue, Nordica, Siena).',
-      image: '/images/products/brick-vetropieno-rettangolare.jpg',
+      image: '/images/products/solid-glass-brick/vetropieno-rettangolare-neutro.webp',
     },
     {
       name: 'Vetropieno™ Quadrato',
       text: '4.625" × 2.125" × 4.725" — 90-minute fire rating. 100% solid glass block in Neutro, Blue, Nordica, and Siena. Pairs with Rettangolare for running bond patterns.',
-      image: '/images/products/brick-vetropieno-quadrato.jpg',
+      image: '/images/products/solid-glass-brick/vetropieno-quadrato-neutro.webp',
     },
     {
       name: 'Vetropieno Americano™ Rettangolare',
       text: '3.625" × 2.25" × 7.625" — 90-minute fire rating. 100% solid glass brick in Neutro (Clear), sized to correlate with modular US brick sizes.',
-      image: '/images/products/brick-vetropieno-americano-rettangolare.jpg',
+      image: '/images/products/solid-glass-brick/vetropieno-americano-rettangolare-clear.webp',
     },
     {
       name: 'Vetropieno Americano™ Quadrato',
       text: '3.625" × 2.25" × 3.75" — 90-minute fire rating. 100% solid glass block in Neutro (Clear), used with Vetropieno Americano™ Rettangolare for running bond patterns.',
-      image: '/images/products/brick-vetropieno-americano-quadrato.jpg',
+      image: '/images/products/solid-glass-brick/vetropieno-americano-quadrato-clear.webp',
     },
   ] as Product[],
 };
@@ -213,10 +213,10 @@ export const imperialLine = {
   title: 'Imperial Line',
   intro: 'Select your Seves Glass Block Patterns that best suit you and your home.',
   products: [
-    { name: 'Alpha', text: 'This new circular pattern gives an exciting new way to bring more light and drama to any project.', image: '/images/products/thin-alpha.jpg' },
-    { name: 'Nubio', text: 'Intersecting random wave pattern that provides an attractive appearance and excellent privacy. Smooth surfaces for easy cleaning.', image: '/images/products/thin-nubio.jpg' },
-    { name: 'Aktis', text: 'Contemporary diamond prismatic design that creates maximum privacy and allows moderate light transmission.', image: '/images/products/thin-aktis.png' },
-    { name: 'Clarity', text: 'Faces are smooth and undistorted to transmit the most light and allow ultimate visibility. This is your best choice for passive solar collection and visual clarity.', image: '/images/products/thin-clarity.jpg' },
+    { name: 'Alpha', text: 'This new circular pattern gives an exciting new way to bring more light and drama to any project.', image: '/images/products/thinline/thinline-alpha.webp' },
+    { name: 'Nubio', text: 'Intersecting random wave pattern that provides an attractive appearance and excellent privacy. Smooth surfaces for easy cleaning.', image: '/images/products/thinline/thinline-nubio.webp' },
+    { name: 'Aktis', text: 'Contemporary diamond prismatic design that creates maximum privacy and allows moderate light transmission.', image: '/images/products/thinline/thinline-aktis.webp' },
+    { name: 'Clarity', text: 'Faces are smooth and undistorted to transmit the most light and allow ultimate visibility. This is your best choice for passive solar collection and visual clarity.', image: '/images/products/thinline/thinline-clarity.webp' },
   ] as Product[],
 };
 
@@ -226,10 +226,10 @@ export const basicLine = {
   intro:
     '25+ clear glass patterns in metric sizes (19×19×8cm, 19×9×8cm, 24×24×8cm, 11×11×8cm), Special Shapes, dual-face Janus Collection, Soft Shades, and Brilly injected colors.',
   products: [
-    { name: 'Wave · Clearview · Arctic', text: '19×19×8cm & 19×9×8cm — Classic Basic Line clear patterns with 80% visible light transmission and 45-min fire rating.', image: '/images/products/basic-wave.jpg' },
-    { name: 'Deco · Maya · Pyramid · Sona', text: '19×19×8cm (7.5"×7.5"×3") — Over 24 architectural clear patterns for light diffusion, privacy, and solar control.', image: '/images/products/basic-deco.jpg' },
-    { name: 'Soft Shades (7 Colored Glass)', text: '19×19×8cm — Blue, Azure, Green, Turquoise, Grey, Brown & Pink wave blocks plus matching Linear & Double-End units.', image: '/images/products/basic-soft-azure.jpg' },
-    { name: 'Brilly (13 Injected Colors)', text: '19×19×8cm — Vibrant Emerald, Red, Yellow, Violet, Ruby, Orange & Blue blocks for bold interior walls.', image: '/images/products/basic-brilly-red.jpg' },
+    { name: 'Wave · Clearview · Arctic', text: '19×19×8cm & 19×9×8cm — Classic Basic Line clear patterns with 80% visible light transmission and 45-min fire rating.', image: '/images/products/basic-line/basic-line-wave.webp' },
+    { name: 'Deco · Maya · Pyramid · Sona', text: '19×19×8cm (7.5"×7.5"×3") — Over 24 architectural clear patterns for light diffusion, privacy, and solar control.', image: '/images/products/basic-line/basic-line-deco.webp' },
+    { name: 'Soft Shades (7 Colored Glass)', text: '19×19×8cm — Blue, Azure, Green, Turquoise, Grey, Brown & Pink wave blocks plus matching Linear & Double-End units.', image: '/images/products/basic-line/basic-line-soft-shades-azure.webp' },
+    { name: 'Brilly (13 Injected Colors)', text: '19×19×8cm — Vibrant Emerald, Red, Yellow, Violet, Ruby, Orange & Blue blocks for bold interior walls.', image: '/images/products/basic-line/basic-line-brilly-red.webp' },
   ] as Product[],
 };
 
@@ -239,10 +239,10 @@ export const designLine = {
   intro:
     'Featuring the "winged" Pegasus glass block for narrow sightlines and uninterrupted glass continuity — including Pegasus Q19, R09, Metalized, New Color (16 colors), and Mendini (16 colors).',
   products: [
-    { name: 'Pegasus Q19 & R09 Neutro', text: '19×19×8cm & 19×9×8cm — Winged Wave & Smooth blocks for sleek, near-continuous glass walls.', image: '/images/products/pegasus-neutro-wave.jpg' },
-    { name: 'Pegasus Metalized (Q19 & R09)', text: 'Mirrored metalized outer edge reduces visual gaps across Blue, Nordica, Siena & Neutro.', image: '/images/products/pegasus-met-blue.jpg' },
-    { name: 'Pegasus Q19 · New Color (16)', text: '19×19×8cm — 16 vibrant injected colors with wave pattern and metalized edges for bold interior spaces.', image: '/images/products/pegasus-nc-cobalto.jpg' },
-    { name: 'Pegasus Q19 · Mendini (16)', text: '19×19×8cm — 16 bold smooth-pattern colors with mirror-finish metalized sides for dramatic sparkle.', image: '/images/products/pegasus-mendini-amethista.jpg' },
+    { name: 'Pegasus Q19 & R09 Neutro', text: '19×19×8cm & 19×9×8cm — Winged Wave & Smooth blocks for sleek, near-continuous glass walls.', image: '/images/products/design-line/pegasus-q19-neutro-wave.webp' },
+    { name: 'Pegasus Metalized (Q19 & R09)', text: 'Mirrored metalized outer edge reduces visual gaps across Blue, Nordica, Siena & Neutro.', image: '/images/products/design-line/pegasus-q19-metalized-blue-wave.webp' },
+    { name: 'Pegasus Q19 · New Color (16)', text: '19×19×8cm — 16 vibrant injected colors with wave pattern and metalized edges for bold interior spaces.', image: '/images/products/design-line/pegasus-q19-cobalto.webp' },
+    { name: 'Pegasus Q19 · Mendini (16)', text: '19×19×8cm — 16 bold smooth-pattern colors with mirror-finish metalized sides for dramatic sparkle.', image: '/images/products/design-line/pegasus-mendini-amethista.webp' },
   ] as Product[],
 };
 
@@ -252,10 +252,10 @@ export const doricLine = {
   intro:
     'Inspired by ancient Greek columns, Doric unites classic and modern style in Q19 (19×19×8cm) and Q30 (30×30×8cm) across Metalized, Frosted, and Transparent finishes — compatible with the Q19 Doric Silicone Spacer.',
   products: [
-    { name: 'Doric Q19 Transparent', text: '19×19×8cm (7.5"×7.5"×3") — Crisp vertical or horizontal linear flutes for architectural optical depth.', image: '/images/products/doric-q19-transparent.jpg' },
-    { name: 'Doric Q19 Frosted', text: '19×19×8cm (7.5"×7.5"×3") — Soft diffused satin finish combining privacy with rhythmic fluted geometry.', image: '/images/products/doric-q19-frosted.jpg' },
-    { name: 'Doric Q19 Metalized', text: '19×19×8cm (7.5"×7.5"×3") — Mirrored edge finish with Q19 Doric Silicone Spacer compatibility.', image: '/images/products/doric-q19-metalized.jpg' },
-    { name: 'Doric Q30 (30×30×8cm)', text: '11.75"×11.75"×3" — Large-format Doric module in Metalized, Frosted, and Transparent finishes.', image: '/images/products/doric-q30-transparent.jpg' },
+    { name: 'Doric Q19 Transparent', text: '19×19×8cm (7.5"×7.5"×3") — Crisp vertical or horizontal linear flutes for architectural optical depth.', image: '/images/products/doric/doric-q19-transparent.webp' },
+    { name: 'Doric Q19 Frosted', text: '19×19×8cm (7.5"×7.5"×3") — Soft diffused satin finish combining privacy with rhythmic fluted geometry.', image: '/images/products/doric/doric-q19-frosted.webp' },
+    { name: 'Doric Q19 Metalized', text: '19×19×8cm (7.5"×7.5"×3") — Mirrored edge finish with Q19 Doric Silicone Spacer compatibility.', image: '/images/products/doric/doric-q19-metalized.webp' },
+    { name: 'Doric Q30 (30×30×8cm)', text: '11.75"×11.75"×3" — Large-format Doric module in Metalized, Frosted, and Transparent finishes.', image: '/images/products/doric/doric-q30-transparent.webp' },
   ] as Product[],
 };
 
@@ -265,10 +265,10 @@ export const myMiniGlassLine = {
   intro:
     '6" × 6" × 3" decorative glass blocks in 7 expressive style types (Classic, Very Natural, Sophisticated, Romantic, Futuristic, Daredevil & Vegan) plus Linear End, Curved End & 90° Corner shapes.',
   products: [
-    { name: 'Classic Type (7 Colors)', text: '6"×6"×3" — Blueberry, Mint, Licorice, Cherry, Apricot, Vanilla & Arctic satin blocks + finishing shapes.', image: '/images/products/mini-classic-blueberry.jpg' },
-    { name: 'Very Natural & Sophisticated', text: '6"×6"×3" — Earthy ocean-wave White, Bronze & Green plus frosted jewel-tone Blue, Violet & Ruby.', image: '/images/products/mini-soph-violet.jpg' },
-    { name: 'Romantic & Daredevil Types', text: '6"×6"×3" — Vibrant Pink, Ruby, Red, Yellow, Black & Blue statement blocks for bold interiors.', image: '/images/products/mini-daredevil-yellow.jpg' },
-    { name: 'Futuristic & Vegan Types', text: '6"×6"×3" — Metallic-banded White/Black/Blue and 100% recyclable Green, Yellow & Emerald glass.', image: '/images/products/mini-vegan-emerald.jpg' },
+    { name: 'Classic Type (7 Colors)', text: '6"×6"×3" — Blueberry, Mint, Licorice, Cherry, Apricot, Vanilla & Arctic satin blocks + finishing shapes.', image: '/images/products/myminiglass/myminiglass-classic-blueberry.webp' },
+    { name: 'Very Natural & Sophisticated', text: '6"×6"×3" — Earthy ocean-wave White, Bronze & Green plus frosted jewel-tone Blue, Violet & Ruby.', image: '/images/products/myminiglass/myminiglass-sophisticated-violet.webp' },
+    { name: 'Romantic & Daredevil Types', text: '6"×6"×3" — Vibrant Pink, Ruby, Red, Yellow, Black & Blue statement blocks for bold interiors.', image: '/images/products/myminiglass/myminiglass-daredevil-yellow.webp' },
+    { name: 'Futuristic & Vegan Types', text: '6"×6"×3" — Metallic-banded White/Black/Blue and 100% recyclable Green, Yellow & Emerald glass.', image: '/images/products/myminiglass/myminiglass-vegan-emerald.webp' },
   ] as Product[],
 };
 
@@ -278,10 +278,10 @@ export const paversOrbisLine = {
   intro:
     'High-traffic metric horizontal pavers, circular Orbis units, EU Fire-Resistant Pavers (30F, 60F, 90F), and Historical sidewalk/vault light pavers.',
   products: [
-    { name: 'Horizontal Pavers (17 Sizes)', text: 'Clearview, Sahara 1S/2S, Circles, Dots & Prisma across 11×11×6cm, 14×14×5cm, 19×19×8/10cm & 20×20×2cm.', image: '/images/products/paver-clearview.jpg' },
-    { name: 'Orbis Circular Units (7)', text: 'BG R19/10, BR 19/5 & BR11/6 in Clearview and Sahara 1S/2S for horizontal and vertical design.', image: '/images/products/orbis-clear.jpg' },
-    { name: 'Fire Resistant Pavers (30F/60F/90F)', text: 'BG 1919/8 30F and BG 1919/16 60F & 90F Clearview / Frosted 1S & 2S pavers.', image: '/images/products/paver-fire-rated.jpg' },
-    { name: 'Historical Vault Pavers', text: '9×9×1.9cm, 9×9×2.5cm & 7×7×4.8cm pavers for historic sidewalk and vault light restoration.', image: '/images/products/paver-historical.jpg' },
+    { name: 'Horizontal Pavers (17 Sizes)', text: 'Clearview, Sahara 1S/2S, Circles, Dots & Prisma across 11×11×6cm, 14×14×5cm, 19×19×8/10cm & 20×20×2cm.', image: '/images/products/pavers-orbis/paver-bg-clearview-19x19x8cm.webp' },
+    { name: 'Orbis Circular Units (7)', text: 'BG R19/10, BR 19/5 & BR11/6 in Clearview and Sahara 1S/2S for horizontal and vertical design.', image: '/images/products/pavers-orbis/orbis-bg-r19-10.webp' },
+    { name: 'Fire Resistant Pavers (30F/60F/90F)', text: 'BG 1919/8 30F and BG 1919/16 60F & 90F Clearview / Frosted 1S & 2S pavers.', image: '/images/products/pavers-orbis/bg-1919-16-60f-clearview.webp' },
+    { name: 'Historical Vault Pavers', text: '9×9×1.9cm, 9×9×2.5cm & 7×7×4.8cm pavers for historic sidewalk and vault light restoration.', image: '/images/products/pavers-orbis/historical-paver-9cm-x-9cm-x-2-5cm.webp' },
   ] as Product[],
 };
 
@@ -291,10 +291,10 @@ export const lightWiseLine = {
   intro:
     'Pre-assembled Seves LightWise® Architectural Systems engineered for Miami/Dade & Florida coastal hurricanes, 250 MPH FEMA 361 tornado safe rooms, GSA/DOD blast protection, and UL-752 Security & Detention facilities.',
   products: [
-    { name: 'Hurricane-Resistant Windows', text: 'Miami/Dade NOA 20-1110.06 & Florida FL17313. Up to 100 PSF design pressure in Nubio, Clarity & Endura THICKSET® 90.', image: '/images/products/lw-hurricane-panel.jpg' },
-    { name: 'Tornado-Resistant Windows (250 MPH)', text: 'FEMA 361/320 & ICC 500 tested (+309/-413 psf) steel-framed windows with Laminated VISTABRIK® Solid Glass Block.', image: '/images/products/lw-tornado-panel.jpg' },
-    { name: 'Blast-Resistant Panels', text: 'ASTM F 1642, GSA-TS01-2003 (Level C/D) & DOD UFC 04-010-01 tested panels in THICKSET® 90 with zero glass loss.', image: '/images/products/lw-blast-panel.jpg' },
-    { name: 'Security & Detention Windows', text: 'Steel-framed VISTABRIK® Solid Glass Block (UL-752 Levels 1–6, ASTM F1233-08) for prisons, jails & correctional facilities.', image: '/images/products/lw-security-panel.jpg' },
+    { name: 'Hurricane-Resistant Windows', text: 'Miami/Dade NOA 20-1110.06 & Florida FL17313. Up to 100 PSF design pressure in Nubio, Clarity & Endura THICKSET® 90.', image: '/images/products/lightwise-systems/hurricane-resistant-glass-block-windows.webp' },
+    { name: 'Tornado-Resistant Windows (250 MPH)', text: 'FEMA 361/320 & ICC 500 tested (+309/-413 psf) steel-framed windows with Laminated VISTABRIK® Solid Glass Block.', image: '/images/products/lightwise-systems/tornado-resistant-glass-block-windows.webp' },
+    { name: 'Blast-Resistant Panels', text: 'ASTM F 1642, GSA-TS01-2003 (Level C/D) & DOD UFC 04-010-01 tested panels in THICKSET® 90 with zero glass loss.', image: '/images/products/lightwise-systems/blast-resistant-glass-block-panels.webp' },
+    { name: 'Security & Detention Windows', text: 'Steel-framed VISTABRIK® Solid Glass Block (UL-752 Levels 1–6, ASTM F1233-08) for prisons, jails & correctional facilities.', image: '/images/products/lightwise-systems/security-detention-windows.webp' },
   ] as Product[],
 };
 
@@ -304,10 +304,10 @@ export const preAssembledLine = {
   intro:
     'LightWise® Residential Series — Full 3" thick real glass block pre-assembled in thermally enhanced powder-coated aluminum frames (8 standard two-color options, 79 sizes, 6,000+ combinations, 5 patterns).',
   products: [
-    { name: 'Pre-Assembled Aluminum Frame Window', text: 'Full 3" Thinline® glass block pre-assembled in thermally enhanced powder-coated aluminum with nailing fins.', image: '/images/products/lw-preassembled-window.jpg' },
-    { name: 'Wave · Clearview · Savona Patterns', text: 'Available in 5 patterns (Clearview, Cross Small, Pyramid, Savona & Wave) with anti-fungal silicone joints.', image: '/images/products/basic-savona.jpg' },
-    { name: 'Two-Color Powder Coat Frames', text: '8 standard colors (Brick Red, Almond, Bronze, Tan, Hartford Green, Stone Gray, White, Black) + 190 custom colors.', image: '/images/products/lw-preassembled-window.jpg' },
-    { name: '79 Standard Sizes · 6,000+ Combos', text: 'Weather-sealed on both sides — will not scratch, haze, mold, mildew, or yellow.', image: '/images/products/basic-pyramid.jpg' },
+    { name: 'Pre-Assembled Aluminum Frame Window', text: 'Full 3" Thinline® glass block pre-assembled in thermally enhanced powder-coated aluminum with nailing fins.', image: '/images/products/pre-assembled/lightwise-residential-window-wave.webp' },
+    { name: 'Wave · Clearview · Savona Patterns', text: 'Available in 5 patterns (Clearview, Cross Small, Pyramid, Savona & Wave) with anti-fungal silicone joints.', image: '/images/products/basic-line/basic-line-savona.webp' },
+    { name: 'Two-Color Powder Coat Frames', text: '8 standard colors (Brick Red, Almond, Bronze, Tan, Hartford Green, Stone Gray, White, Black) + 190 custom colors.', image: '/images/products/pre-assembled/lightwise-residential-window-wave.webp' },
+    { name: '79 Standard Sizes · 6,000+ Combos', text: 'Weather-sealed on both sides — will not scratch, haze, mold, mildew, or yellow.', image: '/images/products/basic-line/basic-line-pyramid.webp' },
   ] as Product[],
 };
 
@@ -317,10 +317,10 @@ export const decoblocLine = {
   intro:
     'The original Seves glass block for crafting, holiday decor, illuminated displays, and terrarium plant-holders — available in Wave and Clearview sizes with optional DECOBLOC™ display stands.',
   products: [
-    { name: 'DECOBLOC™ Wave (7½"×7½"×3")', text: 'Traditional Wave pattern offering soft light diffusion for illuminated and decorative displays.', image: '/images/products/decobloc-wave.jpg' },
-    { name: 'DECOBLOC™ Clearview Large', text: '7½" × 7½" × 3" — Complete visibility blank glass canvas for terrariums, lights, and holiday decor.', image: '/images/products/decobloc-clearview-lg.jpg' },
-    { name: 'DECOBLOC™ Clearview Medium', text: '5¾" × 5¾" × 3" — Compact square crafting block for centerpieces, engraving, and paint.', image: '/images/products/decobloc-clearview-md.jpg' },
-    { name: 'DECOBLOC™ Clearview Rectangular', text: '7¾" × 3¾" × 3" — Rectangular crafting block ideal for floral planters and optional display stands.', image: '/images/products/decobloc-clearview-rect.jpg' },
+    { name: 'DECOBLOC™ Wave (7½"×7½"×3")', text: 'Traditional Wave pattern offering soft light diffusion for illuminated and decorative displays.', image: '/images/products/decobloc/decobloc-wave-7-5-x-7-5-x-3.webp' },
+    { name: 'DECOBLOC™ Clearview Large', text: '7½" × 7½" × 3" — Complete visibility blank glass canvas for terrariums, lights, and holiday decor.', image: '/images/products/decobloc/decobloc-clearview-7-5-x-7-5-x-3.webp' },
+    { name: 'DECOBLOC™ Clearview Medium', text: '5¾" × 5¾" × 3" — Compact square crafting block for centerpieces, engraving, and paint.', image: '/images/products/decobloc/decobloc-clearview-5-75-x-5-75-x-3.webp' },
+    { name: 'DECOBLOC™ Clearview Rectangular', text: '7¾" × 3¾" × 3" — Rectangular crafting block ideal for floral planters and optional display stands.', image: '/images/products/decobloc/decobloc-clearview-7-75-x-3-75-x-3.webp' },
   ] as Product[],
 };
 

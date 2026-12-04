@@ -98,86 +98,86 @@ const cache = new Map<string, Built>();
 
 export const REAL_TEXTURE_MAP: Record<string, string> = {
   // Styles / Patterns
-  nubio: '/images/products/prem-nubio-4.jpg',
-  cortina: '/images/products/prem-cortina-4.jpg',
-  'cross-ribbed': '/images/products/prem-cross-ribbed.jpg',
-  arctic: '/images/products/prem-arctic.jpg',
-  clarity: '/images/products/prem-clarity-4.jpg',
-  'light-diffusing': '/images/products/prem-light-diffusing.jpg',
+  nubio: '/images/products/premiere/premiere-nubio.webp',
+  cortina: '/images/products/premiere/premiere-cortina.webp',
+  'cross-ribbed': '/images/products/premiere/premiere-cross-ribbed.webp',
+  arctic: '/images/products/premiere/premiere-arctic.webp',
+  clarity: '/images/products/premiere/premiere-clarity.webp',
+  'light-diffusing': '/images/products/premiere/premiere-light-diffusing.webp',
   regent: '/images/products/prem-regent.jpg',
-  tartan: '/images/products/prem-tartan.jpg',
-  icescapes: '/images/products/prem-icescapes.jpg',
-  'cross-large': '/images/products/prem-cross-large.jpg',
-  argus: '/images/products/prem-argus.jpg',
-  'thickset-nubio': '/images/products/hp-thickset-nubio.jpg',
-  'thickset-clarity': '/images/products/hp-thickset-clarity.jpg',
-  'thickset-spray': '/images/products/hp-thickset-spray.jpg',
-  'thickset-endura': '/images/products/hp-thickset-endura.jpg',
-  'vistabrik-clear': '/images/products/hp-vistabrik-8x8.jpg',
-  'vistabrik-stippled': '/images/products/hp-vistabrik-stippled.jpg',
-  'vetropieno-neutro': '/images/products/brick-vetropieno-americano-rettangolare.jpg',
-  'vetropieno-blue': '/images/products/brick-vetropieno-rettangolare.jpg',
-  'vetropieno-nordica': '/images/products/brick-vetropieno-rettangolare.jpg',
-  'vetropieno-siena': '/images/products/brick-vetropieno-rettangolare.jpg',
-  'basic-wave': '/images/products/basic-wave.jpg',
-  'basic-clearview': '/images/products/basic-clearview.jpg',
-  'basic-arctic': '/images/products/basic-arctic.jpg',
-  'basic-soft-blue': '/images/products/basic-soft-blue.jpg',
-  'basic-soft-azure': '/images/products/basic-soft-azure.jpg',
-  'basic-soft-green': '/images/products/basic-soft-green.jpg',
-  'basic-soft-turquoise': '/images/products/basic-soft-turquoise.jpg',
-  'basic-soft-brown': '/images/products/basic-soft-brown.jpg',
-  'basic-soft-pink': '/images/products/basic-soft-pink.jpg',
-  'basic-brilly-red': '/images/products/basic-brilly-red.jpg',
-  'basic-brilly-yellow': '/images/products/basic-brilly-yellow.jpg',
-  'basic-brilly-violet': '/images/products/basic-brilly-violet.jpg',
-  'pegasus-neutro-wave': '/images/products/pegasus-neutro-wave.jpg',
-  'pegasus-neutro-smooth': '/images/products/pegasus-neutro-smooth.jpg',
-  'pegasus-siena': '/images/products/pegasus-siena-wave.jpg',
-  'pegasus-nordica': '/images/products/pegasus-nordica-wave.jpg',
-  'pegasus-blue': '/images/products/pegasus-blue-wave.jpg',
-  'doric-transparent': '/images/products/doric-q19-transparent.jpg',
-  'doric-frosted': '/images/products/doric-q19-frosted.jpg',
-  'doric-metalized': '/images/products/doric-q19-metalized.jpg',
-  'mini-blueberry': '/images/products/mini-classic-blueberry.jpg',
-  'mini-mint': '/images/products/mini-classic-mint.jpg',
-  'mini-licorice': '/images/products/mini-classic-licorice.jpg',
-  'mini-cherry': '/images/products/mini-classic-cherry.jpg',
-  'mini-apricot': '/images/products/mini-classic-apricot.jpg',
-  'mini-vanilla': '/images/products/mini-classic-vanilla.jpg',
-  'mini-arctic': '/images/products/mini-classic-arctic.jpg',
-  'paver-clearview': '/images/products/paver-clearview.jpg',
-  'paver-circles': '/images/products/paver-circles.jpg',
-  'orbis-clear': '/images/products/orbis-clear.jpg',
-  'decobloc-wave': '/images/products/decobloc-wave.jpg',
-  'decobloc-clearview': '/images/products/decobloc-clearview-lg.jpg',
-  alpha: '/images/products/thin-alpha.jpg',
-  diamond: '/images/products/thin-diamond.jpg',
-  'diamond-cut': '/images/products/thin-diamond.jpg',
-  ice: '/images/products/thin-ice.jpg',
-  'ice-frosted': '/images/products/thin-ice.jpg',
-  aktis: '/images/products/thin-aktis.png',
-  bronze: '/images/products/thin-bronze.jpg',
-  'bronze-diamond': '/images/products/thin-bronze.jpg',
-  'wave-clear': '/images/products/prem-nubio-4.jpg',
-  wave: '/images/products/prem-nubio-4.jpg',
-  'cobalt-wave': '/images/products/prem-nubio-4.jpg',
-  'emerald-wave': '/images/products/prem-nubio-4.jpg',
-  reeded: '/images/products/prem-cross-ribbed.jpg',
-  frosted: '/images/products/prem-arctic.jpg',
-  circle: '/images/products/thin-alpha.jpg',
-  prism: '/images/products/thin-aktis.png',
+  tartan: '/images/products/premiere/premiere-tartan.webp',
+  icescapes: '/images/products/premiere/premiere-icescapes.webp',
+  'cross-large': '/images/products/premiere/premiere-cross-large.webp',
+  argus: '/images/products/premiere/premiere-argus.webp',
+  'thickset-nubio': '/images/products/high-performance/nubio-thickset-60.webp',
+  'thickset-clarity': '/images/products/high-performance/clarity-thickset-60.webp',
+  'thickset-spray': '/images/products/high-performance/spray-thickset-60.webp',
+  'thickset-endura': '/images/products/high-performance/endura-thickset-90.webp',
+  'vistabrik-clear': '/images/products/high-performance/vistabrik-8-x-8-x-3.webp',
+  'vistabrik-stippled': '/images/products/high-performance/vistabrik-8-x-8-x-3-stippled.webp',
+  'vetropieno-neutro': '/images/products/solid-glass-brick/vetropieno-americano-rettangolare-clear.webp',
+  'vetropieno-blue': '/images/products/solid-glass-brick/vetropieno-rettangolare-neutro.webp',
+  'vetropieno-nordica': '/images/products/solid-glass-brick/vetropieno-rettangolare-neutro.webp',
+  'vetropieno-siena': '/images/products/solid-glass-brick/vetropieno-rettangolare-neutro.webp',
+  'basic-wave': '/images/products/basic-line/basic-line-wave.webp',
+  'basic-clearview': '/images/products/basic-line/basic-line-clearview.webp',
+  'basic-arctic': '/images/products/basic-line/basic-line-arctic.webp',
+  'basic-soft-blue': '/images/products/basic-line/basic-line-soft-shades-blue.webp',
+  'basic-soft-azure': '/images/products/basic-line/basic-line-soft-shades-azure.webp',
+  'basic-soft-green': '/images/products/basic-line/basic-line-soft-shades-green.webp',
+  'basic-soft-turquoise': '/images/products/basic-line/basic-line-soft-shades-turquoise.webp',
+  'basic-soft-brown': '/images/products/basic-line/basic-line-soft-shades-brown.webp',
+  'basic-soft-pink': '/images/products/basic-line/basic-line-soft-shades-pink.webp',
+  'basic-brilly-red': '/images/products/basic-line/basic-line-brilly-red.webp',
+  'basic-brilly-yellow': '/images/products/basic-line/basic-line-brilly-yellow.webp',
+  'basic-brilly-violet': '/images/products/basic-line/basic-line-brilly-violet.webp',
+  'pegasus-neutro-wave': '/images/products/design-line/pegasus-q19-neutro-wave.webp',
+  'pegasus-neutro-smooth': '/images/products/design-line/pegasus-q19-neutro-smooth.webp',
+  'pegasus-siena': '/images/products/design-line/pegasus-q19-siena-wave.webp',
+  'pegasus-nordica': '/images/products/design-line/pegasus-q19-nordica-wave.webp',
+  'pegasus-blue': '/images/products/design-line/pegasus-q19-blue-wave.webp',
+  'doric-transparent': '/images/products/doric/doric-q19-transparent.webp',
+  'doric-frosted': '/images/products/doric/doric-q19-frosted.webp',
+  'doric-metalized': '/images/products/doric/doric-q19-metalized.webp',
+  'mini-blueberry': '/images/products/myminiglass/myminiglass-classic-blueberry.webp',
+  'mini-mint': '/images/products/myminiglass/myminiglass-classic-mint.webp',
+  'mini-licorice': '/images/products/myminiglass/myminiglass-classic-licorice.webp',
+  'mini-cherry': '/images/products/myminiglass/myminiglass-classic-cherry.webp',
+  'mini-apricot': '/images/products/myminiglass/myminiglass-classic-apricot.webp',
+  'mini-vanilla': '/images/products/myminiglass/myminiglass-classic-vanilla.webp',
+  'mini-arctic': '/images/products/myminiglass/myminiglass-classic-arctic.webp',
+  'paver-clearview': '/images/products/pavers-orbis/paver-bg-clearview-19x19x8cm.webp',
+  'paver-circles': '/images/products/pavers-orbis/paver-bg-circles-19x19x8cm.webp',
+  'orbis-clear': '/images/products/pavers-orbis/orbis-bg-r19-10.webp',
+  'decobloc-wave': '/images/products/decobloc/decobloc-wave-7-5-x-7-5-x-3.webp',
+  'decobloc-clearview': '/images/products/decobloc/decobloc-clearview-7-5-x-7-5-x-3.webp',
+  alpha: '/images/products/thinline/thinline-alpha.webp',
+  diamond: '/images/products/thinline/thinline-diamond-dm.webp',
+  'diamond-cut': '/images/products/thinline/thinline-diamond-dm.webp',
+  ice: '/images/products/thinline/thinline-ice.webp',
+  'ice-frosted': '/images/products/thinline/thinline-ice.webp',
+  aktis: '/images/products/thinline/thinline-aktis.webp',
+  bronze: '/images/products/thinline/thinline-nubio-bronze.webp',
+  'bronze-diamond': '/images/products/thinline/thinline-nubio-bronze.webp',
+  'wave-clear': '/images/products/premiere/premiere-nubio.webp',
+  wave: '/images/products/premiere/premiere-nubio.webp',
+  'cobalt-wave': '/images/products/premiere/premiere-nubio.webp',
+  'emerald-wave': '/images/products/premiere/premiere-nubio.webp',
+  reeded: '/images/products/premiere/premiere-cross-ribbed.webp',
+  frosted: '/images/products/premiere/premiere-arctic.webp',
+  circle: '/images/products/thinline/thinline-alpha.webp',
+  prism: '/images/products/thinline/thinline-aktis.webp',
   // Shapes
-  'end-block': '/images/products/shape-end-block.jpg',
-  'shape-endblock': '/images/products/shape-end-block.jpg',
-  'double-end': '/images/products/shape-double-end.jpg',
-  'shape-double-end': '/images/products/shape-double-end.jpg',
-  allbend: '/images/products/shape-allbend-22-5.jpg',
-  'shape-allbend': '/images/products/shape-allbend-22-5.jpg',
-  tridron: '/images/products/shape-tridron-45.jpg',
-  'shape-tridron': '/images/products/shape-tridron-45.jpg',
-  'corner-90': '/images/products/shape-corner-90.jpg',
-  'shape-corner': '/images/products/shape-corner-90.jpg',
+  'end-block': '/images/products/premiere/premiere-endblock.webp',
+  'shape-endblock': '/images/products/premiere/premiere-endblock.webp',
+  'double-end': '/images/products/premiere/premiere-double-end.webp',
+  'shape-double-end': '/images/products/premiere/premiere-double-end.webp',
+  allbend: '/images/products/premiere/premiere-allbend.webp',
+  'shape-allbend': '/images/products/premiere/premiere-allbend.webp',
+  tridron: '/images/products/premiere/premiere-tridron.webp',
+  'shape-tridron': '/images/products/premiere/premiere-tridron.webp',
+  'corner-90': '/images/products/premiere/premiere-90-radius-corner.webp',
+  'shape-corner': '/images/products/premiere/premiere-90-radius-corner.webp',
 };
 
 /**
@@ -194,78 +194,78 @@ export function getRealTextureUrl(styleId: string, sizeId?: string): string {
   // Diamond
   if (s.includes('diamond')) {
     if (s.includes('bronze')) {
-      if (is4x8) return '/images/products/thin-bronze-4x8.jpg';
-      if (is6x8) return '/images/products/thin-bronze-6x8.jpg';
-      if (is6x6) return '/images/products/thin-bronze-6x6.jpg';
-      return '/images/products/thin-bronze.jpg';
+      if (is4x8) return '/images/products/thinline/thinline-nubio-bronze.webp';
+      if (is6x8) return '/images/products/thinline/thinline-nubio-bronze.webp';
+      if (is6x6) return '/images/products/thinline/thinline-nubio-bronze.webp';
+      return '/images/products/thinline/thinline-nubio-bronze.webp';
     }
-    if (is4x8) return '/images/products/thin-diamond-4x8.jpg';
-    if (is6x8) return '/images/products/thin-diamond-6x8.jpg';
-    if (is6x6) return '/images/products/thin-diamond-6x6.jpg';
-    return '/images/products/thin-diamond.jpg';
+    if (is4x8) return '/images/products/thinline/thinline-diamond-dm.webp';
+    if (is6x8) return '/images/products/thinline/thinline-diamond-dm.webp';
+    if (is6x6) return '/images/products/thinline/thinline-diamond-dm.webp';
+    return '/images/products/thinline/thinline-diamond-dm.webp';
   }
 
   // Bronze
   if (s.includes('bronze')) {
-    if (is4x8) return '/images/products/thin-bronze-4x8.jpg';
-    if (is6x8) return '/images/products/thin-bronze-6x8.jpg';
-    if (is6x6) return '/images/products/thin-bronze-6x6.jpg';
-    return '/images/products/thin-bronze.jpg';
+    if (is4x8) return '/images/products/thinline/thinline-nubio-bronze.webp';
+    if (is6x8) return '/images/products/thinline/thinline-nubio-bronze.webp';
+    if (is6x6) return '/images/products/thinline/thinline-nubio-bronze.webp';
+    return '/images/products/thinline/thinline-nubio-bronze.webp';
   }
 
   // Ice / Frosted
   if (s.includes('ice') || s === 'ice-frosted') {
-    if (is4x8) return '/images/products/thin-ice-4x8.jpg';
-    if (is6x8) return '/images/products/thin-ice-6x8.jpg';
-    if (is6x6) return '/images/products/thin-ice-6x6.jpg';
-    return '/images/products/thin-ice.jpg';
+    if (is4x8) return '/images/products/thinline/thinline-ice.webp';
+    if (is6x8) return '/images/products/thinline/thinline-ice.webp';
+    if (is6x6) return '/images/products/thinline/thinline-ice.webp';
+    return '/images/products/thinline/thinline-ice.webp';
   }
 
   // Cortina
   if (s.includes('cortina')) {
-    if (is4x8) return '/images/products/prem-cortina-4-4x8.jpg';
-    if (is6x8) return '/images/products/prem-cortina-4-6x8.jpg';
-    if (is6x6) return '/images/products/prem-cortina-4-6x6.jpg';
-    return '/images/products/prem-cortina-4.jpg';
+    if (is4x8) return '/images/products/premiere/premiere-cortina.webp';
+    if (is6x8) return '/images/products/premiere/premiere-cortina.webp';
+    if (is6x6) return '/images/products/premiere/premiere-cortina.webp';
+    return '/images/products/premiere/premiere-cortina.webp';
   }
 
   // Clarity
   if (s.includes('clarity')) {
-    if (is4x8) return '/images/products/prem-clarity-4-4x8.jpg';
-    if (is6x8) return '/images/products/prem-clarity-4-6x8.jpg';
-    if (is6x6) return '/images/products/prem-clarity-4-6x6.jpg';
-    return '/images/products/prem-clarity-4.jpg';
+    if (is4x8) return '/images/products/premiere/premiere-clarity.webp';
+    if (is6x8) return '/images/products/premiere/premiere-clarity.webp';
+    if (is6x6) return '/images/products/premiere/premiere-clarity.webp';
+    return '/images/products/premiere/premiere-clarity.webp';
   }
 
   // Aktis / Prism
   if (s.includes('aktis') || s === 'prism') {
-    if (is4x8) return '/images/products/thin-aktis-4x8.jpg';
-    if (is6x8) return '/images/products/thin-aktis-6x8.jpg';
-    if (is6x6) return '/images/products/thin-aktis-6x6.jpg';
-    return '/images/products/thin-aktis.png';
+    if (is4x8) return '/images/products/thinline/thinline-aktis.webp';
+    if (is6x8) return '/images/products/thinline/thinline-aktis.webp';
+    if (is6x6) return '/images/products/thinline/thinline-aktis.webp';
+    return '/images/products/thinline/thinline-aktis.webp';
   }
 
   // Nubio / Wave
   if (s.includes('nubio') || s.includes('wave')) {
-    if (is4x8) return '/images/products/prem-nubio-4-4x8.jpg';
-    if (is6x8) return '/images/products/prem-nubio-4-6x8.jpg';
-    if (is6x6) return '/images/products/prem-nubio-4-6x6.jpg';
-    return '/images/products/prem-nubio-4.jpg';
+    if (is4x8) return '/images/products/premiere/premiere-nubio.webp';
+    if (is6x8) return '/images/products/premiere/premiere-nubio.webp';
+    if (is6x6) return '/images/products/premiere/premiere-nubio.webp';
+    return '/images/products/premiere/premiere-nubio.webp';
   }
 
   // Other standard patterns
-  if (s.includes('alpha') || s === 'circle') return '/images/products/thin-alpha.jpg';
-  if (s.includes('cross-ribbed') || s === 'reeded') return '/images/products/prem-cross-ribbed.jpg';
-  if (s.includes('arctic') || s === 'frosted') return '/images/products/prem-arctic.jpg';
-  if (s.includes('light-diffusing')) return '/images/products/prem-light-diffusing.jpg';
+  if (s.includes('alpha') || s === 'circle') return '/images/products/thinline/thinline-alpha.webp';
+  if (s.includes('cross-ribbed') || s === 'reeded') return '/images/products/premiere/premiere-cross-ribbed.webp';
+  if (s.includes('arctic') || s === 'frosted') return '/images/products/premiere/premiere-arctic.webp';
+  if (s.includes('light-diffusing')) return '/images/products/premiere/premiere-light-diffusing.webp';
   if (s.includes('regent')) return '/images/products/prem-regent.jpg';
 
   // Shapes
-  if (s.includes('end-block') || s === 'shape-endblock') return '/images/products/shape-end-block.jpg';
-  if (s.includes('double-end') || s === 'shape-double-end') return '/images/products/shape-double-end.jpg';
-  if (s.includes('allbend') || s === 'shape-allbend') return '/images/products/shape-allbend-22-5.jpg';
-  if (s.includes('tridron') || s === 'shape-tridron') return '/images/products/shape-tridron-45.jpg';
-  if (s.includes('corner-90') || s === 'shape-corner') return '/images/products/shape-corner-90.jpg';
+  if (s.includes('end-block') || s === 'shape-endblock') return '/images/products/premiere/premiere-endblock.webp';
+  if (s.includes('double-end') || s === 'shape-double-end') return '/images/products/premiere/premiere-double-end.webp';
+  if (s.includes('allbend') || s === 'shape-allbend') return '/images/products/premiere/premiere-allbend.webp';
+  if (s.includes('tridron') || s === 'shape-tridron') return '/images/products/premiere/premiere-tridron.webp';
+  if (s.includes('corner-90') || s === 'shape-corner') return '/images/products/premiere/premiere-90-radius-corner.webp';
 
   return REAL_TEXTURE_MAP[styleId] || '';
 }

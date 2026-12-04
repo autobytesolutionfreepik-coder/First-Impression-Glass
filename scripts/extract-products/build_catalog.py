@@ -406,8 +406,9 @@ P70 = [
     ('Solar Wall Tubes', (222, 623, 390, 740), 'Solar Wall Tubes are perfect for commercial buildings with multi-width walls where daylighting, light transmission and overall well-being of occupants is important. Available in 8” and 16” modules in varying depths.'),
     ('Horizontal Precast Concrete Panels', (411, 627, 579, 736), 'Horizontal concrete & glass paver panels allow light to be shared between levels of a building. Light travels down through the floor by day to lighten the space below and glows from underfoot by night.'),
 ]
+P70_XREF = {'Commercial Glass Block Panels': 21866, 'Solar Wall Tubes': 4596, 'Horizontal Precast Concrete Panels': 4597}  # photo, not the tinted box behind it
 for name, rect, desc in P70:
-    add('lightwise-systems', name, rect=rect, page=70, group='LightWise® Architectural Systems', description=desc)
+    add('lightwise-systems', name, rect=rect, page=70, xref=P70_XREF[name], group='LightWise® Architectural Systems', description=desc)
 
 # ============================================================== 11. PRE-ASSEMBLED WINDOWS
 grid(83, 'pre-assembled', (0, 630, 320, 720), 'Block Patterns', name_fn=lambda c: (f'LightWise® Residential Window – {c[0]}', dict(pattern=c[0])),
