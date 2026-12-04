@@ -4,3 +4,8 @@ out
 .env*.local
 next-env.d.ts
 *.tsbuildinfo
+
+# extraction pipeline weights / output
+scripts/extract-products/*.pth
+scripts/extract-products/models/
+scripts/extract-products/out/

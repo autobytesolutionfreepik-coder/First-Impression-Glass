@@ -8,7 +8,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Seves Glass Block Imperial Line | First Impression Glass',
     description: 'Explore 3" Thinline & 4" Premiere series, shapes, fire-rated blocks & 3D Visualizer.',
-    images: ['/images/seves-imperial-patterns-chart.jpg'],
+    images: ['/images/products/thinline/thinline-nubio.webp'],
   },
 };
 

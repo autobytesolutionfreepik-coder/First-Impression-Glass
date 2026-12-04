@@ -15,6 +15,8 @@ export type WallHandle = { snapshot: () => string | null; setView: (v: WallView)
 type Props = {
   style: BlockStyle;
   size: BlockSize;
+  /** front-face photo of the real block; when set every block on the wall uses it */
+  photo?: string;
   cols: number;
   rows: number;
   frame: 'vinyl' | 'mortar';
@@ -30,7 +32,7 @@ function useScale(cols: number, rows: number, size: BlockSize) {
 }
 
 /* ---------------- blocks (single InstancedMesh) ---------------- */
-function Blocks({ style, size, cols, rows }: Pick<Props, 'style' | 'size' | 'cols' | 'rows'>) {
+function Blocks({ style, size, cols, rows, photo }: Pick<Props, 'style' | 'size' | 'cols' | 'rows' | 'photo'>) {
   const mesh = useRef<THREE.InstancedMesh>(null);
   const count = cols * rows;
   const start = useRef(0);
@@ -44,7 +46,7 @@ function Blocks({ style, size, cols, rows }: Pick<Props, 'style' | 'size' | 'col
   useEffect(() => () => geometry.dispose(), [geometry]);
 
   const material = useMemo(() => {
-    const realUrl = getRealTextureUrl(style.id, size.id);
+    const realUrl = photo ?? getRealTextureUrl(style.id, size.id);
     const tex = getGlassTextures(style, size.w / size.h);
 
     if (realUrl) {
@@ -53,7 +55,7 @@ function Blocks({ style, size, cols, rows }: Pick<Props, 'style' | 'size' | 'col
       realTexture.colorSpace = THREE.SRGBColorSpace;
       realTexture.anisotropy = 8;
 
-      const isBronze = style.id.includes('bronze');
+      const isBronze = !photo && style.id.includes('bronze');
       const m = new THREE.MeshPhysicalMaterial({
         color: isBronze ? new THREE.Color('#e0b585') : new THREE.Color('#ffffff'),
         map: realTexture,
@@ -92,14 +94,14 @@ function Blocks({ style, size, cols, rows }: Pick<Props, 'style' | 'size' | 'col
       specularIntensity: 1,
     });
     return m;
-  }, [style, size]);
+  }, [style, size, photo]);
   useEffect(() => () => material.dispose(), [material]);
 
   // restart build-in animation whenever the layout changes
   useLayoutEffect(() => {
     start.current = performance.now();
     done.current = false;
-  }, [cols, rows, size, style]);
+  }, [cols, rows, size, style, photo]);
 
   const reduce = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
 
@@ -236,7 +238,7 @@ function Sway({ children, enabled }: { children: React.ReactNode; enabled: boole
 }
 
 const GlassWall3D = forwardRef<WallHandle, Props>(function GlassWall3D(props, ref) {
-  const { style, size, cols, rows, frame, mood, autoRotate } = props;
+  const { style, size, photo, cols, rows, frame, mood, autoRotate } = props;
   const { s, h } = useScale(cols, rows, size);
   return (
     <Canvas
@@ -256,7 +258,7 @@ const GlassWall3D = forwardRef<WallHandle, Props>(function GlassWall3D(props, re
 
       <Sway enabled={!autoRotate}>
         <group scale={s}>
-          <Blocks style={style} size={size} cols={cols} rows={rows} />
+          <Blocks style={style} size={size} cols={cols} rows={rows} photo={photo} />
           <Joints size={size} cols={cols} rows={rows} frame={frame} />
         </group>
       </Sway>

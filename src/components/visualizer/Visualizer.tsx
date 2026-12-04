@@ -1,6 +1,8 @@
 'use client';
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react';
 import dynamic from 'next/dynamic';
+import Image from 'next/image';
+import Link from 'next/link';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import ButtonBase from '@mui/material/ButtonBase';
@@ -23,15 +25,15 @@ import WbSunnyOutlined from '@mui/icons-material/WbSunnyOutlined';
 import NightsStayOutlined from '@mui/icons-material/NightsStayOutlined';
 import RemoveRounded from '@mui/icons-material/RemoveRounded';
 import AddRounded from '@mui/icons-material/AddRounded';
+import ArrowForwardRounded from '@mui/icons-material/ArrowForwardRounded';
 import { Section } from '@/components/ui/Section';
 import { SectionTitle, SubCopy } from '@/components/ui/Typo';
 import LeadForm from '@/components/ui/LeadForm';
-import {
-  blockSizes, blockStyles, categories, computeGrid, defaultDimensions, dimensionLimits, type BlockStyle,
-} from '@/data/visualizer';
+import { computeGrid, defaultDimensions, dimensionLimits, type BlockSize, type BlockStyle } from '@/data/visualizer';
+import { categories as allCategories, categoryById, productHref, products, type CategoryId, type Product } from '@/data/products';
 import { colors, fluid, fonts, shadows } from '@/theme/tokens';
-import { gsap, useGSAP } from '@/lib/gsap';
-import { renderSwatch } from './textures';
+import { gsap, scrollToHash, useGSAP } from '@/lib/gsap';
+import { onSplashDone } from '@/lib/splash';
 import type { WallHandle, WallView } from './GlassWall3D';
 
 const GlassWall3D = dynamic(() => import('./GlassWall3D'), {
@@ -41,15 +43,29 @@ const GlassWall3D = dynamic(() => import('./GlassWall3D'), {
 
 const headingSx = { fontFamily: fonts.body, fontWeight: 500, fontSize: fluid(18, 24), lineHeight: 1.5, color: '#000', textTransform: 'uppercase' } as const;
 
-/** rule-based "AI" advice from the current selection */
-function smartTip(style: BlockStyle, cols: number, rows: number) {
-  const area = (cols * rows) / 100;
+/** Old visualizer category ids (links already shared) → product categories */
+const LEGACY_CATEGORY: Record<string, CategoryId> = {
+  seves: 'thinline', 'glass-block': 'basic-line', systems: 'premiere', structural: 'pavers-orbis', energy: 'thinline',
+  fire: 'high-performance', hurricane: 'lightwise-systems', panels: 'pre-assembled', accessories: 'pre-assembled',
+  'imperial-thinline-3': 'thinline', 'imperial-premiere-4': 'premiere', 'imperial-fire-rated': 'high-performance',
+};
+
+/** Product → the procedural style object the 3D wall understands (used for lighting/frost + the advice line). */
+function toStyle(p: Product): BlockStyle {
+  const s = p.viz.style;
+  return { id: p.slug, name: p.name, pattern: s.pattern, tint: s.tint, frost: s.frost, privacy: s.privacy, light: s.light };
+}
+
+/** rule-based advice from the current selection */
+function smartTip(p: Product, cols: number, rows: number) {
+  const s = p.viz.style;
   const use =
-    style.privacy === 'Maximum' ? 'bathrooms, showers and street-facing windows'
-      : style.privacy === 'High' ? 'bedrooms, partitions and stairwells'
-        : style.privacy === 'Medium' ? 'kitchens, basements and accent walls'
+    s.privacy === 'Maximum' ? 'bathrooms, showers and street-facing windows'
+      : s.privacy === 'High' ? 'bedrooms, partitions and stairwells'
+        : s.privacy === 'Medium' ? 'kitchens, basements and accent walls'
           : 'sunrooms, passive-solar walls and spaces where view matters';
-  return `${style.name} lets ~${style.light}% of daylight through with ${style.privacy.toLowerCase()} privacy — ideal for ${use}.${area > 3 ? ' For a wall this size we recommend reinforcement every 2 courses.' : ''}`;
+  const extra = p.interiorOnly ? ' Recommended for interior use.' : p.fireRating ? ` Fire rating: ${p.fireRating}.` : '';
+  return `${p.name} lets roughly ${s.light}% of daylight through with ${s.privacy.toLowerCase()} privacy — great for ${use}.${extra}${cols * rows > 300 ? ' For a wall this size we recommend panel reinforcement every 2 courses.' : ''}`;
 }
 
 function clampDim(v: number) {
@@ -88,55 +104,73 @@ function DimInput({ label, value, onChange }: { label: string; value: string; on
   );
 }
 
-export default function Visualizer() {
+type Props = {
+  /** limit the category buttons (e.g. the Imperial Line page shows only Thinline + Premiere) */
+  only?: CategoryId[];
+  /** section id / anchor */
+  id?: string;
+};
+
+/**
+ * "Design Your Perfect Glass Block Layout" — every real glass block from the catalog.
+ * Category button → its blocks (real photos) → size → width/height → 3D wall built from that block.
+ */
+export default function Visualizer({ only, id = 'visualizer' }: Props) {
+  const cats = useMemo(() => (only ? allCategories.filter((c) => only.includes(c.id)) : allCategories), [only]);
   const root = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
   const wall = useRef<WallHandle>(null);
-  const [catId, setCatId] = useState(categories[0].id);
-  const category = categories.find((c) => c.id === catId)!;
-  const [styleId, setStyleId] = useState(category.defaultStyle);
-  const [sizeId, setSizeId] = useState(category.defaultSize);
+
+  const [catId, setCatId] = useState<CategoryId>(cats[0].id);
+  const catProducts = useMemo(() => products.filter((p) => p.category === catId), [catId]);
+  const [slug, setSlug] = useState<string>(catProducts[0].slug);
+  const [group, setGroup] = useState<string>('All');
+  const [sizeIdx, setSizeIdx] = useState(0);
   const [width, setWidth] = useState(String(defaultDimensions.width));
   const [height, setHeight] = useState(String(defaultDimensions.height));
   const [view, setView] = useState<WallView>('front');
   const [autoRotate, setAutoRotate] = useState(false);
   const [mood, setMood] = useState<'day' | 'evening'>('day');
-
-  useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const cParam = params.get('category');
-    const sParam = params.get('style');
-    const szParam = params.get('size');
-    if (cParam) {
-      const foundCat = categories.find((c) => c.id === cParam);
-      if (foundCat) {
-        setCatId(foundCat.id);
-        setStyleId(sParam && foundCat.styles.includes(sParam) ? sParam : foundCat.defaultStyle);
-        setSizeId(szParam && foundCat.sizes.includes(szParam) ? szParam : foundCat.defaultSize);
-        return;
-      }
-    }
-    if (sParam && blockStyles[sParam]) setStyleId(sParam);
-    if (szParam && blockSizes[szParam]) setSizeId(szParam);
-  }, []);
-  const [swatches, setSwatches] = useState<Record<string, string>>({});
   const [open, setOpen] = useState(false);
   const [inView, setInView] = useState(false);
 
-  const style = blockStyles[styleId];
-  const size = blockSizes[sizeId];
+  const product = catProducts.find((p) => p.slug === slug) ?? catProducts[0];
+  const category = categoryById[catId];
+  const groups = useMemo(() => [...new Set(catProducts.map((p) => p.group))], [catProducts]);
+  const shown = group === 'All' ? catProducts : catProducts.filter((p) => p.group === group);
+  const vizSize = product.viz.sizes[Math.min(sizeIdx, product.viz.sizes.length - 1)];
+  const size: BlockSize = useMemo(() => ({ id: `${product.slug}-${vizSize.id}`, label: vizSize.label, w: vizSize.w, h: vizSize.h, depth: vizSize.depth }), [product.slug, vizSize]);
+  const style = useMemo(() => toStyle(product), [product]);
+
   const dW = useDeferredValue(clampDim(Number(width) || 0));
   const dH = useDeferredValue(clampDim(Number(height) || 0));
   const grid = useMemo(() => computeGrid(dW, dH, size), [dW, dH, size]);
 
-  // thumbnails are rendered once on the client
+  // deep link: /?product=<slug>#visualizer  (legacy: ?category=&style=&size=)
   useEffect(() => {
-    const id = requestAnimationFrame(() => {
-      const out: Record<string, string> = {};
-      Object.values(blockStyles).forEach((s) => (out[s.id] = renderSwatch(s, 200)));
-      setSwatches(out);
-    });
-    return () => cancelAnimationFrame(id);
-  }, []);
+    const params = new URLSearchParams(window.location.search);
+    const pSlug = params.get('product');
+    const fromSlug = pSlug ? products.find((p) => p.slug === pSlug && cats.some((c) => c.id === p.category)) : undefined;
+    // the splash screen resets scroll on the home page, so jump to the visualizer once it is gone
+    const off = window.location.hash === `#${id}` ? onSplashDone(() => setTimeout(() => scrollToHash(`#${id}`), 150)) : undefined;
+    if (fromSlug) {
+      setCatId(fromSlug.category);
+      setSlug(fromSlug.slug);
+      setSizeIdx(0);
+      requestAnimationFrame(() => {
+        const el = listRef.current?.querySelector<HTMLElement>(`[data-slug="${fromSlug.slug}"]`);
+        if (el && listRef.current) listRef.current.scrollTop = el.offsetTop - listRef.current.offsetTop - 8;
+      });
+      return off;
+    }
+    const c = params.get('category');
+    const mapped = (c && (cats.find((x) => x.id === c)?.id ?? LEGACY_CATEGORY[c])) || null;
+    if (mapped && cats.some((x) => x.id === mapped)) {
+      setCatId(mapped);
+      setSlug(products.find((p) => p.category === mapped)!.slug);
+    }
+    return off;
+  }, [cats, id]);
 
   // mount the WebGL canvas only when the section approaches the viewport
   useEffect(() => {
@@ -148,19 +182,30 @@ export default function Visualizer() {
   }, []);
 
   const { contextSafe } = useGSAP({ scope: root });
-
-  const selectCategory = contextSafe((id: string) => {
-    if (id === catId) return;
-    const next = categories.find((c) => c.id === id)!;
-    setCatId(id);
-    setStyleId(next.defaultStyle);
-    setSizeId(next.defaultSize);
+  const animateList = contextSafe(() => {
     requestAnimationFrame(() => {
-      gsap.fromTo('.viz-style', { y: 24, autoAlpha: 0, scale: 0.96 }, { y: 0, autoAlpha: 1, scale: 1, duration: 0.6, stagger: 0.05, ease: 'power3.out' });
-      gsap.fromTo('.viz-size', { y: 12, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.04, ease: 'power3.out' });
-      gsap.fromTo('.viz-desc', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.5 });
+      const mm = gsap.matchMedia();
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        gsap.fromTo('.viz-style', { y: 18, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, stagger: 0.02, ease: 'power3.out' });
+        gsap.fromTo('.viz-desc', { autoAlpha: 0, y: 8 }, { autoAlpha: 1, y: 0, duration: 0.5 });
+      });
     });
   });
+
+  const selectCategory = (cid: CategoryId) => {
+    if (cid === catId) return;
+    setCatId(cid);
+    setSlug(products.find((p) => p.category === cid)!.slug);
+    setGroup('All');
+    setSizeIdx(0);
+    listRef.current?.scrollTo({ top: 0 });
+    animateList();
+  };
+
+  const selectProduct = (p: Product) => {
+    setSlug(p.slug);
+    setSizeIdx(0);
+  };
 
   const changeView = (v: WallView) => {
     setView(v);
@@ -173,76 +218,80 @@ export default function Visualizer() {
     if (!url) return;
     const a = document.createElement('a');
     a.href = url;
-    a.download = `glass-block-${style.id}-${grid.cols}x${grid.rows}.png`;
+    a.download = `glass-block-${product.slug}-${grid.cols}x${grid.rows}.png`;
     a.click();
   };
 
-  const summary = `${category.label} · ${style.name} · ${size.label} blocks · ${grid.cols}×${grid.rows} (${grid.total} blocks) · ${grid.actualW}" × ${grid.actualH}" · ${category.frame === 'vinyl' ? 'Vinyl frame' : 'Mortar joints'}`;
+  const summary = `${category.title} · ${product.name} · ${size.label} · ${grid.cols}×${grid.rows} (${grid.total} blocks) · ${grid.actualW}" × ${grid.actualH}" · ${product.viz.frame === 'vinyl' ? 'Framed panel' : 'Mortar joints'}`;
 
   return (
-    <Section id="visualizer" ref={root} sx={{ bgcolor: colors.surfaceAlt, py: { xs: 7, md: 7.5 } }}>
+    <Section id={id} ref={root} sx={{ bgcolor: colors.surfaceAlt, py: { xs: 7, md: 7.5 }, scrollMarginTop: 80 }}>
       {/* heading */}
-      <Box sx={{ textAlign: 'center', maxWidth: 960, mx: 'auto' }}>
+      <Box sx={{ textAlign: 'center', maxWidth: 1000, mx: 'auto' }}>
         <SectionTitle data-reveal="up" color={colors.primaryAlt}>Design Your Perfect Glass Block Layout</SectionTitle>
-        <SubCopy className="viz-desc" data-reveal="up" sx={{ mt: 0.25 }}>{category.description}</SubCopy>
+        <SubCopy className="viz-desc" data-reveal="up" sx={{ mt: 0.25 }}>
+          {category.title} — choose any of the {catProducts.length} blocks below and see it as a real 3D wall.
+        </SubCopy>
       </Box>
 
       {/* categories */}
-      <Box
-        role="tablist"
-        aria-label="Product categories"
-        data-reveal="up"
-        sx={{
-          mt: { xs: 3, md: 3.5 },
-          display: 'flex',
-          flexWrap: { xs: 'nowrap', md: 'wrap' },
-          justifyContent: { xs: 'flex-start', md: 'center' },
-          gap: { xs: 1, md: '17px' },
-          rowGap: { md: '19px' },
-          overflowX: { xs: 'auto', md: 'visible' },
-          scrollSnapType: 'x mandatory',
-          mx: { xs: 'calc(-1 * clamp(16px, 5vw, 96px))', md: 0 },
-          px: { xs: 'clamp(16px, 5vw, 96px)', md: 0 },
-          pb: { xs: 1, md: 0 },
-          scrollbarWidth: 'none',
-          '&::-webkit-scrollbar': { display: 'none' },
-        }}
-      >
-        {categories.map((c) => {
-          const active = c.id === catId;
-          return (
-            <ButtonBase
-              key={c.id}
-              role="tab"
-              aria-selected={active}
-              onClick={() => selectCategory(c.id)}
-              sx={{
-                flexShrink: 0,
-                scrollSnapAlign: 'start',
-                minHeight: 40,
-                px: '12px',
-                py: '10px',
-                bgcolor: active ? '#fff' : colors.primary,
-                color: active ? colors.primary : '#fff',
-                outline: `2px solid ${colors.primary}`,
-                outlineOffset: -2,
-                fontFamily: fonts.body,
-                fontWeight: 700,
-                fontSize: { xs: 14, md: 'clamp(13px, 0.84vw, 16px)' },
-                lineHeight: '20px',
-                whiteSpace: 'nowrap',
-                transition: 'background-color .35s, color .35s, transform .35s, box-shadow .35s',
-                boxShadow: active ? '0 10px 24px -10px rgba(0,74,173,.6)' : 'none',
-                transform: active ? 'translateY(-2px)' : 'none',
-                '&:hover': { transform: 'translateY(-2px)', bgcolor: active ? '#fff' : colors.primaryDark },
-                '&.Mui-focusVisible': { outline: '3px solid #8ab4ff' },
-              }}
-            >
-              {c.label}
-            </ButtonBase>
-          );
-        })}
-      </Box>
+      {cats.length > 1 && (
+        <Box
+          role="tablist"
+          aria-label="Product categories"
+          data-reveal="up"
+          sx={{
+            mt: { xs: 3, md: 3.5 },
+            display: 'flex',
+            flexWrap: { xs: 'nowrap', md: 'wrap' },
+            justifyContent: { xs: 'flex-start', md: 'center' },
+            gap: { xs: 1, md: '17px' },
+            rowGap: { md: '19px' },
+            overflowX: { xs: 'auto', md: 'visible' },
+            scrollSnapType: 'x mandatory',
+            mx: { xs: 'calc(-1 * clamp(16px, 5vw, 96px))', md: 0 },
+            px: { xs: 'clamp(16px, 5vw, 96px)', md: 0 },
+            pb: { xs: 1, md: 0 },
+            scrollbarWidth: 'none',
+            '&::-webkit-scrollbar': { display: 'none' },
+          }}
+        >
+          {cats.map((c) => {
+            const active = c.id === catId;
+            return (
+              <ButtonBase
+                key={c.id}
+                role="tab"
+                aria-selected={active}
+                onClick={() => selectCategory(c.id)}
+                sx={{
+                  flexShrink: 0,
+                  scrollSnapAlign: 'start',
+                  minHeight: 44,
+                  px: '12px',
+                  py: '10px',
+                  bgcolor: active ? '#fff' : colors.primary,
+                  color: active ? colors.primary : '#fff',
+                  outline: `2px solid ${colors.primary}`,
+                  outlineOffset: -2,
+                  fontFamily: fonts.body,
+                  fontWeight: 700,
+                  fontSize: { xs: 14, md: 'clamp(13px, 0.84vw, 16px)' },
+                  lineHeight: '20px',
+                  whiteSpace: 'nowrap',
+                  transition: 'background-color .35s, color .35s, transform .35s, box-shadow .35s',
+                  boxShadow: active ? '0 10px 24px -10px rgba(0,74,173,.6)' : 'none',
+                  transform: active ? 'translateY(-2px)' : 'none',
+                  '&:hover': { transform: 'translateY(-2px)', bgcolor: active ? '#fff' : colors.primaryDark },
+                  '&.Mui-focusVisible': { outline: '3px solid #8ab4ff' },
+                }}
+              >
+                {c.title}
+              </ButtonBase>
+            );
+          })}
+        </Box>
+      )}
 
       {/* main grid */}
       <Box
@@ -255,43 +304,95 @@ export default function Visualizer() {
         }}
       >
         {/* controls */}
-        <Box data-reveal="left" sx={{ display: 'grid', gap: { xs: 3, md: '48px' }, order: { xs: 1, lg: 0 } }}>
-          <Box>
-            <Typography component="h3" sx={headingSx}>Glass Block Style</Typography>
-            <Box role="radiogroup" aria-label="Glass block style" sx={{ mt: 3, display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: { xs: 1.5, md: '18px' } }}>
-              {category.styles.map((id) => {
-                const s = blockStyles[id];
-                const selected = id === styleId;
+        <Box data-reveal="left" sx={{ display: 'grid', gap: { xs: 3, md: '40px' }, order: { xs: 1, lg: 0 }, minWidth: 0 }}>
+          <Box sx={{ minWidth: 0 }}>
+            <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 2 }}>
+              <Typography component="h3" sx={headingSx}>Glass Block Style</Typography>
+              <Typography sx={{ fontFamily: fonts.ui, fontSize: 13, color: colors.label }}>{shown.length} blocks</Typography>
+            </Box>
+            {groups.length > 1 && (
+              <Box
+                role="tablist"
+                aria-label="Collections"
+                sx={{ mt: 2, display: 'flex', gap: 0.75, overflowX: 'auto', pb: 0.5, scrollbarWidth: 'thin' }}
+              >
+                {['All', ...groups].map((g) => (
+                  <Chip
+                    key={g}
+                    role="tab"
+                    aria-selected={g === group}
+                    label={g}
+                    onClick={() => {
+                      setGroup(g);
+                      listRef.current?.scrollTo({ top: 0 });
+                    }}
+                    sx={{
+                      borderRadius: 0,
+                      flexShrink: 0,
+                      height: 36,
+                      fontFamily: fonts.ui,
+                      fontWeight: 600,
+                      bgcolor: g === group ? colors.primaryAlt : '#fff',
+                      color: g === group ? '#fff' : colors.heading,
+                      border: `1px solid ${g === group ? colors.primaryAlt : 'rgba(0,0,0,.12)'}`,
+                      '&:hover': { bgcolor: g === group ? colors.primary : '#f7f9fc' },
+                    }}
+                  />
+                ))}
+              </Box>
+            )}
+            <Box
+              ref={listRef}
+              role="radiogroup"
+              aria-label="Glass block style"
+              sx={{
+                mt: 2,
+                display: 'grid',
+                gridTemplateColumns: 'repeat(3, minmax(0, 1fr))',
+                gap: { xs: 1.25, md: '16px' },
+                maxHeight: { xs: 400, md: 520 },
+                overflowY: 'auto',
+                pr: 0.75,
+                pb: 0.5,
+                scrollbarWidth: 'thin',
+                scrollbarColor: `${colors.primaryAlt} transparent`,
+              }}
+            >
+              {shown.map((p) => {
+                const selected = p.slug === product.slug;
                 return (
                   <ButtonBase
-                    key={id}
+                    key={p.slug}
+                    data-slug={p.slug}
                     className="viz-style"
                     role="radio"
                     aria-checked={selected}
-                    onClick={() => setStyleId(id)}
-                    sx={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 1.5, textAlign: 'center', '&:hover .sw': { transform: 'translateY(-4px)' } }}
+                    aria-label={p.name}
+                    onClick={() => selectProduct(p)}
+                    sx={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', gap: 1, textAlign: 'center', '&:hover .sw': { transform: 'translateY(-3px)' } }}
                   >
                     <Box
                       className="sw"
                       sx={{
                         position: 'relative',
-                        aspectRatio: '181 / 190',
+                        aspectRatio: '1 / 1',
                         bgcolor: '#fff',
                         border: selected ? `2.5px solid ${colors.primaryAlt}` : '1.5px solid rgba(229,231,235,0.9)',
                         boxShadow: selected ? '0 14px 28px -12px rgba(33,90,189,.55)' : '0 2px 6px rgba(0,0,0,.05)',
                         overflow: 'hidden',
                         transition: 'all .4s cubic-bezier(.2,.8,.2,1)',
-                        backgroundImage: swatches[id] ? `url(${swatches[id]})` : 'linear-gradient(135deg,#f6f7f9,#e3e7eb)',
-                        backgroundSize: 'cover',
                       }}
                     >
+                      <Image src={p.image} alt="" fill quality={90} sizes="(min-width:1200px) 180px, 30vw" style={{ objectFit: 'contain' }} />
                       {selected && (
-                        <Box sx={{ position: 'absolute', top: 6, right: 6, bgcolor: colors.primaryAlt, color: '#fff', fontFamily: fonts.ui, fontSize: 11, fontWeight: 700, px: 0.8, py: 0.2 }}>
+                        <Box sx={{ position: 'absolute', top: 6, right: 6, bgcolor: colors.primaryAlt, color: '#fff', fontFamily: fonts.ui, fontSize: 10.5, fontWeight: 700, px: 0.8, py: 0.2 }}>
                           SELECTED
                         </Box>
                       )}
                     </Box>
-                    <Typography sx={{ fontFamily: fonts.ui, fontWeight: 500, fontSize: 15, lineHeight: '22px', color: selected ? colors.primaryAlt : '#1A1C1C' }}>{s.name}</Typography>
+                    <Typography sx={{ fontFamily: fonts.ui, fontWeight: 500, fontSize: { xs: 12.5, md: 14 }, lineHeight: 1.3, color: selected ? colors.primaryAlt : '#1A1C1C' }}>
+                      {p.name}
+                    </Typography>
                   </ButtonBase>
                 );
               })}
@@ -300,31 +401,26 @@ export default function Visualizer() {
 
           <Box>
             <Typography component="h3" sx={headingSx}>Block Size</Typography>
-            <Box role="radiogroup" aria-label="Block size" sx={{ mt: 3, display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
-              {Object.values(blockSizes).map((b) => {
-                const allowed = category.sizes.includes(b.id);
-                const selected = b.id === sizeId;
+            <Box role="radiogroup" aria-label="Block size" sx={{ mt: 2.5, display: 'flex', flexWrap: 'wrap', gap: '12px' }}>
+              {product.viz.sizes.map((b, i) => {
+                const selected = i === Math.min(sizeIdx, product.viz.sizes.length - 1);
                 return (
                   <ButtonBase
                     key={b.id}
-                    className="viz-size"
                     role="radio"
                     aria-checked={selected}
-                    disabled={!allowed}
-                    onClick={() => setSizeId(b.id)}
+                    onClick={() => setSizeIdx(i)}
                     sx={{
                       minWidth: 86,
-                      height: 51,
-                      px: 3,
+                      minHeight: 51,
+                      px: 2.5,
                       fontFamily: fonts.ui,
                       fontWeight: 500,
-                      fontSize: 18,
+                      fontSize: { xs: 15, md: 17 },
                       bgcolor: selected ? colors.primaryAlt : colors.surfaceAlt,
                       color: selected ? '#fff' : '#1A1C1C',
                       border: `1.5px solid ${selected ? colors.primaryAlt : 'rgba(103,103,105,0.3)'}`,
                       transition: 'all .3s',
-                      opacity: allowed ? 1 : 0.35,
-                      textDecoration: allowed ? 'none' : 'line-through',
                       '&:hover': { borderColor: colors.primaryAlt },
                     }}
                   >
@@ -337,7 +433,7 @@ export default function Visualizer() {
 
           <Box>
             <Typography component="h3" sx={headingSx}>Dimensions (inches)</Typography>
-            <Box sx={{ mt: 3, display: 'flex', gap: { xs: 2, md: 3 } }}>
+            <Box sx={{ mt: 2.5, display: 'flex', gap: { xs: 2, md: 3 } }}>
               <DimInput label="Width" value={width} onChange={setWidth} />
               <DimInput label="Height" value={height} onChange={setHeight} />
             </Box>
@@ -356,7 +452,7 @@ export default function Visualizer() {
         </Box>
 
         {/* preview panel */}
-        <Box data-reveal="right" sx={{ position: 'relative', bgcolor: colors.panel, p: { xs: 1.5, sm: 3, md: '78px 6% 70px' }, order: { xs: 0, lg: 1 } }}>
+        <Box data-reveal="right" sx={{ position: 'relative', bgcolor: colors.panel, p: { xs: 1.5, sm: 3, md: '78px 6% 70px' }, order: { xs: 0, lg: 1 }, minWidth: 0 }}>
           <Box
             aria-hidden
             sx={{ position: 'absolute', top: { xs: 10, md: 18 }, left: { xs: 10, md: 24 }, zIndex: 2, bgcolor: '#fff', px: 0.8, py: 0.4, fontFamily: fonts.heading, fontWeight: 700, lineHeight: 0.95, fontSize: { xs: 11, md: 15 }, letterSpacing: '0.02em', borderBottom: '4px solid #000' }}
@@ -375,9 +471,10 @@ export default function Visualizer() {
                   ref={wall}
                   style={style}
                   size={size}
+                  photo={product.viz.face ?? product.face}
                   cols={grid.cols}
                   rows={grid.rows}
-                  frame={category.frame}
+                  frame={product.viz.frame}
                   mood={mood}
                   autoRotate={autoRotate}
                 />
@@ -391,6 +488,11 @@ export default function Visualizer() {
                 size="small"
                 sx={{ position: 'absolute', top: 10, right: 10, borderRadius: 0, bgcolor: 'rgba(0,0,0,.6)', color: '#fff', backdropFilter: 'blur(6px)', fontFamily: fonts.ui, fontWeight: 600, '& .MuiChip-icon': { color: '#9cc3ff' } }}
               />
+
+              {/* the real block being used */}
+              <Box sx={{ position: 'absolute', top: 10, left: 10, width: { xs: 54, md: 72 }, height: { xs: 54, md: 72 }, bgcolor: '#fff', border: '1px solid rgba(0,0,0,.08)', boxShadow: '0 6px 16px -6px rgba(0,0,0,.3)', display: { xs: 'none', sm: 'block' } }}>
+                <Image src={product.image} alt={product.name} fill quality={90} sizes="72px" style={{ objectFit: 'contain' }} />
+              </Box>
 
               {/* toolbar */}
               <Box
@@ -429,15 +531,20 @@ export default function Visualizer() {
             </Box>
 
             <Box sx={{ mt: { xs: 1.5, md: 3 }, display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 1 }}>
-              <Typography sx={{ fontFamily: fonts.ui, fontWeight: 500, fontSize: fluid(14, 18), color: colors.footerText }}>Realistic Wall Preview</Typography>
+              <Typography sx={{ fontFamily: fonts.ui, fontWeight: 500, fontSize: fluid(14, 18), color: colors.footerText }}>
+                Realistic Wall Preview · <Box component="span" sx={{ color: colors.primaryAlt, fontWeight: 700 }}>{product.name}</Box>
+              </Typography>
               <Typography sx={{ fontFamily: fonts.ui, fontWeight: 700, fontSize: fluid(14, 18), color: '#000' }}>
                 {grid.cols}×{grid.rows} Grid Configuration
               </Typography>
             </Box>
             <Box sx={{ mt: 1.25, display: 'flex', gap: 1.25, alignItems: 'flex-start', bgcolor: 'rgba(33,90,189,.06)', borderLeft: `3px solid ${colors.primaryAlt}`, p: 1.25 }}>
               <AutoAwesomeRounded sx={{ color: colors.primaryAlt, fontSize: 18, mt: '2px' }} />
-              <Typography sx={{ fontFamily: fonts.ui, fontSize: 13.5, lineHeight: 1.5, color: colors.body }}>{smartTip(style, grid.cols, grid.rows)}</Typography>
+              <Typography sx={{ fontFamily: fonts.ui, fontSize: 13.5, lineHeight: 1.5, color: colors.body, flex: 1 }}>{smartTip(product, grid.cols, grid.rows)}</Typography>
             </Box>
+            <Button component={Link} href={productHref(product)} endIcon={<ArrowForwardRounded />} sx={{ mt: 1, px: 0, fontFamily: fonts.ui, fontWeight: 700, minHeight: 44 }}>
+              View {product.name} details
+            </Button>
           </Box>
         </Box>
       </Box>

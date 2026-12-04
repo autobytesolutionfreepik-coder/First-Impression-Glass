@@ -13,6 +13,7 @@ import Footer from '@/components/layout/Footer';
 import FloatingActions from '@/components/layout/FloatingActions';
 import MotionController from '@/components/ui/MotionController';
 import LeadForm from '@/components/ui/LeadForm';
+import ProductCatalog from '@/components/products/ProductCatalog';
 import ProductBlockCard from '@/components/ui/ProductBlockCard';
 import { Section } from '@/components/ui/Section';
 import { SectionTitle, SubCopy } from '@/components/ui/Typo';
@@ -22,23 +23,23 @@ import { colors, fluid, fonts, gutter, maxContent, shadows } from '@/theme/token
 
 const SYSTEM_MEDIA: Record<string, { image: string; visualizerHref: string; sizes: string[] }> = {
   hurricane: {
-    image: '/images/products/lw-hurricane-panel.jpg',
-    visualizerHref: '/?category=high-performance&style=thickset-nubio&size=8x8#visualizer',
+    image: '/images/products/lightwise-systems/hurricane-resistant-glass-block-windows.webp',
+    visualizerHref: '/?product=hurricane-resistant-glass-block-windows#visualizer',
     sizes: ['4\'×4\' (100 PSF)', '4\'×8\' (80 PSF)', '6\'×6\' (68 PSF)', 'Custom 8" Increments'],
   },
   tornado: {
-    image: '/images/products/lw-tornado-panel.jpg',
-    visualizerHref: '/?category=high-performance&style=vistabrik-clear&size=8x8#visualizer',
+    image: '/images/products/lightwise-systems/tornado-resistant-glass-block-windows.webp',
+    visualizerHref: '/?product=tornado-resistant-glass-block-windows#visualizer',
     sizes: ['8" × 8" × 3" Laminated VISTABRIK®', 'Custom Steel-Framed Sizes'],
   },
   blast: {
-    image: '/images/products/lw-blast-panel.jpg',
-    visualizerHref: '/?category=high-performance&style=thickset-nubio&size=8x8#visualizer',
+    image: '/images/products/lightwise-systems/blast-resistant-glass-block-panels.webp',
+    visualizerHref: '/?product=blast-resistant-glass-block-panels#visualizer',
     sizes: ['4\' × 4\' to 8\' × 8\' Tested Panels', 'Custom Aluminum Frame Sizes'],
   },
   'security-detention': {
-    image: '/images/products/lw-security-panel.jpg',
-    visualizerHref: '/?category=high-performance&style=vistabrik-clear&size=8x8#visualizer',
+    image: '/images/products/lightwise-systems/security-detention-windows.webp',
+    visualizerHref: '/?product=security-detention-windows#visualizer',
     sizes: ['4" × 8" × 3"', '6" × 8" × 3"', '8" × 8" × 3"', 'Custom Steel-Grid Panels'],
   },
 };
@@ -83,29 +84,7 @@ export default function LightWiseClient() {
           </Box>
         </Box>
 
-        <Section sx={{ py: { xs: 6, md: 9 }, bgcolor: colors.surfaceAlt }}>
-          <SectionTitle>All LightWise® Architectural Systems</SectionTitle>
-          <SubCopy sx={{ mt: 1, mb: 4 }}>
-            Inspect each engineered panel system individually or launch its glass block assembly in our 3D Visualizer.
-          </SubCopy>
-          <Grid container spacing={3}>
-            {lightWiseSystems.map((sys) => {
-              const media = SYSTEM_MEDIA[sys.id] || SYSTEM_MEDIA.hurricane;
-              return (
-                <Grid size={{ xs: 12, sm: 6, lg: 3 }} key={sys.id}>
-                  <ProductBlockCard
-                    name={sys.title}
-                    image={media.image}
-                    description={sys.summary}
-                    sizes={media.sizes}
-                    badge={sys.tagline}
-                    visualizerHref={media.visualizerHref}
-                  />
-                </Grid>
-              );
-            })}
-          </Grid>
-        </Section>
+        <ProductCatalog category="lightwise-systems" band="grey" hideIntro />
 
         {lightWiseSystems.map((sys, idx) => {
           const media = SYSTEM_MEDIA[sys.id] || SYSTEM_MEDIA.hurricane;

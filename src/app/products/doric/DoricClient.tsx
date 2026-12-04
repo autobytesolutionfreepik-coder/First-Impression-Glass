@@ -12,63 +12,12 @@ import Footer from '@/components/layout/Footer';
 import FloatingActions from '@/components/layout/FloatingActions';
 import MotionController from '@/components/ui/MotionController';
 import LeadForm from '@/components/ui/LeadForm';
-import ProductBlockCard from '@/components/ui/ProductBlockCard';
+import ProductCatalog from '@/components/products/ProductCatalog';
 import { Section } from '@/components/ui/Section';
 import { SectionTitle, SubCopy } from '@/components/ui/Typo';
 import { doricOverview } from '@/data/basicDesignDoric';
 import { company } from '@/data/content';
 import { colors, fluid, fonts, gutter, maxContent, shadows } from '@/theme/tokens';
-
-const doricProducts = [
-  {
-    name: 'Doric Q19 · Metalized',
-    image: '/images/products/doric-q19-metalized.jpg',
-    description: '19cm × 19cm × 8cm fluted glass block with mirrored metalized perimeter edges. Compatible with the new Q19 Doric Silicone Spacer.',
-    sizes: ['19cm × 19cm × 8cm', '7.5" × 7.5" × 3"'],
-    badge: 'Q19 Metalized',
-    href: '/?category=doric&style=doric-metalized&size=7.5x7.5#visualizer',
-  },
-  {
-    name: 'Doric Q19 · Frosted',
-    image: '/images/products/doric-q19-frosted.jpg',
-    description: '19cm × 19cm × 8cm fluted glass block in soft satin Frosted finish for privacy with dramatic vertical or horizontal linear texture.',
-    sizes: ['19cm × 19cm × 8cm', '7.5" × 7.5" × 3"'],
-    badge: 'Q19 Frosted',
-    href: '/?category=doric&style=doric-frosted&size=7.5x7.5#visualizer',
-  },
-  {
-    name: 'Doric Q19 · Transparent',
-    image: '/images/products/doric-q19-transparent.jpg',
-    description: '19cm × 19cm × 8cm transparent Greek-column fluted glass block. Combine vertically or horizontally for optical depth.',
-    sizes: ['19cm × 19cm × 8cm', '7.5" × 7.5" × 3"'],
-    badge: 'Q19 Transparent',
-    href: '/?category=doric&style=doric-transparent&size=7.5x7.5#visualizer',
-  },
-  {
-    name: 'Doric Q30 · Metalized',
-    image: '/images/products/doric-q30-metalized.jpg',
-    description: 'Large-format 30cm × 30cm × 8cm Doric architectural module with mirrored metalized perimeter edges.',
-    sizes: ['30cm × 30cm × 8cm', '11.75" × 11.75" × 3"'],
-    badge: 'Q30 Metalized',
-    href: '/?category=doric&style=doric-metalized&size=11.75x11.75#visualizer',
-  },
-  {
-    name: 'Doric Q30 · Frosted',
-    image: '/images/products/doric-q30-frosted.jpg',
-    description: 'Large-format 30cm × 30cm × 8cm Doric module in Frosted finish for high-privacy architectural partitions and facades.',
-    sizes: ['30cm × 30cm × 8cm', '11.75" × 11.75" × 3"'],
-    badge: 'Q30 Frosted',
-    href: '/?category=doric&style=doric-frosted&size=11.75x11.75#visualizer',
-  },
-  {
-    name: 'Doric Q30 · Transparent',
-    image: '/images/products/doric-q30-transparent.jpg',
-    description: 'Large-format 30cm × 30cm × 8cm Transparent fluted glass block for monumental columns and light-filled walls.',
-    sizes: ['30cm × 30cm × 8cm', '11.75" × 11.75" × 3"'],
-    badge: 'Q30 Transparent',
-    href: '/?category=doric&style=doric-transparent&size=11.75x11.75#visualizer',
-  },
-];
 
 export default function DoricClient() {
   return (
@@ -110,25 +59,7 @@ export default function DoricClient() {
           </Box>
         </Box>
 
-        <Section sx={{ bgcolor: '#fff', py: { xs: 6, md: 9 } }}>
-          <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, borderBottom: `2px solid ${colors.primary}`, pb: 1.5, mb: 4, textTransform: 'uppercase' }}>
-            Doric Q19 & Q30 Products
-          </Typography>
-          <Grid container spacing={{ xs: 2.5, md: 3.5 }}>
-            {doricProducts.map((p) => (
-              <Grid key={p.name} size={{ xs: 12, sm: 6, lg: 4 }}>
-                <ProductBlockCard
-                  name={p.name}
-                  image={p.image}
-                  description={p.description}
-                  sizes={p.sizes}
-                  badge={p.badge}
-                  visualizerHref={p.href}
-                />
-              </Grid>
-            ))}
-          </Grid>
-        </Section>
+        <ProductCatalog category="doric" hideIntro />
 
         <Section id="doric-quote" sx={{ bgcolor: colors.surfaceAlt, py: { xs: 7, md: 10 } }}>
           <Container maxWidth="md">

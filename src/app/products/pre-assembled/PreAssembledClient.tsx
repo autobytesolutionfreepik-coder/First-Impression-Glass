@@ -12,45 +12,12 @@ import Footer from '@/components/layout/Footer';
 import FloatingActions from '@/components/layout/FloatingActions';
 import MotionController from '@/components/ui/MotionController';
 import LeadForm from '@/components/ui/LeadForm';
-import ProductBlockCard from '@/components/ui/ProductBlockCard';
+import ProductCatalog from '@/components/products/ProductCatalog';
 import { Section } from '@/components/ui/Section';
 import { SectionTitle, SubCopy } from '@/components/ui/Typo';
 import { preAssembledInfo } from '@/data/specialtyLines';
 import { company } from '@/data/content';
 import { colors, fluid, fonts, gutter, maxContent, shadows } from '@/theme/tokens';
-
-const PRE_ASSEMBLED_PATTERNS = [
-  {
-    name: 'Clearview (Thinline® Pre-Assembled)',
-    image: '/images/products/basic-clearview.jpg',
-    description: 'Smooth undistorted real glass block offering maximum visibility inside a weather-sealed aluminum frame.',
-    visualizerHref: '/?category=basic-line&style=basic-clearview&size=7.5x7.5#visualizer',
-  },
-  {
-    name: 'Cross Small (Thinline® Pre-Assembled)',
-    image: '/images/products/basic-cross-small.jpg',
-    description: 'Fine cross-ribbed architectural texture diffusing bright daylight with balanced privacy.',
-    visualizerHref: '/?category=basic-line&style=basic-cross-small&size=7.5x7.5#visualizer',
-  },
-  {
-    name: 'Pyramid (Thinline® Pre-Assembled)',
-    image: '/images/products/basic-pyramid.jpg',
-    description: 'Geometric faceted pyramid pattern delivering sparkling light refraction and privacy.',
-    visualizerHref: '/?category=basic-line&style=basic-pyramid&size=7.5x7.5#visualizer',
-  },
-  {
-    name: 'Savona (Thinline® Pre-Assembled)',
-    image: '/images/products/basic-savona.jpg',
-    description: 'High-privacy textured ice pattern sealed in anti-fungal silicone joints for baths and exterior walls.',
-    visualizerHref: '/?category=basic-line&style=basic-savona&size=7.5x7.5#visualizer',
-  },
-  {
-    name: 'Wave (Thinline® Pre-Assembled)',
-    image: '/images/products/basic-wave.jpg',
-    description: 'Classic undulating Wave pattern with gentle visual distortion for residential windows and showers.',
-    visualizerHref: '/?category=basic-line&style=basic-wave&size=7.5x7.5#visualizer',
-  },
-];
 
 export default function PreAssembledClient() {
   return (
@@ -92,36 +59,7 @@ export default function PreAssembledClient() {
           </Box>
         </Box>
 
-        <Section sx={{ py: { xs: 6, md: 9 }, bgcolor: colors.surfaceAlt }}>
-          <SectionTitle>Pre-Assembled Window Unit &amp; Available Glass Patterns</SectionTitle>
-          <SubCopy sx={{ mt: 1, mb: 4 }}>
-            Select the complete factory-framed LightWise® Residential unit or inspect each of the 5 Thinline® real glass block patterns in 3D.
-          </SubCopy>
-          <Grid container spacing={3}>
-            <Grid size={{ xs: 12, sm: 6, md: 4 }}>
-              <ProductBlockCard
-                name="LightWise® Residential Pre-Assembled Window"
-                image="/images/products/lw-preassembled-window.jpg"
-                description="Factory-built 3-inch real glass block window in thermally enhanced extruded aluminum frame with integrated nailing fin."
-                sizes={['79 Standard Sizes', '6,000+ Combinations', '3" Thinline® Real Glass']}
-                badge="Complete Framed Unit"
-                visualizerHref="/?category=decobloc&style=basic-wave&size=7.5x7.5#visualizer"
-              />
-            </Grid>
-            {PRE_ASSEMBLED_PATTERNS.map((pat) => (
-              <Grid size={{ xs: 12, sm: 6, md: 4 }} key={pat.name}>
-                <ProductBlockCard
-                  name={pat.name}
-                  image={pat.image}
-                  description={pat.description}
-                  sizes={['79 Standard Sizes', '3" Thinline® Depth']}
-                  badge="Thinline® Pattern"
-                  visualizerHref={pat.visualizerHref}
-                />
-              </Grid>
-            ))}
-          </Grid>
-        </Section>
+        <ProductCatalog category="pre-assembled" band="grey" hideIntro />
 
         <Section sx={{ py: { xs: 6, md: 9 }, bgcolor: colors.surface }}>
           <Grid container spacing={4}>

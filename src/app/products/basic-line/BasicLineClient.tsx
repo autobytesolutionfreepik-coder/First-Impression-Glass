@@ -1,5 +1,5 @@
 'use client';
-import { Fragment, useState } from 'react';
+import { Fragment } from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import ButtonBase from '@mui/material/ButtonBase';
@@ -22,18 +22,11 @@ import Footer from '@/components/layout/Footer';
 import FloatingActions from '@/components/layout/FloatingActions';
 import MotionController from '@/components/ui/MotionController';
 import LeadForm from '@/components/ui/LeadForm';
-import ProductBlockCard from '@/components/ui/ProductBlockCard';
+import ProductCatalog from '@/components/products/ProductCatalog';
 import { Section } from '@/components/ui/Section';
 import { SectionTitle, SubCopy } from '@/components/ui/Typo';
 import {
   basicLineOverview,
-  basicClear19x19Patterns,
-  basicClear19x9Patterns,
-  basicMoreSizes,
-  basicSpecialShapes,
-  janusCollection,
-  basicSoftShades,
-  basicBrillyColors,
   basicClearPhysicalData,
   basicColorPhysicalData,
 } from '@/data/basicDesignDoric';
@@ -41,34 +34,12 @@ import { physicalDataFootnotes } from '@/data/imperialLine';
 import { company } from '@/data/content';
 import { colors, fluid, fonts, gutter, maxContent, shadows } from '@/theme/tokens';
 
-type FilterTab = 'all' | 'clear' | 'sizes' | 'shapes' | 'colors' | 'data';
 
-const patternSlug = (name: string) => name.toLowerCase().replace(/\s+/g, '-');
 
-const clearStyleMap: Record<string, string> = {
-  Arctic: 'basic-arctic',
-  Clearview: 'basic-clearview',
-  Wave: 'basic-wave',
-};
 
-const shapeImageMap: Record<string, string> = {
-  'Allbend™': '/images/products/basic-shape-allbend.jpg',
-  '90° Radius Corner': '/images/products/basic-shape-radius-90.jpg',
-  'Linear End': '/images/products/basic-shape-linear-end.jpg',
-  'Double-End™ Block': '/images/products/basic-shape-double-end.jpg',
-  '90° Sharp Corner - Basic': '/images/products/basic-shape-sharp-90.jpg',
-};
 
-const moreSizeImageMap: Record<string, string> = {
-  Cortina: '/images/products/prem-cortina-4.jpg',
-  Wave: '/images/products/basic-wave.jpg',
-  Clearview: '/images/products/basic-clearview.jpg',
-  'Cross Small': '/images/products/basic-cross-small.jpg',
-};
 
 export default function BasicLineClient() {
-  const [tab, setTab] = useState<FilterTab>('all');
-
   return (
     <>
       <Header />
@@ -110,199 +81,19 @@ export default function BasicLineClient() {
           </Box>
         </Box>
 
-        <Section sx={{ bgcolor: '#fff', py: { xs: 6, md: 9 } }}>
-          <Box role="tablist" sx={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 1, mb: 6 }}>
-            {([
-              ['all', 'All Basic Line'],
-              ['clear', `Clear Glass (${basicClear19x19Patterns.length + basicClear19x9Patterns.length})`],
-              ['sizes', `More Shapes & Sizes (${basicMoreSizes.length})`],
-              ['shapes', `Special Shapes & Janus (${basicSpecialShapes.length + janusCollection.length})`],
-              ['colors', `Soft Shades & Brilly (${basicSoftShades.colors.length + basicBrillyColors.colors.length})`],
-              ['data', 'Physical & Design Data'],
-            ] as const).map(([k, label]) => {
-              const active = tab === k;
-              return (
-                <ButtonBase
-                  key={k}
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setTab(k)}
-                  sx={{
-                    px: 2.25,
-                    py: 1.2,
-                    bgcolor: active ? colors.primary : colors.surfaceAlt,
-                    color: active ? '#fff' : colors.heading,
-                    fontFamily: fonts.ui,
-                    fontWeight: 700,
-                    fontSize: 13.5,
-                    border: `1.5px solid ${active ? colors.primary : 'rgba(0,0,0,.08)'}`,
-                  }}
-                >
-                  {label}
-                </ButtonBase>
-              );
-            })}
+        <ProductCatalog category="basic-line" hideIntro />
+
+        <Section id="basic-data" sx={{ bgcolor: colors.surface, py: { xs: 6, md: 9 } }}>
+          <Box sx={{ display: 'grid', gap: 5 }}>
+            <BasicDataTable title="Basic Line Physical & Design Data (Clear Glass & Janus)" groups={[{ groupTitle: 'Clear Glass & Janus Collection', rows: basicClearPhysicalData }]} />
+            <BasicDataTable
+              title="Basic Line Physical & Design Data (Soft Shades & Brilly)"
+              groups={[
+                { groupTitle: 'Soft Shades (Colored Glass)', rows: basicColorPhysicalData.softShades },
+                { groupTitle: 'Brilly (Injected Color)', rows: basicColorPhysicalData.brilly },
+              ]}
+            />
           </Box>
-
-          {/* Clear Glass Individual Cards */}
-          {(tab === 'all' || tab === 'clear') && (
-            <Box sx={{ mb: 8 }}>
-              <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, borderBottom: `2px solid ${colors.primary}`, pb: 1.5, mb: 3, textTransform: 'uppercase' }}>
-                Clear Glass Patterns · 19cm × 19cm × 8cm (7.5&quot; × 7.5&quot; × 3&quot;)
-              </Typography>
-              <Grid container spacing={{ xs: 2.5, md: 3 }} sx={{ mb: 6 }}>
-                {basicClear19x19Patterns.map((p) => (
-                  <Grid key={p} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
-                    <ProductBlockCard
-                      name={p}
-                      image={`/images/products/basic-${patternSlug(p)}.jpg`}
-                      description={`Seves Basic Line ${p} clear glass block (1919/8). Balances natural daylight transmission with 45-minute fire rating and STC 37 sound insulation.`}
-                      sizes={['19cm × 19cm × 8cm', '7.5" × 7.5" × 3"']}
-                      badge="Clear Glass"
-                      visualizerHref={`/?category=basic-line&style=${clearStyleMap[p] || 'basic-wave'}&size=7.5x7.5#visualizer`}
-                    />
-                  </Grid>
-                ))}
-              </Grid>
-
-              <Typography variant="h3" sx={{ fontFamily: fonts.heading, fontSize: fluid(20, 26), color: colors.heading, borderBottom: `1.5px solid ${colors.border}`, pb: 1, mb: 3, textTransform: 'uppercase' }}>
-                Half Blocks · 19cm × 9cm × 8cm (7.5&quot; × 3.5&quot; × 3&quot;)
-              </Typography>
-              <Grid container spacing={{ xs: 2.5, md: 3 }}>
-                {basicClear19x9Patterns.map((p) => (
-                  <Grid key={`${p}-half`} size={{ xs: 12, sm: 6, md: 4 }}>
-                    <ProductBlockCard
-                      name={`${p} (Half Block)`}
-                      image={`/images/products/basic-${patternSlug(p)}-half.jpg`}
-                      description={`Half-width Basic Line ${p} glass block (1909/8) for running bond layouts, borders, and narrow vertical openings.`}
-                      sizes={['19cm × 9cm × 8cm', '7.5" × 3.5" × 3"']}
-                      badge="Half Block"
-                      visualizerHref={`/?category=basic-line&style=${clearStyleMap[p] || 'basic-wave'}&size=7.5x3.5#visualizer`}
-                    />
-                  </Grid>
-                ))}
-              </Grid>
-            </Box>
-          )}
-
-          {/* More Shapes & Sizes Individual Cards */}
-          {(tab === 'all' || tab === 'sizes') && (
-            <Box sx={{ mb: 8 }}>
-              <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, borderBottom: `2px solid ${colors.primary}`, pb: 1.5, mb: 3, textTransform: 'uppercase' }}>
-                More Shapes & Sizes (Running Bond & Modular)
-              </Typography>
-              <Grid container spacing={{ xs: 2.5, md: 3 }}>
-                {basicMoreSizes.map((item, idx) => (
-                  <Grid key={`${item.pattern}-${item.metric}-${idx}`} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
-                    <ProductBlockCard
-                      name={`${item.pattern} (${item.metric})`}
-                      image={moreSizeImageMap[item.pattern] || '/images/products/basic-wave.jpg'}
-                      description={`Modular Basic Line ${item.pattern} unit designed to intermix with standard blocks for custom running-bond walls and windows.`}
-                      sizes={[item.metric, item.imperial]}
-                      badge="Modular Size"
-                      visualizerHref={`/?category=basic-line&style=${item.pattern === 'Clearview' ? 'basic-clearview' : 'basic-wave'}&size=${item.metric.includes('24cm × 24cm') ? '9.5x9.5' : item.metric.includes('11cm × 11cm') ? '4.5x4.5' : '7.5x7.5'}#visualizer`}
-                    />
-                  </Grid>
-                ))}
-              </Grid>
-            </Box>
-          )}
-
-          {/* Special Shapes & Janus Collection Individual Cards */}
-          {(tab === 'all' || tab === 'shapes') && (
-            <Box sx={{ mb: 8 }}>
-              <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, borderBottom: `2px solid ${colors.primary}`, pb: 1.5, mb: 3, textTransform: 'uppercase' }}>
-                Basic Line Special Shapes & Finishing Units
-              </Typography>
-              <Grid container spacing={{ xs: 2.5, md: 3 }} sx={{ mb: 6 }}>
-                {basicSpecialShapes.map((s) => (
-                  <Grid key={s.name} size={{ xs: 12, sm: 6, md: 4 }}>
-                    <ProductBlockCard
-                      name={s.name}
-                      image={shapeImageMap[s.name] || '/images/products/basic-shape-linear-end.jpg'}
-                      description={`${s.note} Available in ${s.patterns}.`}
-                      sizes={[s.size]}
-                      badge={s.degree || 'Finishing Unit'}
-                      visualizerHref="/?category=basic-line&style=basic-wave&size=7.5x7.5#visualizer"
-                    />
-                  </Grid>
-                ))}
-              </Grid>
-
-              <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(22, 28), color: colors.heading, borderBottom: `2px solid ${colors.primary}`, pb: 1.5, mb: 3, textTransform: 'uppercase' }}>
-                Janus Collection (Dual-Face Patterns)
-              </Typography>
-              <Grid container spacing={{ xs: 2.5, md: 3 }}>
-                {janusCollection.map((j) => (
-                  <Grid key={j.name} size={{ xs: 12, sm: 6, md: 4 }}>
-                    <ProductBlockCard
-                      name={`Janus · ${j.name}`}
-                      image={`/images/products/basic-janus-${j.name.toLowerCase()}.jpg`}
-                      description={j.description}
-                      sizes={[j.size]}
-                      badge="Dual-Face"
-                      visualizerHref="/?category=basic-line&style=basic-arctic&size=7.5x7.5#visualizer"
-                    />
-                  </Grid>
-                ))}
-              </Grid>
-            </Box>
-          )}
-
-          {/* Soft Shades & Brilly Individual Cards */}
-          {(tab === 'all' || tab === 'colors') && (
-            <Box sx={{ mb: 8 }}>
-              <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, borderBottom: `2px solid ${colors.primary}`, pb: 1.5, mb: 3, textTransform: 'uppercase' }}>
-                Soft Shades (Colored Glass) — {basicSoftShades.size}
-              </Typography>
-              <Grid container spacing={{ xs: 2.5, md: 3 }} sx={{ mb: 6 }}>
-                {basicSoftShades.colors.map((c) => (
-                  <Grid key={c.name} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
-                    <ProductBlockCard
-                      name={`Soft Shade · ${c.name}`}
-                      image={`/images/products/basic-soft-${c.name.toLowerCase()}.jpg`}
-                      description={`Gentle ${c.name} Wave colored glass block for interior and exterior applications. 45-minute fire rated.`}
-                      sizes={['19cm × 19cm × 8cm', '7.5" × 7.5" × 3"']}
-                      badge="Soft Shades"
-                      visualizerHref={`/?category=basic-line&style=basic-soft-${c.name.toLowerCase()}&size=7.5x7.5#visualizer`}
-                    />
-                  </Grid>
-                ))}
-              </Grid>
-
-              <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, borderBottom: `2px solid ${colors.primary}`, pb: 1.5, mb: 3, textTransform: 'uppercase' }}>
-                Brilly (Injected Color · Interior Only) — {basicBrillyColors.size}
-              </Typography>
-              <Grid container spacing={{ xs: 2.5, md: 3 }}>
-                {basicBrillyColors.colors.map((c) => (
-                  <Grid key={c.name} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
-                    <ProductBlockCard
-                      name={`Brilly · ${c.name}`}
-                      image={`/images/products/basic-brilly-${patternSlug(c.name)}.jpg`}
-                      description={`Vibrant ${c.name} injected-color glass block (Wave pattern; White Clearview 100 in Clearview). Recommended for interior applications only.`}
-                      sizes={['19cm × 19cm × 8cm', '7.5" × 7.5" × 3"']}
-                      badge="Brilly Color"
-                      visualizerHref="/?category=basic-line&style=basic-brilly-red&size=7.5x7.5#visualizer"
-                    />
-                  </Grid>
-                ))}
-              </Grid>
-            </Box>
-          )}
-
-          {/* Physical & Design Data */}
-          {(tab === 'all' || tab === 'data') && (
-            <Box id="basic-data" sx={{ display: 'grid', gap: 5 }}>
-              <BasicDataTable title="Basic Line Physical & Design Data (Clear Glass & Janus)" groups={[{ groupTitle: 'Clear Glass & Janus Collection', rows: basicClearPhysicalData }]} />
-              <BasicDataTable
-                title="Basic Line Physical & Design Data (Soft Shades & Brilly)"
-                groups={[
-                  { groupTitle: 'Soft Shades (Colored Glass)', rows: basicColorPhysicalData.softShades },
-                  { groupTitle: 'Brilly (Injected Color)', rows: basicColorPhysicalData.brilly },
-                ]}
-              />
-            </Box>
-          )}
         </Section>
 
         <Section id="basic-quote" sx={{ bgcolor: colors.surfaceAlt, py: { xs: 7, md: 10 } }}>

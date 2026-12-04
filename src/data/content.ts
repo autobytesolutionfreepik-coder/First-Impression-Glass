@@ -27,9 +27,10 @@ export const navLinks = [
 ];
 
 export const productMenu = [
-  { label: 'Imperial Line (Full Spec & 3D)', href: '/products/imperial-line' },
+  { label: 'All Products (268 Blocks)', href: '/products' },
+  { label: 'Imperial Line (Thinline® & Premiere™)', href: '/products/imperial-line' },
   { label: 'High Performance Line (THICKSET® & VISTABRIK®)', href: '/products/high-performance' },
-  { label: 'Solid Glass Brick (VETROPIENO™)', href: '#solid-glass-brick' },
+  { label: 'Solid Glass Brick (VETROPIENO™)', href: '/products/high-performance#solid-glass-brick' },
   { label: 'Basic Line (Clear, Colors & Janus)', href: '/products/basic-line' },
   { label: 'Design Line (Pegasus & Mendini)', href: '/products/design-line' },
   { label: 'Doric Collection (Q19 & Q30)', href: '/products/doric' },

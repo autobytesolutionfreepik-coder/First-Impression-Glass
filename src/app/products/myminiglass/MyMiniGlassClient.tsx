@@ -18,44 +18,16 @@ import Footer from '@/components/layout/Footer';
 import FloatingActions from '@/components/layout/FloatingActions';
 import MotionController from '@/components/ui/MotionController';
 import LeadForm from '@/components/ui/LeadForm';
-import ProductBlockCard from '@/components/ui/ProductBlockCard';
+import ProductCatalog from '@/components/products/ProductCatalog';
 import { Section } from '@/components/ui/Section';
 import { SectionTitle, SubCopy } from '@/components/ui/Typo';
 import {
   myMiniGlassOverview,
-  myMiniGlassTypes,
-  myMiniGlassShapes,
   myMiniGlassPhysicalData,
 } from '@/data/specialtyLines';
 import { physicalDataFootnotes } from '@/data/imperialLine';
 import { company } from '@/data/content';
 import { colors, fluid, fonts, gutter, maxContent, shadows } from '@/theme/tokens';
-
-const prefixMap: Record<string, string> = {
-  classic: 'mini-classic',
-  'very-natural': 'mini-natural',
-  sophisticated: 'mini-soph',
-  romantic: 'mini-romantic',
-  futuristic: 'mini-futuristic',
-  daredevil: 'mini-daredevil',
-  vegan: 'mini-vegan',
-};
-
-const shapeImageMap: Record<string, string> = {
-  'Linear End': '/images/products/mini-shape-linear.jpg',
-  'Curved End': '/images/products/mini-shape-curved.jpg',
-  '90° Corner - MYMINIGLASS™': '/images/products/mini-shape-corner.jpg',
-};
-
-const classicStyleMap: Record<string, string> = {
-  Blueberry: 'mini-blueberry',
-  Mint: 'mini-mint',
-  Licorice: 'mini-licorice',
-  Cherry: 'mini-cherry',
-  Apricot: 'mini-apricot',
-  Vanilla: 'mini-vanilla',
-  Arctic: 'mini-arctic',
-};
 
 export default function MyMiniGlassClient() {
   return (
@@ -98,56 +70,7 @@ export default function MyMiniGlassClient() {
         </Box>
 
         {/* Individual Product Cards by Style Type */}
-        <Section sx={{ bgcolor: '#fff', py: { xs: 6, md: 9 } }}>
-          {myMiniGlassTypes.map((t) => (
-            <Box key={t.id} sx={{ mb: 7 }}>
-              <Box sx={{ borderBottom: `2px solid ${colors.primary}`, pb: 1.25, mb: 3 }}>
-                <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(22, 30), color: colors.heading, textTransform: 'uppercase' }}>
-                  {t.name} ({t.size})
-                </Typography>
-                <Typography sx={{ fontFamily: fonts.ui, fontSize: 13.5, color: colors.body }}>
-                  {t.subtitle} — {t.description} {t.note ? `(${t.note})` : ''}
-                </Typography>
-              </Box>
-              <Grid container spacing={{ xs: 2.5, md: 3 }}>
-                {t.colors.map((c) => {
-                  const cSlug = c.name.toLowerCase().replace(/%/g, '').replace(/\s+/g, '-');
-                  return (
-                    <Grid key={`${t.id}-${c.name}`} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
-                      <ProductBlockCard
-                        name={`${t.name.replace(' Type', '')} · ${c.name}`}
-                        image={`/images/products/${prefixMap[t.id]}-${cSlug}.jpg`}
-                        description={t.description}
-                        sizes={[t.size, '5 ¾" × 5 ¾" × 3 ⅛" Actual']}
-                        badge={t.note ? 'Interior Only' : '45 Min Fire Rated'}
-                        visualizerHref={`/?category=myminiglass&style=${classicStyleMap[c.name] || 'mini-blueberry'}&size=6x6-3#visualizer`}
-                      />
-                    </Grid>
-                  );
-                })}
-              </Grid>
-            </Box>
-          ))}
-
-          {/* Special Shapes Individual Cards */}
-          <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(22, 28), color: colors.heading, borderBottom: `2px solid ${colors.primary}`, pb: 1.5, mb: 3, textTransform: 'uppercase' }}>
-            Special Shapes & Finishing Units (Classic Type)
-          </Typography>
-          <Grid container spacing={3}>
-            {myMiniGlassShapes.map((s) => (
-              <Grid key={s.name} size={{ xs: 12, md: 4 }}>
-                <ProductBlockCard
-                  name={s.name}
-                  image={shapeImageMap[s.name] || '/images/products/mini-shape-linear.jpg'}
-                  description={s.description}
-                  sizes={[s.size]}
-                  badge="Classic Shape"
-                  visualizerHref="/?category=myminiglass&style=mini-blueberry&size=6x6-3#visualizer"
-                />
-              </Grid>
-            ))}
-          </Grid>
-        </Section>
+        <ProductCatalog category="myminiglass" hideIntro />
 
         {/* Physical & Design Data */}
         <Section id="mini-data" sx={{ bgcolor: colors.surfaceAlt, py: { xs: 7, md: 9 } }}>

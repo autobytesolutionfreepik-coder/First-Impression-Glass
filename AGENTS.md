@@ -66,12 +66,12 @@ Test at **360, 390, 768, 1024, 1280, 1440, 1920, 2560** widths. Rules:
 
 ## 7. Visualiser ("Design Your Perfect Glass Block Layout")
 
-- Catalogue (categories → styles → sizes) is in `src/data/visualizer.ts`. Add products there only.
-- Clicking a category button **must** change: the sub-copy, the available styles, the available sizes, and the frame type — then reset to the category defaults.
-- Block size + width/height inputs drive the grid: `cols = floor(width / blockW)`, `rows = floor(height / blockH)`. Inputs are clamped (12–240 in) and the grid is capped at 40 × 40 blocks for performance.
-- The 3D wall is one `InstancedMesh` — never render one mesh per block.
-- Glass textures are procedural (`textures.ts`), so no image download is needed. If real Seves texture photos arrive, swap them in `textures.ts` and keep the same API.
-- The 3D canvas is loaded with `next/dynamic` (`ssr: false`) and must show a skeleton while loading.
+- Component: `src/components/visualizer/Visualizer.tsx`. Home page shows all 12 categories; the Imperial Line page uses `<Visualizer only={['thinline', 'premiere']} id="imperial-visualizer" />`.
+- **It is driven by the real product catalog** (`src/data/products`), not by hand-made styles: category button → that category's blocks (real photos, collection chips) → that block's sizes → width/height → 3D wall.
+- Every product has a `viz` block (generated): `sizes` in inches, a procedural fallback `style`, `frame` (vinyl/mortar) and `face` — the block's front-face photo used as the texture on every block of the 3D wall.
+- Deep link: `/?product=<slug>#visualizer` (all "View in 3D" buttons use `visualizerHref(p)`). Old `?category=&style=` links still map to a category.
+- Grid maths: `computeGrid()` in `src/data/visualizer.ts` — `cols = floor(width / blockW)`, inputs clamped 12–240 in, max 40 × 40 blocks.
+- The 3D wall is one `InstancedMesh` — never one mesh per block. Canvas loads with `next/dynamic` (`ssr: false`) and shows a skeleton.
 
 ## 8. Splash screen & intro sequencing
 
@@ -88,7 +88,40 @@ Test at **360, 390, 768, 1024, 1280, 1440, 1920, 2560** widths. Rules:
 - The API route validates again server-side. Email delivery is **TODO** (hook Resend / SMTP via env vars — never commit keys).
 - Always show success / error feedback with a `Snackbar`.
 
-## 10. Quality gates before you finish
+## 10. Product catalog (Seves glass block)
+
+Source: the client's PDF **Seves North American Glass Block Design Guide (SGB-041)**. Every block in it is its own
+product — **268 products in 12 categories**. Never use page screenshots or cropped PDF pages as product images.
+
+- **Data** `src/data/products/` — `catalog.ts` (generated, one entry per block, `sourcePage` = PDF page),
+  `categories.ts` (12 categories + the page/anchor each lives on), `index.ts` (helpers: `productsByCategory`, `groupsOf`,
+  `findProduct`, `relatedProducts`, `productHref`, `visualizerHref`).
+- **Images** `public/images/products/<category>/<slug>.webp` (720×720, block on white) + `<slug>-face.webp` (3D texture) +
+  `<slug>-diagram.webp` for special shapes. Made from the PDF's original embedded pixels with 4× Real-ESRGAN
+  super-resolution — never upscale with plain resizing, never crop a page render. Re-run `scripts/extract-products/` if the PDF changes.
+- **Components** `src/components/products/` — `<ProductCatalog category="…" />` is the product section on every category
+  page (collection chips, search, `ProductCard` grid, quick view). `ProductDetail` / `ProductMedia` / `ProductSpecs` power `/product/[slug]`.
+- **Routes** `/products` (all categories), `/products/[category]` (generic page; a hand-built page at the same path wins),
+  `/product/[slug]` (268 static pages — kept outside `/products/*` so hand-built category folders never swallow them).
+  Old `/products/imperial-line/<slug>` URLs redirect in `next.config.mjs`.
+- **Product grid columns** (exception to §5 for small swatch tiles): 2 < 600px, 3 ≥ 600, 4 ≥ 900, 5 ≥ 1536.
+
+| # | Category id | Page |
+|---|---|---|
+| 1 | `thinline` | `/products/imperial-line#thinline` |
+| 2 | `premiere` | `/products/imperial-line#premiere` |
+| 3 | `high-performance` | `/products/high-performance` |
+| 4 | `solid-glass-brick` | `/products/high-performance#solid-glass-brick` |
+| 5 | `basic-line` | `/products/basic-line` |
+| 6 | `design-line` | `/products/design-line` |
+| 7 | `doric` | `/products/doric` |
+| 8 | `myminiglass` | `/products/myminiglass` |
+| 9 | `pavers-orbis` | `/products/pavers-orbis` |
+| 10 | `lightwise-systems` | `/products/lightwise-systems` |
+| 11 | `pre-assembled` | `/products/pre-assembled` |
+| 12 | `decobloc` | `/products/decobloc` |
+
+## 11. Quality gates before you finish
 
 1. `npm run build` passes with **zero** TypeScript errors.
 2. No `console.log` left in components.
@@ -96,9 +129,9 @@ Test at **360, 390, 768, 1024, 1280, 1440, 1920, 2560** widths. Rules:
 4. Lighthouse: Performance ≥ 85, Accessibility ≥ 95 on desktop.
 5. Compare against the screenshot side by side at 1920 and 390.
 
-## 11. Content that still needs the client
+## 12. Content that still needs the client
 
-- Final hero photo + all product photos at full resolution (current ones are cropped from the design screenshots — replace files in `public/images/` keeping the **same names**).
+- Final hero photo at full resolution. Product photos come from the client's PDF (enhanced); if Seves supplies original studio photos, replace files in `public/images/products/` keeping the **same names**.
 - Real text for reviews by T. Whitley, Battle Crow, Gary Hawley (or a live Google Reviews feed).
 - Footer blurb and visualiser intro (Figma has Lorem Ipsum; placeholder copy is in `src/data/content.ts`).
 - Spelling fixes applied from Figma: "Qoute" → "Quote", "Pattrens/siuts", "numberous", "advise", "Engineerand", "creats", "trasmit", "TOUR SPACE" → "YOUR SPACE". Confirm with the client.
