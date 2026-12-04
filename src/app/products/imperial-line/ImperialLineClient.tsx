@@ -44,9 +44,15 @@ import {
   fireRatedBlocks,
   thinlineSizeMatrix,
   premiereSizeMatrix,
+  thinlineSeriesInfo,
+  premiereSeriesInfo,
+  thinlinePhysicalData,
+  premierePhysicalData,
+  physicalDataFootnotes,
   accessoriesList,
   imperialFaqs,
   type ImperialPattern,
+  type PhysicalDesignRow,
 } from '@/data/imperialLine';
 import { company } from '@/data/content';
 import { colors, fluid, fonts, gutter, maxContent, shadows } from '@/theme/tokens';
@@ -285,11 +291,11 @@ export default function ImperialLineClient() {
             >
               {([
                 ['all', 'All Imperial Products'],
-                ['thinline', '3" THINLINE® Series (7)'],
-                ['premiere', '4" PREMIERE® Series (8)'],
-                ['shapes', '4" Premiere Shapes (5)'],
-                ['fire', 'Fire-Rated Blocks (5)'],
-                ['accessories', 'Installation Hardware (8)'],
+                ['thinline', `3" THINLINE® Series (${thinlinePatterns.length})`],
+                ['premiere', `4" PREMIERE® Series (${premierePatterns.length})`],
+                ['shapes', `4" Premiere Shapes (${premiereShapes.length})`],
+                ['fire', `Fire-Rated Blocks (${fireRatedBlocks.length})`],
+                ['accessories', `Installation Hardware (${accessoriesList.length})`],
               ] as const).map(([k, label]) => {
                 const active = tab === k;
                 return (
@@ -321,16 +327,37 @@ export default function ImperialLineClient() {
           {/* 3" THINLINE® Series Grid */}
           {(tab === 'all' || tab === 'thinline') && (
             <Box sx={{ mb: 8 }}>
-              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 3, borderBottom: `2px solid ${colors.primary}`, pb: 1.5 }}>
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center', justifyContent: 'space-between', mb: 2.5, borderBottom: `2px solid ${colors.primary}`, pb: 1.5 }}>
                 <Box>
                   <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, textTransform: 'uppercase' }}>
-                    3" THINLINE® Series
+                    {thinlineSeriesInfo.title}
                   </Typography>
                   <Typography sx={{ fontFamily: fonts.ui, fontSize: 14, color: colors.body }}>
                     Actual thickness: 3⅛" · Lightweight & energy saving · Sized for 8×8, 6×8, 6×6, 4×8
                   </Typography>
                 </Box>
-                <Chip label="Residential & Partition" sx={{ bgcolor: 'rgba(0,74,173,.08)', color: colors.primary, fontFamily: fonts.ui, fontWeight: 700 }} />
+                <Chip label="Residential & Light Commercial" sx={{ bgcolor: 'rgba(0,74,173,.08)', color: colors.primary, fontFamily: fonts.ui, fontWeight: 700 }} />
+              </Box>
+
+              {/* Official Series Description & Options */}
+              <Box sx={{ bgcolor: colors.surfaceAlt, border: `1px solid ${colors.border}`, p: { xs: 2, md: 2.5 }, mb: 3.5 }}>
+                <Typography sx={{ fontFamily: fonts.body, fontSize: 14.5, color: colors.body, lineHeight: 1.55, mb: 1.5 }}>
+                  {thinlineSeriesInfo.description}
+                </Typography>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1 }}>
+                  <Typography sx={{ fontFamily: fonts.ui, fontSize: 12.5, fontWeight: 700, color: colors.label, mr: 0.5 }}>
+                    Options may include:
+                  </Typography>
+                  {thinlineSeriesInfo.options.map((opt) => (
+                    <Chip
+                      key={opt}
+                      icon={<CheckCircleRounded sx={{ fontSize: 15, color: `${colors.primary} !important` }} />}
+                      label={opt}
+                      size="small"
+                      sx={{ borderRadius: 0, bgcolor: '#fff', border: `1px solid ${colors.border}`, fontFamily: fonts.ui, fontWeight: 600, fontSize: 12 }}
+                    />
+                  ))}
+                </Box>
               </Box>
 
               <Grid container spacing={{ xs: 2.5, md: 3.5 }}>
@@ -346,16 +373,37 @@ export default function ImperialLineClient() {
           {/* 4" PREMIERE® Series Grid */}
           {(tab === 'all' || tab === 'premiere') && (
             <Box sx={{ mb: 8 }}>
-              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 3, borderBottom: `2px solid ${colors.primary}`, pb: 1.5 }}>
+              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center', justifyContent: 'space-between', mb: 2.5, borderBottom: `2px solid ${colors.primary}`, pb: 1.5 }}>
                 <Box>
                   <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, textTransform: 'uppercase' }}>
-                    4" PREMIERE® Series
+                    {premiereSeriesInfo.title}
                   </Typography>
                   <Typography sx={{ fontFamily: fonts.ui, fontSize: 14, color: colors.body }}>
                     Actual thickness: 3⅞" · Maximum commercial structural stability, sound deadening, and shape compatibility
                   </Typography>
                 </Box>
                 <Chip label="Commercial & Architectural" sx={{ bgcolor: 'rgba(0,74,173,.08)', color: colors.primary, fontFamily: fonts.ui, fontWeight: 700 }} />
+              </Box>
+
+              {/* Official Series Description & Options */}
+              <Box sx={{ bgcolor: colors.surfaceAlt, border: `1px solid ${colors.border}`, p: { xs: 2, md: 2.5 }, mb: 3.5 }}>
+                <Typography sx={{ fontFamily: fonts.body, fontSize: 14.5, color: colors.body, lineHeight: 1.55, mb: 1.5 }}>
+                  {premiereSeriesInfo.description}
+                </Typography>
+                <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1 }}>
+                  <Typography sx={{ fontFamily: fonts.ui, fontSize: 12.5, fontWeight: 700, color: colors.label, mr: 0.5 }}>
+                    Options may include:
+                  </Typography>
+                  {premiereSeriesInfo.options.map((opt) => (
+                    <Chip
+                      key={opt}
+                      icon={<CheckCircleRounded sx={{ fontSize: 15, color: `${colors.primary} !important` }} />}
+                      label={opt}
+                      size="small"
+                      sx={{ borderRadius: 0, bgcolor: '#fff', border: `1px solid ${colors.border}`, fontFamily: fonts.ui, fontWeight: 600, fontSize: 12 }}
+                    />
+                  ))}
+                </Box>
               </Box>
 
               <Grid container spacing={{ xs: 2.5, md: 3.5 }}>
@@ -734,12 +782,28 @@ export default function ImperialLineClient() {
               </Paper>
             </Grid>
           </Grid>
+
+          {/* Full Physical & Design Data Tables */}
+          <Box sx={{ mt: 6, display: 'grid', gap: 5 }}>
+            <PhysicalDataTable
+              title='3" Thinline® Series Physical & Design Data'
+              badge="Depth: 3⅛&quot; Actual · 24 Configurations"
+              rows={thinlinePhysicalData}
+              footnotes={physicalDataFootnotes.slice(0, 5)}
+            />
+            <PhysicalDataTable
+              title='4" Premiere™ Series Physical & Design Data'
+              badge="Depth: 3⅞&quot; Actual · 24 Configurations"
+              rows={premierePhysicalData}
+              footnotes={physicalDataFootnotes}
+            />
+          </Box>
         </Section>
 
         {/* Brochure Gallery High-Res Section */}
         <Section sx={{ bgcolor: '#fff', py: { xs: 7, md: 9 } }}>
           <Box sx={{ textAlign: 'center', maxWidth: 960, mx: 'auto', mb: 5 }}>
-            <SectionTitle>Official Seves Glass Block Imperial Brochure</SectionTitle>
+            <SectionTitle>Official Seves Glass Block Imperial Brochure & Applications</SectionTitle>
             <SubCopy sx={{ mt: 0.5 }}>
               Referenced directly from Seves Glass Block North America documentation. First Impression Glass maintains direct factory stocking distribution for all showcased series.
             </SubCopy>
@@ -749,12 +813,12 @@ export default function ImperialLineClient() {
             <Grid size={{ xs: 12, md: 6 }}>
               <Box sx={{ p: 2, border: `1.5px solid ${colors.border}`, bgcolor: colors.surfaceAlt }}>
                 <Typography sx={{ fontFamily: fonts.heading, fontSize: 18, color: colors.heading, mb: 1.5, fontWeight: 600 }}>
-                  Page 1: Patterns & Sizes Guide (3" Thinline & 4" Premiere)
+                  3" Thinline® Series Specification Sheet
                 </Typography>
-                <Box sx={{ position: 'relative', width: '100%', aspectRatio: '1024 / 792', bgcolor: '#fff', overflow: 'hidden' }}>
+                <Box sx={{ position: 'relative', width: '100%', aspectRatio: '844 / 616', bgcolor: '#fff', overflow: 'hidden' }}>
                   <Image
-                    src="/images/seves-imperial-patterns-chart.jpg"
-                    alt="Seves Glass Block Imperial Line Patterns and Sizes official catalog chart"
+                    src="/images/imperial/thinline-series-page.jpg"
+                    alt='Seves Glass Block 3" Thinline Series patterns and options'
                     fill
                     style={{ objectFit: 'contain' }}
                     sizes="(max-width: 900px) 100vw, 580px"
@@ -766,12 +830,46 @@ export default function ImperialLineClient() {
             <Grid size={{ xs: 12, md: 6 }}>
               <Box sx={{ p: 2, border: `1.5px solid ${colors.border}`, bgcolor: colors.surfaceAlt }}>
                 <Typography sx={{ fontFamily: fonts.heading, fontSize: 18, color: colors.heading, mb: 1.5, fontWeight: 600 }}>
-                  Page 2: Accessories, Mortar / Silicone Systems & Applications
+                  4" Premiere™ Series Specification Sheet
                 </Typography>
-                <Box sx={{ position: 'relative', width: '100%', aspectRatio: '1024 / 786', bgcolor: '#fff', overflow: 'hidden' }}>
+                <Box sx={{ position: 'relative', width: '100%', aspectRatio: '802 / 866', bgcolor: '#fff', overflow: 'hidden' }}>
                   <Image
-                    src="/images/seves-imperial-brochure.jpg"
-                    alt="Seves Glass Block Imperial Line brochure cover and accessories"
+                    src="/images/imperial/premiere-series-page.jpg"
+                    alt='Seves Glass Block 4" Premiere Series patterns and options'
+                    fill
+                    style={{ objectFit: 'contain' }}
+                    sizes="(max-width: 900px) 100vw, 580px"
+                  />
+                </Box>
+              </Box>
+            </Grid>
+
+            <Grid size={{ xs: 12, md: 6 }}>
+              <Box sx={{ p: 2, border: `1.5px solid ${colors.border}`, bgcolor: colors.surfaceAlt }}>
+                <Typography sx={{ fontFamily: fonts.heading, fontSize: 18, color: colors.heading, mb: 1.5, fontWeight: 600 }}>
+                  Architectural Applications & Project Showcase
+                </Typography>
+                <Box sx={{ position: 'relative', width: '100%', aspectRatio: '828 / 895', bgcolor: '#fff', overflow: 'hidden' }}>
+                  <Image
+                    src="/images/imperial/imperial-applications.jpg"
+                    alt="Seves Glass Block architectural installations including ENLACE Chicago"
+                    fill
+                    style={{ objectFit: 'contain' }}
+                    sizes="(max-width: 900px) 100vw, 580px"
+                  />
+                </Box>
+              </Box>
+            </Grid>
+
+            <Grid size={{ xs: 12, md: 6 }}>
+              <Box sx={{ p: 2, border: `1.5px solid ${colors.border}`, bgcolor: colors.surfaceAlt }}>
+                <Typography sx={{ fontFamily: fonts.heading, fontSize: 18, color: colors.heading, mb: 1.5, fontWeight: 600 }}>
+                  Patterns, Sizes & Accessories Reference Chart
+                </Typography>
+                <Box sx={{ position: 'relative', width: '100%', aspectRatio: '1024 / 792', bgcolor: '#fff', overflow: 'hidden' }}>
+                  <Image
+                    src="/images/seves-imperial-patterns-chart.jpg"
+                    alt="Seves Glass Block Imperial Line Patterns and Sizes official catalog chart"
                     fill
                     style={{ objectFit: 'contain' }}
                     sizes="(max-width: 900px) 100vw, 580px"
@@ -985,5 +1083,96 @@ function ProductCard({ pattern }: { pattern: ImperialPattern }) {
         </Box>
       </Box>
     </Box>
+  );
+}
+
+function PhysicalDataTable({
+  title,
+  badge,
+  rows,
+  footnotes,
+}: {
+  title: string;
+  badge: string;
+  rows: PhysicalDesignRow[];
+  footnotes: string[];
+}) {
+  return (
+    <Paper sx={{ p: { xs: 2, md: 3.5 }, borderRadius: 0, boxShadow: shadows.card }}>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1.5, justifyContent: 'space-between', alignItems: 'center', mb: 2 }}>
+        <Typography variant="h3" sx={{ fontFamily: fonts.heading, fontSize: fluid(20, 26), color: colors.heading }}>
+          {title}
+        </Typography>
+        <Chip label={badge} size="small" sx={{ bgcolor: colors.primary, color: '#fff', fontFamily: fonts.ui, fontWeight: 700, borderRadius: 0 }} />
+      </Box>
+      <TableContainer sx={{ maxWidth: '100%', overflowX: 'auto' }}>
+        <Table size="small" sx={{ minWidth: 960 }}>
+          <TableHead>
+            <TableRow sx={{ bgcolor: '#143066' }}>
+              {[
+                'Glass Block',
+                'Actual Block Size¹',
+                'Weight (lb)',
+                'Installed Weight (lb/ft²)',
+                'Pieces / sq. ft.',
+                'U-Value² (BTU/hr·ft²·°F)',
+                'R-Value² (hr·ft²·°F/BTU)',
+                'Visible Light Trans.³ (%)',
+                'Shading Coeff.⁴',
+                'Sound S.T.C. (dB)',
+                'Solar Heat Gain⁵ (%)',
+                'Fire Rating (min)',
+              ].map((col, idx) => (
+                <TableCell
+                  key={col}
+                  align={idx <= 1 ? 'left' : 'center'}
+                  sx={{
+                    fontFamily: fonts.ui,
+                    fontWeight: 700,
+                    fontSize: 11.5,
+                    color: idx === 0 ? '#ffd54f' : '#fff',
+                    lineHeight: 1.25,
+                    py: 1.25,
+                    px: 1,
+                    whiteSpace: idx <= 1 ? 'nowrap' : 'normal',
+                  }}
+                >
+                  {col}
+                </TableCell>
+              ))}
+            </TableRow>
+          </TableHead>
+          <TableBody>
+            {rows.map((r, i) => (
+              <TableRow key={r.block} hover sx={{ bgcolor: i % 2 === 1 ? '#f5f6f8' : '#fff' }}>
+                <TableCell sx={{ fontFamily: fonts.ui, fontWeight: 700, fontSize: 12.5, color: colors.heading, whiteSpace: 'nowrap' }}>
+                  {r.block}
+                </TableCell>
+                <TableCell sx={{ fontFamily: fonts.ui, fontSize: 12, color: colors.body, whiteSpace: 'nowrap' }}>
+                  {r.actualSize}
+                </TableCell>
+                <TableCell align="center" sx={{ fontFamily: fonts.ui, fontSize: 12 }}>{r.weightLb}</TableCell>
+                <TableCell align="center" sx={{ fontFamily: fonts.ui, fontSize: 12 }}>{r.installedWeight}</TableCell>
+                <TableCell align="center" sx={{ fontFamily: fonts.ui, fontSize: 12 }}>{r.piecesPerSqFt}</TableCell>
+                <TableCell align="center" sx={{ fontFamily: fonts.ui, fontSize: 12 }}>{r.uValue}</TableCell>
+                <TableCell align="center" sx={{ fontFamily: fonts.ui, fontSize: 12 }}>{r.rValue}</TableCell>
+                <TableCell align="center" sx={{ fontFamily: fonts.ui, fontSize: 12, fontWeight: 700, color: colors.primary }}>{r.vlt}</TableCell>
+                <TableCell align="center" sx={{ fontFamily: fonts.ui, fontSize: 12 }}>{r.shadingCoeff}</TableCell>
+                <TableCell align="center" sx={{ fontFamily: fonts.ui, fontSize: 12 }}>{r.stc}</TableCell>
+                <TableCell align="center" sx={{ fontFamily: fonts.ui, fontSize: 12 }}>{r.shgc}</TableCell>
+                <TableCell align="center" sx={{ fontFamily: fonts.ui, fontSize: 12, fontWeight: 700 }}>{r.fireRating}</TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+      </TableContainer>
+      <Box sx={{ mt: 2, pt: 1.5, borderTop: '1px solid rgba(0,0,0,.08)', display: 'grid', gap: 0.4 }}>
+        {footnotes.map((fn) => (
+          <Typography key={fn} sx={{ fontFamily: fonts.ui, fontSize: 11.5, color: colors.label, lineHeight: 1.4 }}>
+            {fn}
+          </Typography>
+        ))}
+      </Box>
+    </Paper>
   );
 }

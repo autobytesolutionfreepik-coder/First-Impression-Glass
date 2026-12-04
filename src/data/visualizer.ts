@@ -66,8 +66,12 @@ export const blockStyles: Record<string, BlockStyle> = {
   cortina: { id: 'cortina', name: 'Cortina', pattern: 'cortina', tint: '#F0F5F8', frost: 0.15, privacy: 'High', light: 78, series: '4" Premiere' },
   'cross-ribbed': { id: 'cross-ribbed', name: 'Cross Ribbed', pattern: 'cross-ribbed', tint: '#EEF4F7', frost: 0.1, privacy: 'Medium', light: 80, series: '4" Premiere' },
   'light-diffusing': { id: 'light-diffusing', name: 'Light Diffusing', pattern: 'light-diffusing', tint: '#EDF3F6', frost: 0.22, privacy: 'Maximum', light: 58, series: '4" Premiere' },
-  arctic: { id: 'arctic', name: 'Arctic', pattern: 'frosted', tint: '#F3F7FA', frost: 0.8, privacy: 'Maximum', light: 60, series: '4" Premiere' },
+  arctic: { id: 'arctic', name: 'Arctic', pattern: 'frosted', tint: '#F3F7FA', frost: 0.8, privacy: 'Maximum', light: 67, series: '4" Premiere' },
   regent: { id: 'regent', name: 'Regent', pattern: 'regent', tint: '#EFF4F8', frost: 0.1, privacy: 'Medium', light: 70, series: '4" Premiere' },
+  tartan: { id: 'tartan', name: 'Tartan™', pattern: 'cross-ribbed', tint: '#EEF4F7', frost: 0.12, privacy: 'Medium', light: 67, series: '4" Premiere' },
+  icescapes: { id: 'icescapes', name: 'ICESCAPES®', pattern: 'cortina', tint: '#F0F5F8', frost: 0.15, privacy: 'High', light: 67, series: '4" Premiere' },
+  'cross-large': { id: 'cross-large', name: 'Cross Large', pattern: 'cross-ribbed', tint: '#EEF4F7', frost: 0.1, privacy: 'Medium', light: 55, series: '4" Premiere' },
+  argus: { id: 'argus', name: 'ARGUS®', pattern: 'reeded', tint: '#EDF3F6', frost: 0.08, privacy: 'Medium', light: 92, series: '4" Premiere' },
 };
 
 export const blockSizes: Record<string, BlockSize> = {
@@ -202,7 +206,7 @@ export const imperialVisualizerCategories: Category[] = [
     id: 'imperial-premiere-4',
     label: '4" PREMIERE® Series (3⅞" Depth)',
     description: 'Commercial-grade 4" glass blocks providing the highest structural stability, sound insulation, and maximum design flexibility with curved corners and shapes.',
-    styles: ['nubio', 'alpha', 'cortina', 'clarity', 'cross-ribbed', 'light-diffusing', 'arctic', 'regent'],
+    styles: ['nubio', 'alpha', 'cortina', 'clarity', 'cross-ribbed', 'light-diffusing', 'tartan', 'arctic', 'icescapes', 'cross-large', 'argus', 'regent'],
     sizes: ['8x8', '6x8', '6x6', '4x8', '12x12'],
     defaultStyle: 'nubio',
     defaultSize: '8x8',
