@@ -2,11 +2,9 @@
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
-import Container from '@mui/material/Container';
 import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
-import Image from 'next/image';
 import Link from 'next/link';
 import PhoneInTalkRounded from '@mui/icons-material/PhoneInTalkRounded';
 import Header from '@/components/layout/Header';
@@ -14,11 +12,31 @@ import Footer from '@/components/layout/Footer';
 import FloatingActions from '@/components/layout/FloatingActions';
 import MotionController from '@/components/ui/MotionController';
 import LeadForm from '@/components/ui/LeadForm';
+import ProductBlockCard from '@/components/ui/ProductBlockCard';
 import { Section } from '@/components/ui/Section';
 import { SectionTitle, SubCopy } from '@/components/ui/Typo';
 import { decoblocInfo } from '@/data/specialtyLines';
 import { company } from '@/data/content';
 import { colors, fluid, fonts, gutter, maxContent, shadows } from '@/theme/tokens';
+
+const DECOBLOC_IMAGES: Record<string, { image: string; visualizerHref: string }> = {
+  'DECOBLOC™ Wave': {
+    image: '/images/products/decobloc-wave.jpg',
+    visualizerHref: '/?category=decobloc&style=decobloc-wave&size=7.5x7.5#visualizer',
+  },
+  'DECOBLOC™ Clearview (Large)': {
+    image: '/images/products/decobloc-clearview-lg.jpg',
+    visualizerHref: '/?category=decobloc&style=decobloc-clearview&size=7.5x7.5#visualizer',
+  },
+  'DECOBLOC™ Clearview (Medium)': {
+    image: '/images/products/decobloc-clearview-md.jpg',
+    visualizerHref: '/?category=decobloc&style=decobloc-clearview&size=5.75x5.75#visualizer',
+  },
+  'DECOBLOC™ Clearview (Rectangular)': {
+    image: '/images/products/decobloc-clearview-rect.jpg',
+    visualizerHref: '/?category=decobloc&style=decobloc-clearview&size=7.5x3.5#visualizer',
+  },
+};
 
 export default function DecoblocClient() {
   return (
@@ -44,82 +62,77 @@ export default function DecoblocClient() {
               {decoblocInfo.description}
             </Typography>
             <Box sx={{ mt: 4, display: 'flex', flexWrap: 'wrap', gap: 2 }}>
-              <Button variant="contained" href="#decobloc-quote" sx={{ bgcolor: '#004AAD', color: '#fff', px: 3.5, py: 1.5, fontFamily: fonts.ui, fontWeight: 700, borderRadius: 0 }}>
+              <Button href="#decobloc-quote" variant="contained" size="large" sx={{ borderRadius: 0 }}>
                 Order DECOBLOC™
               </Button>
-              <Button variant="text" href={company.phoneHref} startIcon={<PhoneInTalkRounded sx={{ color: '#64B5F6' }} />} sx={{ color: '#fff', fontFamily: fonts.ui, fontWeight: 600 }}>
-                Call {company.phone}
+              <Button
+                href={`tel:${company.phoneHref}`}
+                variant="outlined"
+                size="large"
+                startIcon={<PhoneInTalkRounded />}
+                sx={{ borderRadius: 0, color: '#fff', borderColor: 'rgba(255,255,255,0.35)' }}
+              >
+                {company.phone}
               </Button>
             </Box>
           </Box>
         </Box>
 
-        <Section sx={{ bgcolor: '#fff', py: { xs: 6, md: 9 } }}>
-          <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, borderBottom: `2px solid ${colors.primary}`, pb: 1.5, mb: 3, textTransform: 'uppercase' }}>
-            Available Styles & Sizes
-          </Typography>
-          <Grid container spacing={2.5} sx={{ mb: 5 }}>
-            {decoblocInfo.items.map((item) => (
-              <Grid key={item.name} size={{ xs: 12, sm: 6, lg: 3 }}>
-                <Box sx={{ p: 2.5, border: `1.5px solid ${colors.border}`, bgcolor: colors.surfaceAlt, height: '100%' }}>
-                  <Typography variant="h3" sx={{ fontFamily: fonts.heading, fontSize: 19, fontWeight: 700, color: colors.heading }}>{item.name}</Typography>
-                  <Typography sx={{ fontFamily: fonts.ui, fontSize: 13, fontWeight: 700, color: colors.primary, my: 0.75 }}>{item.size}</Typography>
-                  <Typography sx={{ fontFamily: fonts.ui, fontSize: 13.5, color: colors.body }}>{item.note}</Typography>
-                </Box>
-              </Grid>
-            ))}
+        <Section sx={{ py: { xs: 6, md: 9 }, bgcolor: colors.surfaceAlt }}>
+          <SectionTitle>Available DECOBLOC™ Sizes &amp; Patterns</SectionTitle>
+          <SubCopy sx={{ mt: 1, mb: 4 }}>
+            Each hollow crafting block features an opening for lights, terrariums, keepsakes, or custom decor — preview any block in 3D.
+          </SubCopy>
+
+          <Grid container spacing={3}>
+            {decoblocInfo.items.map((item) => {
+              const meta = DECOBLOC_IMAGES[item.name] || DECOBLOC_IMAGES['DECOBLOC™ Wave'];
+              return (
+                <Grid size={{ xs: 12, sm: 6, md: 3 }} key={item.name}>
+                  <ProductBlockCard
+                    name={item.name}
+                    image={meta.image}
+                    description={item.note}
+                    sizes={[item.size]}
+                    badge="Crafting Block"
+                    visualizerHref={meta.visualizerHref}
+                  />
+                </Grid>
+              );
+            })}
           </Grid>
 
-          <Box sx={{ p: 3, border: `1.5px solid ${colors.border}`, bgcolor: colors.surfaceAlt, mb: 5 }}>
-            <Typography variant="h3" sx={{ fontFamily: fonts.heading, fontSize: 20, color: colors.heading, mb: 1.5 }}>
-              Design for the Inside and Outside (Plus Optional Display Stand)
+          <Paper elevation={0} sx={{ mt: 5, p: 4, borderRadius: 0, border: `1px solid ${colors.border}`, bgcolor: colors.surface, boxShadow: shadows.card }}>
+            <Typography sx={{ fontFamily: fonts.heading, fontWeight: 700, fontSize: 18, color: colors.heading, textTransform: 'uppercase', mb: 2 }}>
+              Popular Crafting &amp; Interior Decor Ideas
             </Typography>
             <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
               {decoblocInfo.designIdeas.map((idea) => (
-                <Chip key={idea} label={idea} sx={{ borderRadius: 0, bgcolor: '#fff', border: `1px solid ${colors.border}`, fontFamily: fonts.ui, fontWeight: 600 }} />
+                <Chip key={idea} label={idea} variant="outlined" sx={{ borderRadius: 0, fontFamily: fonts.ui, fontWeight: 600 }} />
               ))}
             </Box>
-          </Box>
-
-          <Grid container spacing={3}>
-            {[
-              { src: '/images/catalog/decobloc-1.jpg', title: 'DECOBLOC™ Crafting Blocks & Sizes' },
-              { src: '/images/catalog/decobloc-2.jpg', title: 'DECOBLOC™ Display Stand & Decor Ideas' },
-              { src: '/images/catalog/interior-applications.jpg', title: 'Interior Residential & Commercial Applications' },
-            ].map((img) => (
-              <Grid key={img.src} size={{ xs: 12, md: 4 }}>
-                <Box sx={{ p: 2, border: `1.5px solid ${colors.border}`, bgcolor: colors.surfaceAlt }}>
-                  <Typography sx={{ fontFamily: fonts.heading, fontSize: 16, fontWeight: 600, mb: 1 }}>{img.title}</Typography>
-                  <Box sx={{ position: 'relative', width: '100%', aspectRatio: '560 / 690', bgcolor: '#fff' }}>
-                    <Image src={img.src} alt={img.title} fill style={{ objectFit: 'contain' }} sizes="420px" />
-                  </Box>
-                </Box>
-              </Grid>
-            ))}
-          </Grid>
+          </Paper>
         </Section>
 
-        <Section id="decobloc-quote" sx={{ bgcolor: colors.surfaceAlt, py: { xs: 7, md: 10 } }}>
-          <Container maxWidth="md">
-            <Box sx={{ textAlign: 'center', mb: 4 }}>
-              <SectionTitle>Order DECOBLOC™ & Display Stands</SectionTitle>
-              <SubCopy sx={{ mt: 0.5 }}>Available in Wave and Clearview sizes for crafting, retail displays, and bulk event projects.</SubCopy>
-            </Box>
-            <Paper sx={{ p: { xs: 3, md: 5 }, borderRadius: 0, boxShadow: shadows.card }}>
-              <LeadForm
-                look="outlined"
-                source="decobloc-page"
-                submitLabel="Send DECOBLOC™ Inquiry"
-                fullWidthSubmit
-                fields={[
-                  { name: 'name', label: 'Full Name' },
-                  { name: 'email', label: 'Email Address', half: true },
-                  { name: 'phone', label: 'Phone Number', half: true },
-                  { name: 'message', label: 'Quantity, Size & Stand Requirements', rows: 4 },
-                ]}
-              />
-            </Paper>
-          </Container>
+        <Section id="decobloc-quote" sx={{ py: { xs: 6, md: 9 }, bgcolor: colors.surface }}>
+          <Box sx={{ maxWidth: 820, mx: 'auto' }}>
+            <SectionTitle>Order DECOBLOC™ Crafting Blocks</SectionTitle>
+            <SubCopy sx={{ mt: 1, mb: 3 }}>
+              Request case quantities, retail packs, or optional DECOBLOC™ display stands.
+            </SubCopy>
+            <LeadForm
+              source="decobloc-page"
+              look="filled"
+              submitLabel="Order DECOBLOC™"
+              fields={[
+                { name: 'name', label: 'Your Name', half: true },
+                { name: 'email', label: 'Email Address', half: true },
+                { name: 'phone', label: 'Phone Number', half: true },
+                { name: 'subject', label: 'DECOBLOC™ Size / Pattern', half: true },
+                { name: 'message', label: 'Quantities & display stand requests...', rows: 4 },
+              ]}
+            />
+          </Box>
         </Section>
       </main>
       <Footer />

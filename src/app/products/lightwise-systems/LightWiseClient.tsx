@@ -2,25 +2,46 @@
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import Chip from '@mui/material/Chip';
-import Container from '@mui/material/Container';
 import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
 import Typography from '@mui/material/Typography';
-import Image from 'next/image';
 import Link from 'next/link';
-import CheckCircleRounded from '@mui/icons-material/CheckCircleRounded';
 import PhoneInTalkRounded from '@mui/icons-material/PhoneInTalkRounded';
-import ShieldOutlined from '@mui/icons-material/ShieldOutlined';
+import VerifiedRounded from '@mui/icons-material/VerifiedRounded';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import FloatingActions from '@/components/layout/FloatingActions';
 import MotionController from '@/components/ui/MotionController';
 import LeadForm from '@/components/ui/LeadForm';
+import ProductBlockCard from '@/components/ui/ProductBlockCard';
 import { Section } from '@/components/ui/Section';
 import { SectionTitle, SubCopy } from '@/components/ui/Typo';
 import { lightWiseSystems } from '@/data/specialtyLines';
 import { company } from '@/data/content';
 import { colors, fluid, fonts, gutter, maxContent, shadows } from '@/theme/tokens';
+
+const SYSTEM_MEDIA: Record<string, { image: string; visualizerHref: string; sizes: string[] }> = {
+  hurricane: {
+    image: '/images/products/lw-hurricane-panel.jpg',
+    visualizerHref: '/?category=high-performance&style=thickset-nubio&size=8x8#visualizer',
+    sizes: ['4\'×4\' (100 PSF)', '4\'×8\' (80 PSF)', '6\'×6\' (68 PSF)', 'Custom 8" Increments'],
+  },
+  tornado: {
+    image: '/images/products/lw-tornado-panel.jpg',
+    visualizerHref: '/?category=high-performance&style=vistabrik-clear&size=8x8#visualizer',
+    sizes: ['8" × 8" × 3" Laminated VISTABRIK®', 'Custom Steel-Framed Sizes'],
+  },
+  blast: {
+    image: '/images/products/lw-blast-panel.jpg',
+    visualizerHref: '/?category=high-performance&style=thickset-nubio&size=8x8#visualizer',
+    sizes: ['4\' × 4\' to 8\' × 8\' Tested Panels', 'Custom Aluminum Frame Sizes'],
+  },
+  'security-detention': {
+    image: '/images/products/lw-security-panel.jpg',
+    visualizerHref: '/?category=high-performance&style=vistabrik-clear&size=8x8#visualizer',
+    sizes: ['4" × 8" × 3"', '6" × 8" × 3"', '8" × 8" × 3"', 'Custom Steel-Grid Panels'],
+  },
+};
 
 export default function LightWiseClient() {
   return (
@@ -32,134 +53,143 @@ export default function LightWiseClient() {
             <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, fontFamily: fonts.ui, fontSize: 13, color: '#90caf9', mb: 3 }}>
               <Link href="/" style={{ color: '#90caf9', textDecoration: 'none' }}>Home</Link>
               <span>/</span>
-              <Link href="/#lightwise-systems" style={{ color: '#90caf9', textDecoration: 'none' }}>Products</Link>
+              <Link href="/#lightwise" style={{ color: '#90caf9', textDecoration: 'none' }}>Products</Link>
               <span>/</span>
-              <Typography component="span" sx={{ color: '#fff', fontWeight: 600, fontSize: 13 }}>LightWise® Systems</Typography>
+              <Typography component="span" sx={{ color: '#fff', fontWeight: 600, fontSize: 13 }}>LightWise® Architectural Systems</Typography>
             </Box>
             <Typography sx={{ fontFamily: fonts.ui, fontSize: 12, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#64B5F6', mb: 1.5 }}>
-              SEVES LIGHTWISE® ARCHITECTURAL SYSTEMS
+              SEVES GLASS BLOCK® · ENGINEERED ARCHITECTURAL WINDOWS
             </Typography>
-            <Typography variant="h1" sx={{ fontFamily: fonts.heading, fontWeight: 700, fontSize: fluid(32, 56), lineHeight: 1.08, textTransform: 'uppercase' }}>
-              Hurricane, Tornado & Blast-Resistant Glass Block
+            <Typography variant="h1" sx={{ fontFamily: fonts.heading, fontWeight: 700, fontSize: fluid(34, 58), lineHeight: 1.08, textTransform: 'uppercase' }}>
+              LightWise® Architectural Systems
             </Typography>
             <Typography sx={{ mt: 2.5, fontFamily: fonts.body, fontSize: fluid(15.5, 20), lineHeight: 1.5, color: 'rgba(255,255,255,0.85)', maxWidth: 880 }}>
-              Pre-assembled, code-certified architectural glass block window and panel systems engineered for coastal hurricane zones, 250 MPH tornado safe rooms, and GSA/DOD blast protection.
+              Factory-assembled, pre-engineered glass block window systems certified for Hurricane, Tornado (250 MPH / FEMA 361), Blast (DOD / GSA / ASTM F1642), and Security &amp; Detention (UL-752 Ballistic) applications.
             </Typography>
             <Box sx={{ mt: 4, display: 'flex', flexWrap: 'wrap', gap: 2 }}>
-              <Button variant="contained" href="#lightwise-quote" sx={{ bgcolor: '#004AAD', color: '#fff', px: 3.5, py: 1.5, fontFamily: fonts.ui, fontWeight: 700, borderRadius: 0 }}>
+              <Button href="#lightwise-quote" variant="contained" size="large" sx={{ borderRadius: 0 }}>
                 Request Engineering Quote
               </Button>
-              <Button variant="text" href={company.phoneHref} startIcon={<PhoneInTalkRounded sx={{ color: '#64B5F6' }} />} sx={{ color: '#fff', fontFamily: fonts.ui, fontWeight: 600 }}>
-                Call {company.phone}
+              <Button
+                href={`tel:${company.phoneHref}`}
+                variant="outlined"
+                size="large"
+                startIcon={<PhoneInTalkRounded />}
+                sx={{ borderRadius: 0, color: '#fff', borderColor: 'rgba(255,255,255,0.35)' }}
+              >
+                {company.phone}
               </Button>
             </Box>
           </Box>
         </Box>
 
-        <Section sx={{ bgcolor: '#fff', py: { xs: 6, md: 9 } }}>
-          <Box sx={{ display: 'grid', gap: 8 }}>
-            {lightWiseSystems.map((sys) => (
-              <Box key={sys.id} id={sys.id} sx={{ pb: 6, borderBottom: `1px solid ${colors.border}` }}>
-                <Box sx={{ display: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', gap: 2, mb: 2 }}>
-                  <Box>
-                    <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 34), color: colors.heading, textTransform: 'uppercase' }}>
-                      {sys.title}
-                    </Typography>
-                    <Typography sx={{ fontFamily: fonts.heading, fontSize: 18, color: colors.primary, fontWeight: 600 }}>
-                      {sys.tagline}
-                    </Typography>
-                  </Box>
-                  <Chip icon={<ShieldOutlined sx={{ fontSize: 16 }} />} label="Factory Assembled · Code Approved" sx={{ bgcolor: 'rgba(0,74,173,.08)', color: colors.primary, borderRadius: 0, fontWeight: 700 }} />
-                </Box>
-
-                <Typography sx={{ fontFamily: fonts.body, fontSize: 15, color: colors.body, lineHeight: 1.6, mb: 3, maxWidth: 960 }}>
-                  {sys.summary}
-                </Typography>
-
-                <Grid container spacing={3} sx={{ mb: 4 }}>
-                  <Grid size={{ xs: 12, md: 4 }}>
-                    <Box sx={{ p: 2.5, bgcolor: colors.surfaceAlt, border: `1px solid ${colors.border}`, height: '100%' }}>
-                      <Typography sx={{ fontFamily: fonts.heading, fontWeight: 700, fontSize: 17, color: colors.heading, mb: 1.5 }}>
-                        Code Approvals & Standards
-                      </Typography>
-                      <Box sx={{ display: 'grid', gap: 1 }}>
-                        {sys.approvals.map((a) => (
-                          <Box key={a} sx={{ display: 'flex', gap: 1, alignItems: 'flex-start' }}>
-                            <CheckCircleRounded sx={{ fontSize: 16, color: colors.primary, mt: '2px', flexShrink: 0 }} />
-                            <Typography sx={{ fontFamily: fonts.ui, fontSize: 13, color: colors.body }}>{a}</Typography>
-                          </Box>
-                        ))}
-                      </Box>
-                    </Box>
-                  </Grid>
-                  <Grid size={{ xs: 12, md: 4 }}>
-                    <Box sx={{ p: 2.5, bgcolor: colors.surfaceAlt, border: `1px solid ${colors.border}`, height: '100%' }}>
-                      <Typography sx={{ fontFamily: fonts.heading, fontWeight: 700, fontSize: 17, color: colors.heading, mb: 1.5 }}>
-                        Performance & Patterns
-                      </Typography>
-                      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, mb: 2 }}>
-                        {sys.patterns.map((p) => (
-                          <Chip key={p} label={p} size="small" sx={{ borderRadius: 0, bgcolor: '#fff', border: `1px solid ${colors.border}`, fontFamily: fonts.ui, fontWeight: 700 }} />
-                        ))}
-                      </Box>
-                      <Box sx={{ display: 'grid', gap: 0.75 }}>
-                        {sys.ratings.map((r) => (
-                          <Typography key={r} sx={{ fontFamily: fonts.ui, fontSize: 13, fontWeight: 600, color: colors.heading }}>• {r}</Typography>
-                        ))}
-                      </Box>
-                    </Box>
-                  </Grid>
-                  <Grid size={{ xs: 12, md: 4 }}>
-                    <Box sx={{ p: 2.5, bgcolor: colors.surfaceAlt, border: `1px solid ${colors.border}`, height: '100%' }}>
-                      <Typography sx={{ fontFamily: fonts.heading, fontWeight: 700, fontSize: 17, color: colors.heading, mb: 1.5 }}>
-                        System Features
-                      </Typography>
-                      <Box sx={{ display: 'grid', gap: 1 }}>
-                        {sys.features.map((f) => (
-                          <Typography key={f} sx={{ fontFamily: fonts.ui, fontSize: 13, color: colors.body }}>• {f}</Typography>
-                        ))}
-                      </Box>
-                    </Box>
-                  </Grid>
+        <Section sx={{ py: { xs: 6, md: 9 }, bgcolor: colors.surfaceAlt }}>
+          <SectionTitle>All LightWise® Architectural Systems</SectionTitle>
+          <SubCopy sx={{ mt: 1, mb: 4 }}>
+            Inspect each engineered panel system individually or launch its glass block assembly in our 3D Visualizer.
+          </SubCopy>
+          <Grid container spacing={3}>
+            {lightWiseSystems.map((sys) => {
+              const media = SYSTEM_MEDIA[sys.id] || SYSTEM_MEDIA.hurricane;
+              return (
+                <Grid size={{ xs: 12, sm: 6, lg: 3 }} key={sys.id}>
+                  <ProductBlockCard
+                    name={sys.title}
+                    image={media.image}
+                    description={sys.summary}
+                    sizes={media.sizes}
+                    badge={sys.tagline}
+                    visualizerHref={media.visualizerHref}
+                  />
                 </Grid>
-
-                <Grid container spacing={3}>
-                  {sys.images.map((src, idx) => (
-                    <Grid key={src} size={{ xs: 12, md: 6 }}>
-                      <Box sx={{ p: 2, border: `1.5px solid ${colors.border}`, bgcolor: colors.surfaceAlt }}>
-                        <Box sx={{ position: 'relative', width: '100%', aspectRatio: '560 / 690', bgcolor: '#fff' }}>
-                          <Image src={src} alt={`${sys.title} specification sheet ${idx + 1}`} fill style={{ objectFit: 'contain' }} sizes="560px" />
-                        </Box>
-                      </Box>
-                    </Grid>
-                  ))}
-                </Grid>
-              </Box>
-            ))}
-          </Box>
+              );
+            })}
+          </Grid>
         </Section>
 
-        <Section id="lightwise-quote" sx={{ bgcolor: colors.surfaceAlt, py: { xs: 7, md: 10 } }}>
-          <Container maxWidth="md">
-            <Box sx={{ textAlign: 'center', mb: 4 }}>
-              <SectionTitle>Request LightWise® Architectural Systems Pricing</SectionTitle>
-              <SubCopy sx={{ mt: 0.5 }}>Speak with our Red Oak, TX team for Hurricane, Tornado (FEMA 361), and Blast-Resistant pre-assembled panels.</SubCopy>
-            </Box>
-            <Paper sx={{ p: { xs: 3, md: 5 }, borderRadius: 0, boxShadow: shadows.card }}>
-              <LeadForm
-                look="outlined"
-                source="lightwise-systems-page"
-                submitLabel="Send LightWise® Inquiry"
-                fullWidthSubmit
-                fields={[
-                  { name: 'name', label: 'Full Name' },
-                  { name: 'email', label: 'Email Address', half: true },
-                  { name: 'phone', label: 'Phone Number', half: true },
-                  { name: 'message', label: 'Project Details (Hurricane / Tornado / Blast, Panel Size, Pattern)', rows: 4 },
-                ]}
-              />
-            </Paper>
-          </Container>
+        {lightWiseSystems.map((sys, idx) => {
+          const media = SYSTEM_MEDIA[sys.id] || SYSTEM_MEDIA.hurricane;
+          return (
+            <Section key={sys.id} id={sys.id} sx={{ py: { xs: 6, md: 9 }, bgcolor: idx % 2 === 0 ? colors.surface : colors.surfaceAlt }}>
+              <Grid container spacing={5} sx={{ alignItems: 'stretch' }}>
+                <Grid size={{ xs: 12, lg: 4 }}>
+                  <ProductBlockCard
+                    name={sys.title}
+                    image={media.image}
+                    description={sys.summary}
+                    sizes={media.sizes}
+                    badge={sys.tagline}
+                    visualizerHref={media.visualizerHref}
+                  />
+                </Grid>
+
+                <Grid size={{ xs: 12, lg: 8 }}>
+                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1, mb: 2 }}>
+                    {sys.patterns.map((p) => (
+                      <Chip key={p} label={p} size="small" color="primary" sx={{ borderRadius: 0, fontFamily: fonts.ui, fontWeight: 700 }} />
+                    ))}
+                  </Box>
+
+                  <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontWeight: 700, fontSize: fluid(24, 34), color: colors.heading, textTransform: 'uppercase', mb: 1.5 }}>
+                    {sys.title}
+                  </Typography>
+                  <Typography sx={{ fontFamily: fonts.body, fontSize: 16, lineHeight: 1.65, color: colors.body, mb: 3 }}>
+                    {sys.summary}
+                  </Typography>
+
+                  <Grid container spacing={3}>
+                    <Grid size={{ xs: 12, md: 6 }}>
+                      <Paper elevation={0} sx={{ p: 3, borderRadius: 0, border: `1px solid ${colors.border}`, bgcolor: colors.surface, boxShadow: shadows.card, height: '100%' }}>
+                        <Typography sx={{ fontFamily: fonts.heading, fontWeight: 700, fontSize: 15, textTransform: 'uppercase', color: colors.heading, mb: 1.5 }}>
+                          Test Approvals &amp; Ratings
+                        </Typography>
+                        {sys.approvals.concat(sys.ratings).map((item) => (
+                          <Box key={item} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1, mb: 1 }}>
+                            <VerifiedRounded sx={{ fontSize: 17, color: colors.heading, mt: 0.3, flexShrink: 0 }} />
+                            <Typography sx={{ fontFamily: fonts.body, fontSize: 14, color: colors.body }}>{item}</Typography>
+                          </Box>
+                        ))}
+                      </Paper>
+                    </Grid>
+                    <Grid size={{ xs: 12, md: 6 }}>
+                      <Paper elevation={0} sx={{ p: 3, borderRadius: 0, border: `1px solid ${colors.border}`, bgcolor: colors.surface, boxShadow: shadows.card, height: '100%' }}>
+                        <Typography sx={{ fontFamily: fonts.heading, fontWeight: 700, fontSize: 15, textTransform: 'uppercase', color: colors.heading, mb: 1.5 }}>
+                          Key Engineering Features
+                        </Typography>
+                        {sys.features.map((feat) => (
+                          <Box key={feat} sx={{ display: 'flex', alignItems: 'flex-start', gap: 1, mb: 1 }}>
+                            <VerifiedRounded sx={{ fontSize: 17, color: colors.primaryAlt, mt: 0.3, flexShrink: 0 }} />
+                            <Typography sx={{ fontFamily: fonts.body, fontSize: 14, color: colors.body }}>{feat}</Typography>
+                          </Box>
+                        ))}
+                      </Paper>
+                    </Grid>
+                  </Grid>
+                </Grid>
+              </Grid>
+            </Section>
+          );
+        })}
+
+        <Section id="lightwise-quote" sx={{ py: { xs: 6, md: 9 }, bgcolor: colors.surfaceAlt }}>
+          <Box sx={{ maxWidth: 820, mx: 'auto' }}>
+            <SectionTitle>Request LightWise® Architectural Quote</SectionTitle>
+            <SubCopy sx={{ mt: 1, mb: 3 }}>
+              Specify Hurricane, Tornado, Blast, or Security &amp; Detention window schedules and dimensions.
+            </SubCopy>
+            <LeadForm
+              source="lightwise-systems-page"
+              look="filled"
+              submitLabel="Request Engineering Quote"
+              fields={[
+                { name: 'name', label: 'Your Name', half: true },
+                { name: 'email', label: 'Email Address', half: true },
+                { name: 'phone', label: 'Phone Number', half: true },
+                { name: 'subject', label: 'System (Hurricane / Tornado / Blast / Security)', half: true },
+                { name: 'message', label: 'Window schedule, opening dimensions & rating requirements...', rows: 4 },
+              ]}
+            />
+          </Box>
         </Section>
       </main>
       <Footer />

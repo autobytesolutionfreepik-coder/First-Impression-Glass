@@ -100,6 +100,24 @@ export default function Visualizer() {
   const [view, setView] = useState<WallView>('front');
   const [autoRotate, setAutoRotate] = useState(false);
   const [mood, setMood] = useState<'day' | 'evening'>('day');
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const cParam = params.get('category');
+    const sParam = params.get('style');
+    const szParam = params.get('size');
+    if (cParam) {
+      const foundCat = categories.find((c) => c.id === cParam);
+      if (foundCat) {
+        setCatId(foundCat.id);
+        setStyleId(sParam && foundCat.styles.includes(sParam) ? sParam : foundCat.defaultStyle);
+        setSizeId(szParam && foundCat.sizes.includes(szParam) ? szParam : foundCat.defaultSize);
+        return;
+      }
+    }
+    if (sParam && blockStyles[sParam]) setStyleId(sParam);
+    if (szParam && blockSizes[szParam]) setSizeId(szParam);
+  }, []);
   const [swatches, setSwatches] = useState<Record<string, string>>({});
   const [open, setOpen] = useState(false);
   const [inView, setInView] = useState(false);

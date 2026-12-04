@@ -14,7 +14,6 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
-import Image from 'next/image';
 import Link from 'next/link';
 import CheckCircleRounded from '@mui/icons-material/CheckCircleRounded';
 import PhoneInTalkRounded from '@mui/icons-material/PhoneInTalkRounded';
@@ -23,6 +22,7 @@ import Footer from '@/components/layout/Footer';
 import FloatingActions from '@/components/layout/FloatingActions';
 import MotionController from '@/components/ui/MotionController';
 import LeadForm from '@/components/ui/LeadForm';
+import ProductBlockCard from '@/components/ui/ProductBlockCard';
 import { Section } from '@/components/ui/Section';
 import { SectionTitle, SubCopy } from '@/components/ui/Typo';
 import {
@@ -38,6 +38,42 @@ import { company } from '@/data/content';
 import { colors, fluid, fonts, gutter, maxContent, shadows } from '@/theme/tokens';
 
 type FilterTab = 'all' | 'pegasus' | 'shapes' | 'colors' | 'data';
+
+const slug = (s: string) => s.toLowerCase().replace(/%/g, '').replace(/\s+/g, '-');
+
+const q19Items = [
+  { name: 'Pegasus Q19 · Neutro Wave', img: '/images/products/pegasus-neutro-wave.jpg', style: 'pegasus-neutro-wave' },
+  { name: 'Pegasus Q19 · Neutro Smooth', img: '/images/products/pegasus-neutro-smooth.jpg', style: 'pegasus-neutro-smooth' },
+  { name: 'Pegasus Q19 · Siena Wave', img: '/images/products/pegasus-siena-wave.jpg', style: 'pegasus-siena' },
+  { name: 'Pegasus Q19 · Siena Smooth', img: '/images/products/pegasus-siena-smooth.jpg', style: 'pegasus-siena' },
+  { name: 'Pegasus Q19 · Nordica Wave', img: '/images/products/pegasus-nordica-wave.jpg', style: 'pegasus-nordica' },
+  { name: 'Pegasus Q19 · Nordica Smooth', img: '/images/products/pegasus-nordica-smooth.jpg', style: 'pegasus-nordica' },
+  { name: 'Pegasus Q19 · Blue Wave', img: '/images/products/pegasus-blue-wave.jpg', style: 'pegasus-blue' },
+  { name: 'Pegasus Q19 · Blue Smooth', img: '/images/products/pegasus-blue-smooth.jpg', style: 'pegasus-blue' },
+];
+
+const r09Items = [
+  { name: 'Pegasus R09 · Blue Wave', img: '/images/products/pegasus-r09-blue.jpg', style: 'pegasus-blue' },
+  { name: 'Pegasus R09 · Nordica Wave', img: '/images/products/pegasus-r09-nordica.jpg', style: 'pegasus-nordica' },
+  { name: 'Pegasus R09 · Siena Wave', img: '/images/products/pegasus-r09-siena.jpg', style: 'pegasus-siena' },
+  { name: 'Pegasus R09 · Neutro Wave', img: '/images/products/pegasus-r09-neutro-wave.jpg', style: 'pegasus-neutro-wave' },
+  { name: 'Pegasus R09 · Neutro Smooth', img: '/images/products/pegasus-r09-neutro-smooth.jpg', style: 'pegasus-neutro-smooth' },
+];
+
+const metalizedItems = [
+  { name: 'Pegasus Metalized · Blue Wave', img: '/images/products/pegasus-met-blue.jpg', style: 'pegasus-blue' },
+  { name: 'Pegasus Metalized · Nordica Wave', img: '/images/products/pegasus-met-nordica.jpg', style: 'pegasus-nordica' },
+  { name: 'Pegasus Metalized · Siena Wave', img: '/images/products/pegasus-met-siena.jpg', style: 'pegasus-siena' },
+  { name: 'Pegasus Metalized · Neutro Wave', img: '/images/products/pegasus-met-neutro-wave.jpg', style: 'pegasus-neutro-wave' },
+  { name: 'Pegasus Metalized · Neutro Smooth', img: '/images/products/pegasus-met-neutro-smooth.jpg', style: 'pegasus-neutro-smooth' },
+];
+
+const shapeImageMap: Record<string, string> = {
+  'Terminal Lineare': '/images/products/pegasus-terminal-lineare.jpg',
+  'Terminal Curvo': '/images/products/pegasus-terminal-curvo.jpg',
+  '90° Sharp Corner - Pegasus': '/images/products/pegasus-sharp-90.jpg',
+  'Angolare Corner': '/images/products/pegasus-angolare.jpg',
+};
 
 export default function DesignLineClient() {
   const [tab, setTab] = useState<FilterTab>('all');
@@ -87,8 +123,8 @@ export default function DesignLineClient() {
           <Box role="tablist" sx={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 1, mb: 6 }}>
             {([
               ['all', 'All Design Line'],
-              ['pegasus', 'Pegasus Q19 / R09 & Metalized'],
-              ['shapes', 'Special Shapes & Availability'],
+              ['pegasus', `Pegasus Q19, R09 & Metalized (${q19Items.length + r09Items.length + metalizedItems.length})`],
+              ['shapes', `Special Shapes (${pegasusSpecialShapes.length})`],
               ['colors', 'New Color (16) & Mendini (16)'],
               ['data', 'Pegasus Physical Data'],
             ] as const).map(([k, label]) => {
@@ -116,130 +152,126 @@ export default function DesignLineClient() {
             })}
           </Box>
 
-          {/* Pegasus Q19 / R09 & Metalized */}
           {(tab === 'all' || tab === 'pegasus') && (
             <Box sx={{ mb: 8 }}>
               <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, borderBottom: `2px solid ${colors.primary}`, pb: 1.5, mb: 3, textTransform: 'uppercase' }}>
-                Pegasus Q19, R09 & Pegasus Metalized
+                Pegasus Q19 · 19cm × 19cm × 8cm (7.5&quot; × 7.5&quot; × 3&quot;)
               </Typography>
-              <Grid container spacing={3} sx={{ mb: 4 }}>
-                {pegasusFormats.map((pf) => (
-                  <Grid key={pf.name} size={{ xs: 12, md: 6 }}>
-                    <Box sx={{ p: 3, border: `1.5px solid ${colors.border}`, bgcolor: colors.surfaceAlt, height: '100%' }}>
-                      <Typography variant="h3" sx={{ fontFamily: fonts.heading, fontSize: 22, color: colors.heading, fontWeight: 700 }}>{pf.name}</Typography>
-                      <Typography sx={{ fontFamily: fonts.ui, fontSize: 13, fontWeight: 700, color: colors.primary, mb: 1 }}>{pf.size}</Typography>
-                      <Typography sx={{ fontFamily: fonts.body, fontSize: 14, color: colors.body, mb: 2 }}>{pf.description}</Typography>
-                      <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75 }}>
-                        {pf.variants.map((v) => (
-                          <Chip key={v} label={v} size="small" sx={{ borderRadius: 0, bgcolor: '#fff', border: `1px solid ${colors.border}`, fontFamily: fonts.ui, fontWeight: 600 }} />
-                        ))}
-                      </Box>
-                    </Box>
+              <Grid container spacing={{ xs: 2.5, md: 3 }} sx={{ mb: 6 }}>
+                {q19Items.map((item) => (
+                  <Grid key={item.name} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+                    <ProductBlockCard
+                      name={item.name}
+                      image={item.img}
+                      description={pegasusFormats[0].description}
+                      sizes={['19cm × 19cm × 8cm', '7.5" × 7.5" × 3"']}
+                      badge="Pegasus Q19"
+                      visualizerHref={`/?category=design-line&style=${item.style}&size=7.5x7.5#visualizer`}
+                    />
                   </Grid>
                 ))}
               </Grid>
-              <Grid container spacing={3}>
-                <Grid size={{ xs: 12, md: 6 }}>
-                  <Box sx={{ p: 2, border: `1.5px solid ${colors.border}`, bgcolor: colors.surfaceAlt }}>
-                    <Typography sx={{ fontFamily: fonts.heading, fontSize: 17, fontWeight: 600, mb: 1 }}>Pegasus Q19 & R09 Overview</Typography>
-                    <Box sx={{ position: 'relative', width: '100%', aspectRatio: '560 / 690', bgcolor: '#fff' }}>
-                      <Image src="/images/catalog/design-pegasus.jpg" alt="Pegasus Q19 and R09 Design Line" fill style={{ objectFit: 'contain' }} sizes="560px" />
-                    </Box>
-                  </Box>
-                </Grid>
-                <Grid size={{ xs: 12, md: 6 }}>
-                  <Box sx={{ p: 2, border: `1.5px solid ${colors.border}`, bgcolor: colors.surfaceAlt }}>
-                    <Typography sx={{ fontFamily: fonts.heading, fontSize: 17, fontWeight: 600, mb: 1 }}>Pegasus Metalized Q19 & R09</Typography>
-                    <Box sx={{ position: 'relative', width: '100%', aspectRatio: '560 / 690', bgcolor: '#fff' }}>
-                      <Image src="/images/catalog/design-pegasus-metalized.jpg" alt="Pegasus Metalized Q19 and R09" fill style={{ objectFit: 'contain' }} sizes="560px" />
-                    </Box>
-                  </Box>
-                </Grid>
+
+              <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(22, 28), color: colors.heading, borderBottom: `2px solid ${colors.primary}`, pb: 1.5, mb: 3, textTransform: 'uppercase' }}>
+                Pegasus R09 · 19cm × 9cm × 8cm (7.5&quot; × 3.5&quot; × 3&quot;)
+              </Typography>
+              <Grid container spacing={{ xs: 2.5, md: 3 }} sx={{ mb: 6 }}>
+                {r09Items.map((item) => (
+                  <Grid key={item.name} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+                    <ProductBlockCard
+                      name={item.name}
+                      image={item.img}
+                      description={pegasusFormats[1].description}
+                      sizes={['19cm × 9cm × 8cm', '7.5" × 3.5" × 3"']}
+                      badge="Pegasus R09"
+                      visualizerHref={`/?category=design-line&style=${item.style}&size=7.5x3.5#visualizer`}
+                    />
+                  </Grid>
+                ))}
+              </Grid>
+
+              <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(22, 28), color: colors.heading, borderBottom: `2px solid ${colors.primary}`, pb: 1.5, mb: 3, textTransform: 'uppercase' }}>
+                Pegasus Metalized (Q19 & R09)
+              </Typography>
+              <Grid container spacing={{ xs: 2.5, md: 3 }}>
+                {metalizedItems.map((item) => (
+                  <Grid key={item.name} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+                    <ProductBlockCard
+                      name={item.name}
+                      image={item.img}
+                      description={pegasusFormats[2].description}
+                      sizes={['19×19×8cm (Q19)', '19×9×8cm (R09)']}
+                      badge="Metalized"
+                      visualizerHref={`/?category=design-line&style=${item.style}&size=7.5x7.5#visualizer`}
+                    />
+                  </Grid>
+                ))}
               </Grid>
             </Box>
           )}
 
-          {/* Special Shapes */}
           {(tab === 'all' || tab === 'shapes') && (
             <Box sx={{ mb: 8 }}>
               <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, borderBottom: `2px solid ${colors.primary}`, pb: 1.5, mb: 3, textTransform: 'uppercase' }}>
                 Pegasus Special Shapes & Finishing Units
               </Typography>
-              <Grid container spacing={2.5} sx={{ mb: 4 }}>
+              <Grid container spacing={{ xs: 2.5, md: 3 }}>
                 {pegasusSpecialShapes.map((s) => (
                   <Grid key={s.name} size={{ xs: 12, sm: 6, lg: 3 }}>
-                    <Box sx={{ p: 2.5, border: `1.5px solid ${colors.border}`, bgcolor: '#fff', height: '100%' }}>
-                      <Typography variant="h3" sx={{ fontFamily: fonts.heading, fontSize: 19, fontWeight: 700, color: colors.heading }}>{s.name}</Typography>
-                      <Typography sx={{ fontFamily: fonts.ui, fontSize: 12, fontWeight: 700, color: colors.primary, my: 0.75 }}>{s.size}</Typography>
-                      <Typography sx={{ fontFamily: fonts.ui, fontSize: 13.5, color: colors.body }}>{s.description}</Typography>
-                    </Box>
+                    <ProductBlockCard
+                      name={s.name}
+                      image={shapeImageMap[s.name] || '/images/products/pegasus-terminal-lineare.jpg'}
+                      description={s.description}
+                      sizes={[s.size]}
+                      badge="Pegasus Shape"
+                      visualizerHref="/?category=design-line&style=pegasus-neutro-wave&size=7.5x7.5#visualizer"
+                    />
                   </Grid>
                 ))}
               </Grid>
-              <Grid container spacing={3}>
-                <Grid size={{ xs: 12, md: 6 }}>
-                  <Box sx={{ p: 2, border: `1.5px solid ${colors.border}`, bgcolor: colors.surfaceAlt }}>
-                    <Typography sx={{ fontFamily: fonts.heading, fontSize: 17, fontWeight: 600, mb: 1 }}>Pegasus Shapes & Product Availability</Typography>
-                    <Box sx={{ position: 'relative', width: '100%', aspectRatio: '560 / 690', bgcolor: '#fff' }}>
-                      <Image src="/images/catalog/design-pegasus-shapes.jpg" alt="Pegasus Special Shapes and Availability" fill style={{ objectFit: 'contain' }} sizes="560px" />
-                    </Box>
-                  </Box>
-                </Grid>
-                <Grid size={{ xs: 12, md: 6 }}>
-                  <Box sx={{ p: 2, border: `1.5px solid ${colors.border}`, bgcolor: colors.surfaceAlt }}>
-                    <Typography sx={{ fontFamily: fonts.heading, fontSize: 17, fontWeight: 600, mb: 1 }}>Pegasus Metalized Shapes & Availability</Typography>
-                    <Box sx={{ position: 'relative', width: '100%', aspectRatio: '560 / 690', bgcolor: '#fff' }}>
-                      <Image src="/images/catalog/design-pegasus-metalized-shapes.jpg" alt="Pegasus Metalized Shapes and Availability" fill style={{ objectFit: 'contain' }} sizes="560px" />
-                    </Box>
-                  </Box>
-                </Grid>
-              </Grid>
             </Box>
           )}
 
-          {/* New Color & Mendini Collections */}
           {(tab === 'all' || tab === 'colors') && (
             <Box sx={{ mb: 8 }}>
               <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, borderBottom: `2px solid ${colors.primary}`, pb: 1.5, mb: 3, textTransform: 'uppercase' }}>
-                Pegasus Q19 Color Collections (New Color & Mendini)
+                {pegasusNewColorCollection.title} (16 Colors · {pegasusNewColorCollection.size})
               </Typography>
-              <Grid container spacing={4}>
-                <Grid size={{ xs: 12, lg: 6 }}>
-                  <Box sx={{ p: 2.5, border: `1.5px solid ${colors.border}`, bgcolor: colors.surfaceAlt, height: '100%' }}>
-                    <Typography variant="h3" sx={{ fontFamily: fonts.heading, fontSize: 22, color: colors.heading, mb: 0.5 }}>{pegasusNewColorCollection.title}</Typography>
-                    <Typography sx={{ fontFamily: fonts.ui, fontSize: 12.5, fontWeight: 700, color: colors.primary, mb: 1 }}>{pegasusNewColorCollection.size}</Typography>
-                    <Typography sx={{ fontFamily: fonts.ui, fontSize: 13, color: colors.body, mb: 2 }}>{pegasusNewColorCollection.note}</Typography>
-                    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, mb: 2.5 }}>
-                      {pegasusNewColorCollection.colors.map((c) => (
-                        <Chip key={c.name} label={c.name} size="small" icon={<Box sx={{ width: 12, height: 12, bgcolor: c.hex, border: '1px solid rgba(0,0,0,0.2)', ml: '6px !important' }} />} sx={{ borderRadius: 0, bgcolor: '#fff', fontFamily: fonts.ui, fontWeight: 600 }} />
-                      ))}
-                    </Box>
-                    <Box sx={{ position: 'relative', width: '100%', aspectRatio: '560 / 660', bgcolor: '#fff' }}>
-                      <Image src="/images/catalog/design-new-color.jpg" alt="Pegasus Q19 New Color Collection" fill style={{ objectFit: 'contain' }} sizes="560px" />
-                    </Box>
-                  </Box>
-                </Grid>
+              <Grid container spacing={{ xs: 2.5, md: 3 }} sx={{ mb: 6 }}>
+                {pegasusNewColorCollection.colors.map((c) => (
+                  <Grid key={c.name} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+                    <ProductBlockCard
+                      name={`New Color · ${c.name}`}
+                      image={`/images/products/pegasus-nc-${slug(c.name)}.jpg`}
+                      description={pegasusNewColorCollection.note}
+                      sizes={['19cm × 19cm × 8cm', '7.5" × 7.5" × 3"']}
+                      badge="New Color"
+                      visualizerHref="/?category=design-line&style=pegasus-blue&size=7.5x7.5#visualizer"
+                    />
+                  </Grid>
+                ))}
+              </Grid>
 
-                <Grid size={{ xs: 12, lg: 6 }}>
-                  <Box sx={{ p: 2.5, border: `1.5px solid ${colors.border}`, bgcolor: colors.surfaceAlt, height: '100%' }}>
-                    <Typography variant="h3" sx={{ fontFamily: fonts.heading, fontSize: 22, color: colors.heading, mb: 0.5 }}>{pegasusMendiniCollection.title}</Typography>
-                    <Typography sx={{ fontFamily: fonts.ui, fontSize: 12.5, fontWeight: 700, color: colors.primary, mb: 1 }}>{pegasusMendiniCollection.size}</Typography>
-                    <Typography sx={{ fontFamily: fonts.ui, fontSize: 13, color: colors.body, mb: 2 }}>{pegasusMendiniCollection.note}</Typography>
-                    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, mb: 2.5 }}>
-                      {pegasusMendiniCollection.colors.map((c) => (
-                        <Chip key={c.name} label={c.name} size="small" icon={<Box sx={{ width: 12, height: 12, bgcolor: c.hex, border: '1px solid rgba(0,0,0,0.2)', ml: '6px !important' }} />} sx={{ borderRadius: 0, bgcolor: '#fff', fontFamily: fonts.ui, fontWeight: 600 }} />
-                      ))}
-                    </Box>
-                    <Box sx={{ position: 'relative', width: '100%', aspectRatio: '560 / 660', bgcolor: '#fff' }}>
-                      <Image src="/images/catalog/design-mendini.jpg" alt="Pegasus Q19 Mendini Collection" fill style={{ objectFit: 'contain' }} sizes="560px" />
-                    </Box>
-                  </Box>
-                </Grid>
+              <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, borderBottom: `2px solid ${colors.primary}`, pb: 1.5, mb: 3, textTransform: 'uppercase' }}>
+                {pegasusMendiniCollection.title} (16 Colors · {pegasusMendiniCollection.size})
+              </Typography>
+              <Grid container spacing={{ xs: 2.5, md: 3 }}>
+                {pegasusMendiniCollection.colors.map((c) => (
+                  <Grid key={c.name} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+                    <ProductBlockCard
+                      name={`Mendini · ${c.name}`}
+                      image={`/images/products/pegasus-mendini-${slug(c.name)}.jpg`}
+                      description={pegasusMendiniCollection.note}
+                      sizes={['19cm × 19cm × 8cm', '7.5" × 7.5" × 3"']}
+                      badge="Mendini"
+                      visualizerHref="/?category=design-line&style=pegasus-neutro-smooth&size=7.5x7.5#visualizer"
+                    />
+                  </Grid>
+                ))}
               </Grid>
             </Box>
           )}
 
-          {/* Pegasus Physical Data */}
           {(tab === 'all' || tab === 'data') && (
             <Box id="pegasus-data">
               <Paper sx={{ p: { xs: 2, md: 3.5 }, borderRadius: 0, boxShadow: shadows.card }}>

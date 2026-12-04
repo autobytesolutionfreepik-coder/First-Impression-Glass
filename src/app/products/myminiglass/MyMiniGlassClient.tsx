@@ -1,7 +1,6 @@
 'use client';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
-import Chip from '@mui/material/Chip';
 import Container from '@mui/material/Container';
 import Grid from '@mui/material/Grid';
 import Paper from '@mui/material/Paper';
@@ -12,7 +11,6 @@ import TableContainer from '@mui/material/TableContainer';
 import TableHead from '@mui/material/TableHead';
 import TableRow from '@mui/material/TableRow';
 import Typography from '@mui/material/Typography';
-import Image from 'next/image';
 import Link from 'next/link';
 import PhoneInTalkRounded from '@mui/icons-material/PhoneInTalkRounded';
 import Header from '@/components/layout/Header';
@@ -20,6 +18,7 @@ import Footer from '@/components/layout/Footer';
 import FloatingActions from '@/components/layout/FloatingActions';
 import MotionController from '@/components/ui/MotionController';
 import LeadForm from '@/components/ui/LeadForm';
+import ProductBlockCard from '@/components/ui/ProductBlockCard';
 import { Section } from '@/components/ui/Section';
 import { SectionTitle, SubCopy } from '@/components/ui/Typo';
 import {
@@ -31,6 +30,32 @@ import {
 import { physicalDataFootnotes } from '@/data/imperialLine';
 import { company } from '@/data/content';
 import { colors, fluid, fonts, gutter, maxContent, shadows } from '@/theme/tokens';
+
+const prefixMap: Record<string, string> = {
+  classic: 'mini-classic',
+  'very-natural': 'mini-natural',
+  sophisticated: 'mini-soph',
+  romantic: 'mini-romantic',
+  futuristic: 'mini-futuristic',
+  daredevil: 'mini-daredevil',
+  vegan: 'mini-vegan',
+};
+
+const shapeImageMap: Record<string, string> = {
+  'Linear End': '/images/products/mini-shape-linear.jpg',
+  'Curved End': '/images/products/mini-shape-curved.jpg',
+  '90° Corner - MYMINIGLASS™': '/images/products/mini-shape-corner.jpg',
+};
+
+const classicStyleMap: Record<string, string> = {
+  Blueberry: 'mini-blueberry',
+  Mint: 'mini-mint',
+  Licorice: 'mini-licorice',
+  Cherry: 'mini-cherry',
+  Apricot: 'mini-apricot',
+  Vanilla: 'mini-vanilla',
+  Arctic: 'mini-arctic',
+};
 
 export default function MyMiniGlassClient() {
   return (
@@ -72,72 +97,53 @@ export default function MyMiniGlassClient() {
           </Box>
         </Box>
 
-        {/* 7 Style Types */}
+        {/* Individual Product Cards by Style Type */}
         <Section sx={{ bgcolor: '#fff', py: { xs: 6, md: 9 } }}>
-          <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, borderBottom: `2px solid ${colors.primary}`, pb: 1.5, mb: 4, textTransform: 'uppercase' }}>
-            7 Style Types (6&quot; × 6&quot; × 3&quot;)
-          </Typography>
-          <Grid container spacing={3} sx={{ mb: 6 }}>
-            {myMiniGlassTypes.map((t) => (
-              <Grid key={t.id} size={{ xs: 12, md: 6, lg: 4 }}>
-                <Box sx={{ p: 3, border: `1.5px solid ${colors.border}`, bgcolor: colors.surfaceAlt, height: '100%', display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                  <Box>
-                    <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
-                      <Typography variant="h3" sx={{ fontFamily: fonts.heading, fontSize: 22, color: colors.heading, fontWeight: 700 }}>{t.name}</Typography>
-                      <Chip label={t.size} size="small" sx={{ bgcolor: colors.primary, color: '#fff', borderRadius: 0, fontWeight: 700 }} />
-                    </Box>
-                    <Typography sx={{ fontFamily: fonts.ui, fontSize: 12.5, fontWeight: 700, color: colors.primary, mb: 1 }}>{t.subtitle}</Typography>
-                    <Typography sx={{ fontFamily: fonts.body, fontSize: 13.5, color: colors.body, mb: 2 }}>{t.description}</Typography>
-                  </Box>
-                  <Box>
-                    <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.75, mb: t.note ? 1.5 : 0 }}>
-                      {t.colors.map((c) => (
-                        <Chip
-                          key={c.name}
-                          label={c.name}
-                          size="small"
-                          icon={<Box sx={{ width: 12, height: 12, bgcolor: c.hex, border: '1px solid rgba(0,0,0,0.2)', ml: '6px !important' }} />}
-                          sx={{ borderRadius: 0, bgcolor: '#fff', border: `1px solid ${colors.border}`, fontFamily: fonts.ui, fontWeight: 600 }}
-                        />
-                      ))}
-                    </Box>
-                    {t.note && <Typography sx={{ fontFamily: fonts.ui, fontSize: 11.5, fontWeight: 700, color: colors.label }}>{t.note}</Typography>}
-                  </Box>
-                </Box>
+          {myMiniGlassTypes.map((t) => (
+            <Box key={t.id} sx={{ mb: 7 }}>
+              <Box sx={{ borderBottom: `2px solid ${colors.primary}`, pb: 1.25, mb: 3 }}>
+                <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(22, 30), color: colors.heading, textTransform: 'uppercase' }}>
+                  {t.name} ({t.size})
+                </Typography>
+                <Typography sx={{ fontFamily: fonts.ui, fontSize: 13.5, color: colors.body }}>
+                  {t.subtitle} — {t.description} {t.note ? `(${t.note})` : ''}
+                </Typography>
+              </Box>
+              <Grid container spacing={{ xs: 2.5, md: 3 }}>
+                {t.colors.map((c) => {
+                  const cSlug = c.name.toLowerCase().replace(/%/g, '').replace(/\s+/g, '-');
+                  return (
+                    <Grid key={`${t.id}-${c.name}`} size={{ xs: 12, sm: 6, md: 4, lg: 3 }}>
+                      <ProductBlockCard
+                        name={`${t.name.replace(' Type', '')} · ${c.name}`}
+                        image={`/images/products/${prefixMap[t.id]}-${cSlug}.jpg`}
+                        description={t.description}
+                        sizes={[t.size, '5 ¾" × 5 ¾" × 3 ⅛" Actual']}
+                        badge={t.note ? 'Interior Only' : '45 Min Fire Rated'}
+                        visualizerHref={`/?category=myminiglass&style=${classicStyleMap[c.name] || 'mini-blueberry'}&size=6x6-3#visualizer`}
+                      />
+                    </Grid>
+                  );
+                })}
               </Grid>
-            ))}
-          </Grid>
+            </Box>
+          ))}
 
-          {/* Special Shapes */}
+          {/* Special Shapes Individual Cards */}
           <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(22, 28), color: colors.heading, borderBottom: `2px solid ${colors.primary}`, pb: 1.5, mb: 3, textTransform: 'uppercase' }}>
             Special Shapes & Finishing Units (Classic Type)
           </Typography>
-          <Grid container spacing={3} sx={{ mb: 6 }}>
+          <Grid container spacing={3}>
             {myMiniGlassShapes.map((s) => (
               <Grid key={s.name} size={{ xs: 12, md: 4 }}>
-                <Box sx={{ p: 2.5, border: `1.5px solid ${colors.border}`, bgcolor: '#fff', height: '100%' }}>
-                  <Typography variant="h3" sx={{ fontFamily: fonts.heading, fontSize: 20, fontWeight: 700, color: colors.heading }}>{s.name}</Typography>
-                  <Typography sx={{ fontFamily: fonts.ui, fontSize: 12.5, fontWeight: 700, color: colors.primary, my: 0.75 }}>{s.size}</Typography>
-                  <Typography sx={{ fontFamily: fonts.ui, fontSize: 13.5, color: colors.body }}>{s.description}</Typography>
-                </Box>
-              </Grid>
-            ))}
-          </Grid>
-
-          {/* Brochure Visual Reference */}
-          <Grid container spacing={3}>
-            {[
-              { src: '/images/catalog/myminiglass-classic.jpg', title: 'Classic Type & Finishing Shapes' },
-              { src: '/images/catalog/myminiglass-types-1.jpg', title: 'Very Natural, Sophisticated & Romantic Types' },
-              { src: '/images/catalog/myminiglass-types-2.jpg', title: 'Futuristic, Daredevil & Vegan Types' },
-            ].map((img) => (
-              <Grid key={img.src} size={{ xs: 12, md: 4 }}>
-                <Box sx={{ p: 2, border: `1.5px solid ${colors.border}`, bgcolor: colors.surfaceAlt }}>
-                  <Typography sx={{ fontFamily: fonts.heading, fontSize: 16, fontWeight: 600, mb: 1 }}>{img.title}</Typography>
-                  <Box sx={{ position: 'relative', width: '100%', aspectRatio: '560 / 690', bgcolor: '#fff' }}>
-                    <Image src={img.src} alt={img.title} fill style={{ objectFit: 'contain' }} sizes="420px" />
-                  </Box>
-                </Box>
+                <ProductBlockCard
+                  name={s.name}
+                  image={shapeImageMap[s.name] || '/images/products/mini-shape-linear.jpg'}
+                  description={s.description}
+                  sizes={[s.size]}
+                  badge="Classic Shape"
+                  visualizerHref="/?category=myminiglass&style=mini-blueberry&size=6x6-3#visualizer"
+                />
               </Grid>
             ))}
           </Grid>
