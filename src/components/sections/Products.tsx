@@ -6,7 +6,7 @@ import Select from '@mui/material/Select';
 import SearchRounded from '@mui/icons-material/SearchRounded';
 import KeyboardArrowDownRounded from '@mui/icons-material/KeyboardArrowDownRounded';
 import ProductLineSection from '@/components/ui/ProductLineSection';
-import { fancyPatterns, highPerformance, imperialLine, imperialSeries } from '@/data/content';
+import { fancyPatterns, highPerformance, imperialLine, imperialSeries, solidGlassBrick } from '@/data/content';
 import { colors, fonts } from '@/theme/tokens';
 
 function SeriesPicker() {
@@ -37,12 +37,27 @@ function SeriesPicker() {
 export default function Products() {
   return (
     <Box id="products">
-      <ProductLineSection {...highPerformance} band="grey" card="white" />
-      <ProductLineSection {...fancyPatterns} band="white" card="grey" />
       <ProductLineSection
-        {...imperialLine}
+        {...highPerformance}
         band="grey"
         card="white"
+        framedImage
+        ctaHref="/products/high-performance"
+        ctaLabel="Explore High Performance Line & Data"
+      />
+      <ProductLineSection
+        {...solidGlassBrick}
+        band="white"
+        card="grey"
+        framedImage
+        ctaHref="/products/high-performance#solid-glass-brick"
+        ctaLabel="View Solid Glass Brick Specs & Data"
+      />
+      <ProductLineSection {...fancyPatterns} band="grey" card="white" />
+      <ProductLineSection
+        {...imperialLine}
+        band="white"
+        card="grey"
         align="left"
         framedImage
         aside={<SeriesPicker />}

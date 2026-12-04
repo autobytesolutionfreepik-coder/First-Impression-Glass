@@ -28,7 +28,8 @@ export const navLinks = [
 
 export const productMenu = [
   { label: 'Imperial Line (Full Spec & 3D)', href: '/products/imperial-line' },
-  { label: 'High Performance Line', href: '#high-performance' },
+  { label: 'High Performance Line (THICKSET® & VISTABRIK®)', href: '/products/high-performance' },
+  { label: 'Solid Glass Brick (VETROPIENO™)', href: '#solid-glass-brick' },
   { label: 'Fancy Patterns & Colors', href: '#fancy-patterns' },
   { label: 'Accessories & DIY Kits', href: '#accessories' },
   { label: 'Structural Glass Floors', href: '#structural' },
@@ -113,27 +114,56 @@ export const highPerformance = {
   id: 'high-performance',
   title: 'High Performance Line',
   intro:
-    'The comprehensive variety of patterns, styles and sizes available have been designed to work together in your home as a total system. Pittsburgh Corning stands behind all PC GlassBlock units when used exclusively with other PC GlassBlock units and accessories by offering a limited five-year warranty.',
+    'Seves High Performance Glass Block products (THICKSET® 60/90 & VISTABRIK®) are comprised of thicker faced and solid glass block units offering extended 45, 60 & 90-minute fire ratings, reduced sound transmission, increased impact resistance, and hurricane/ballistic protection.',
   products: [
     {
-      name: 'EndBlock® Finishing Unit',
-      text: 'The rounded, finished surface on one edge of these blocks makes them virtually disappear when used vertically or horizontally on the edges of panels, walls or dividers.',
-      image: '/images/hp-endblock.png',
+      name: 'Nubio · THICKSET® 60 & 90',
+      text: '8"×8"×4" — Provides 60 or 90-minute fire ratings (UL-9 / NFPA 257). Intersecting random wave patterns provide maximum light transmission and subtle visual distortion. THICKSET® 90 is Miami/Dade & Texas Windstorm approved.',
+      image: '/images/products/hp-thickset-nubio.jpg',
     },
     {
-      name: 'Hedron® I Corner Block',
-      text: 'The hexagonal shape of this corner block makes it perfect for turning 90 degree corners in projects such as partition walls. It is available in two sizes in the DECORA® pattern.',
-      image: '/images/hp-hedron.png',
+      name: 'Clarity · THICKSET® 60 & 90',
+      text: '8"×8"×4" | 6"×6"×4" — Provides 60 or 90-minute fire ratings. Smooth, undistorted faces transmit the most light and allow ultimate visibility for passive solar collection.',
+      image: '/images/products/hp-thickset-clarity.jpg',
     },
     {
-      name: 'Tridron 45 degree Block® Units',
-      text: "The unique shape of this block lets you create everything from 45 degree angles to full circles. It's available in the 8\" inch size in both DECORA® and VUE® patterns.",
-      image: '/images/hp-tridron.png',
+      name: 'Spray & Endura · THICKSET®',
+      text: '8"×8"×4" — Spray THICKSET® 60 combines frosted and fine-grid privacy; Endura THICKSET® 90 features narrow perpendicular flutes for 90-minute fire resistance and maximum privacy.',
+      image: '/images/products/hp-thickset-endura.jpg',
     },
     {
-      name: 'Encurve® Finishing Unit',
-      text: 'With arched, soft edges to round out your design options or finish panels. Use with 8"x 8" ENDBLOCK® Finishing Units for a stepped panel.',
-      image: '/images/hp-encurve.png',
+      name: 'VISTABRIK® Solid Glass Block',
+      text: '8"×8"×3", 6"×8"×3", 4"×8"×3" & Stippled — 3" solid glass block (45, 60 & 90-min fire rated) engineered for ballistic, hurricane, vandal, and high-impact security applications.',
+      image: '/images/products/hp-vistabrik-8x8.jpg',
+    },
+  ] as Product[],
+};
+
+export const solidGlassBrick = {
+  id: 'solid-glass-brick',
+  title: 'Solid Glass Brick (VETROPIENO™)',
+  intro:
+    'Seves Vetropieno™ Solid Glass Brick brings together the appeal of traditional brick and the luminosity of glass (45, 60 & 90-minute fire rated). Available in Neutro (Clear), Blue, Nordica, and Siena, plus Vetropieno Americano™ sized to modular US brick dimensions.',
+  products: [
+    {
+      name: 'Vetropieno™ Rettangolare',
+      text: '4.60" × 2.125" × 9.45" — 90-minute fire rating. 100% solid glass bricks in Neutro (Clear) and 3 designer colors (Blue, Nordica, Siena).',
+      image: '/images/products/brick-vetropieno-rettangolare.jpg',
+    },
+    {
+      name: 'Vetropieno™ Quadrato',
+      text: '4.625" × 2.125" × 4.725" — 90-minute fire rating. 100% solid glass block in Neutro, Blue, Nordica, and Siena. Pairs with Rettangolare for running bond patterns.',
+      image: '/images/products/brick-vetropieno-quadrato.jpg',
+    },
+    {
+      name: 'Vetropieno Americano™ Rettangolare',
+      text: '3.625" × 2.25" × 7.625" — 90-minute fire rating. 100% solid glass brick in Neutro (Clear), sized to correlate with modular US brick sizes.',
+      image: '/images/products/brick-vetropieno-americano-rettangolare.jpg',
+    },
+    {
+      name: 'Vetropieno Americano™ Quadrato',
+      text: '3.625" × 2.25" × 3.75" — 90-minute fire rating. 100% solid glass block in Neutro (Clear), used with Vetropieno Americano™ Rettangolare for running bond patterns.',
+      image: '/images/products/brick-vetropieno-americano-quadrato.jpg',
     },
   ] as Product[],
 };
