@@ -12,31 +12,12 @@ import Footer from '@/components/layout/Footer';
 import FloatingActions from '@/components/layout/FloatingActions';
 import MotionController from '@/components/ui/MotionController';
 import LeadForm from '@/components/ui/LeadForm';
-import ProductBlockCard from '@/components/ui/ProductBlockCard';
+import ProductCatalog from '@/components/products/ProductCatalog';
 import { Section } from '@/components/ui/Section';
 import { SectionTitle, SubCopy } from '@/components/ui/Typo';
 import { decoblocInfo } from '@/data/specialtyLines';
 import { company } from '@/data/content';
-import { colors, fluid, fonts, gutter, maxContent, shadows } from '@/theme/tokens';
-
-const DECOBLOC_IMAGES: Record<string, { image: string; visualizerHref: string }> = {
-  'DECOBLOC™ Wave': {
-    image: '/images/products/decobloc-wave.jpg',
-    visualizerHref: '/?category=decobloc&style=decobloc-wave&size=7.5x7.5#visualizer',
-  },
-  'DECOBLOC™ Clearview (Large)': {
-    image: '/images/products/decobloc-clearview-lg.jpg',
-    visualizerHref: '/?category=decobloc&style=decobloc-clearview&size=7.5x7.5#visualizer',
-  },
-  'DECOBLOC™ Clearview (Medium)': {
-    image: '/images/products/decobloc-clearview-md.jpg',
-    visualizerHref: '/?category=decobloc&style=decobloc-clearview&size=5.75x5.75#visualizer',
-  },
-  'DECOBLOC™ Clearview (Rectangular)': {
-    image: '/images/products/decobloc-clearview-rect.jpg',
-    visualizerHref: '/?category=decobloc&style=decobloc-clearview&size=7.5x3.5#visualizer',
-  },
-};
+import { colors, fluid, fonts, gutter, maxContent } from '@/theme/tokens';
 
 export default function DecoblocClient() {
   return (
@@ -78,41 +59,7 @@ export default function DecoblocClient() {
           </Box>
         </Box>
 
-        <Section sx={{ py: { xs: 6, md: 9 }, bgcolor: colors.surfaceAlt }}>
-          <SectionTitle>Available DECOBLOC™ Sizes &amp; Patterns</SectionTitle>
-          <SubCopy sx={{ mt: 1, mb: 4 }}>
-            Each hollow crafting block features an opening for lights, terrariums, keepsakes, or custom decor — preview any block in 3D.
-          </SubCopy>
-
-          <Grid container spacing={3}>
-            {decoblocInfo.items.map((item) => {
-              const meta = DECOBLOC_IMAGES[item.name] || DECOBLOC_IMAGES['DECOBLOC™ Wave'];
-              return (
-                <Grid size={{ xs: 12, sm: 6, md: 3 }} key={item.name}>
-                  <ProductBlockCard
-                    name={item.name}
-                    image={meta.image}
-                    description={item.note}
-                    sizes={[item.size]}
-                    badge="Crafting Block"
-                    visualizerHref={meta.visualizerHref}
-                  />
-                </Grid>
-              );
-            })}
-          </Grid>
-
-          <Paper elevation={0} sx={{ mt: 5, p: 4, borderRadius: 0, border: `1px solid ${colors.border}`, bgcolor: colors.surface, boxShadow: shadows.card }}>
-            <Typography sx={{ fontFamily: fonts.heading, fontWeight: 700, fontSize: 18, color: colors.heading, textTransform: 'uppercase', mb: 2 }}>
-              Popular Crafting &amp; Interior Decor Ideas
-            </Typography>
-            <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 1 }}>
-              {decoblocInfo.designIdeas.map((idea) => (
-                <Chip key={idea} label={idea} variant="outlined" sx={{ borderRadius: 0, fontFamily: fonts.ui, fontWeight: 600 }} />
-              ))}
-            </Box>
-          </Paper>
-        </Section>
+        <ProductCatalog category="decobloc" band="grey" hideIntro />
 
         <Section id="decobloc-quote" sx={{ py: { xs: 6, md: 9 }, bgcolor: colors.surface }}>
           <Box sx={{ maxWidth: 820, mx: 'auto' }}>

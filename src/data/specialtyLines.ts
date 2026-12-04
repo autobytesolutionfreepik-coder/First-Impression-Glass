@@ -246,7 +246,6 @@ export const lightWiseSystems = [
       'Custom sizes in 8" increments (6" base increment available in Clarity only)',
       'Graffiti-resistant, damage-resistant, and easy to clean',
     ],
-    images: ['/images/catalog/lightwise-hurricane-1.jpg', '/images/catalog/lightwise-hurricane-2.jpg'],
   },
   {
     id: 'tornado',
@@ -271,7 +270,6 @@ export const lightWiseSystems = [
       'Protection from tornado-force winds, flying debris, and UV rays',
       'Factory assembled for consistent quality and reduced on-site labor',
     ],
-    images: ['/images/catalog/lightwise-tornado-1.jpg', '/images/catalog/lightwise-tornado-2.jpg'],
   },
   {
     id: 'blast',
@@ -296,7 +294,6 @@ export const lightWiseSystems = [
       'Real glass will not yellow or scratch over time',
       'Can be installed from either interior or exterior of a building',
     ],
-    images: ['/images/catalog/lightwise-blast-1.jpg', '/images/catalog/lightwise-blast-2.jpg'],
   },
   {
     id: 'security-detention',
@@ -327,7 +324,6 @@ export const lightWiseSystems = [
       'Factory-assembled for consistent quality and reduced on-site labor',
       'Custom-sized windows available',
     ],
-    images: ['/images/catalog/lightwise-security-1.jpg', '/images/catalog/lightwise-security-2.jpg'],
   },
 ];
 

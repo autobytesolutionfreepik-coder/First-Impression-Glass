@@ -1,5 +1,4 @@
 'use client';
-import { useState } from 'react';
 import Box from '@mui/material/Box';
 import Button from '@mui/material/Button';
 import ButtonBase from '@mui/material/ButtonBase';
@@ -33,34 +32,32 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import FloatingActions from '@/components/layout/FloatingActions';
 import MotionController from '@/components/ui/MotionController';
-import ImperialVisualizer from '@/components/visualizer/ImperialVisualizer';
+import Visualizer from '@/components/visualizer/Visualizer';
 import LeadForm from '@/components/ui/LeadForm';
+import ProductCatalog from '@/components/products/ProductCatalog';
+import { products as catalogProducts } from '@/data/products';
+
+const imperialBlocks = catalogProducts.filter((p) => p.category === 'thinline' || p.category === 'premiere');
+const imperialCount = imperialBlocks.length;
+const imperialHeroBlocks = ['thinline-nubio', 'thinline-alpha', 'thinline-aktis', 'premiere-cortina', 'premiere-icescapes', 'premiere-argus']
+  .map((s) => imperialBlocks.find((p) => p.slug === s))
+  .filter((p): p is (typeof imperialBlocks)[number] => Boolean(p));
 import { Section } from '@/components/ui/Section';
 import { SectionTitle, SubCopy } from '@/components/ui/Typo';
 import {
-  thinlinePatterns,
-  premierePatterns,
-  premiereShapes,
-  fireRatedBlocks,
   thinlineSizeMatrix,
   premiereSizeMatrix,
-  thinlineSeriesInfo,
-  premiereSeriesInfo,
   thinlinePhysicalData,
   premierePhysicalData,
   physicalDataFootnotes,
-  accessoriesList,
   imperialFaqs,
-  type ImperialPattern,
   type PhysicalDesignRow,
 } from '@/data/imperialLine';
 import { company } from '@/data/content';
 import { colors, fluid, fonts, gutter, maxContent, shadows } from '@/theme/tokens';
 
-type FilterTab = 'all' | 'thinline' | 'premiere' | 'shapes' | 'fire' | 'accessories';
 
 export default function ImperialLineClient() {
-  const [tab, setTab] = useState<FilterTab>('all');
 
   return (
     <>
@@ -235,22 +232,20 @@ export default function ImperialLineClient() {
                   }}
                 >
                   <Typography sx={{ fontFamily: fonts.ui, fontSize: 12, letterSpacing: '0.15em', textTransform: 'uppercase', color: '#64B5F6', fontWeight: 700 }}>
-                    Official North America Spec
+                    Seves Imperial Line
                   </Typography>
                   <Typography variant="h3" sx={{ fontFamily: fonts.heading, fontSize: 22, color: '#fff', mt: 0.5 }}>
-                    Seves Imperial Line Brochure
+                    {imperialCount} Blocks &amp; Shapes In Stock
                   </Typography>
-                  <Box sx={{ position: 'relative', width: '100%', height: 260, mt: 2, overflow: 'hidden', border: '1px solid rgba(255,255,255,0.2)' }}>
-                    <Image
-                      src="/images/seves-imperial-patterns-chart.jpg"
-                      alt="Seves Glass Block Imperial Line Patterns and Sizes chart"
-                      fill
-                      style={{ objectFit: 'cover' }}
-                      sizes="(max-width: 1200px) 100vw, 380px"
-                    />
+                  <Box sx={{ mt: 2, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1 }}>
+                    {imperialHeroBlocks.map((p) => (
+                      <Box key={p.slug} sx={{ position: 'relative', aspectRatio: '1 / 1', bgcolor: colors.surface }}>
+                        <Image src={p.image} alt={p.name} fill quality={90} sizes="120px" style={{ objectFit: 'contain' }} />
+                      </Box>
+                    ))}
                   </Box>
                   <Typography sx={{ mt: 1.5, fontFamily: fonts.ui, fontSize: 13, color: 'rgba(255,255,255,0.7)', lineHeight: 1.4 }}>
-                    Includes full 3" & 4" pattern matrices, nominal vs actual dimensions, shape radius angles, and UL fire ratings.
+                    3” Thinline® and 4” Premiere™ patterns, special shapes, nominal vs actual dimensions and UL fire ratings.
                   </Typography>
                   <Button
                     fullWidth
@@ -268,387 +263,14 @@ export default function ImperialLineClient() {
         </Box>
 
         {/* AI 3D Visualizer Section */}
-        <ImperialVisualizer />
+        <Visualizer only={['thinline', 'premiere']} id="imperial-visualizer" />
 
         {/* Product Catalogue Section with Filter Tabs */}
-        <Section id="catalogue" sx={{ bgcolor: '#fff', py: { xs: 7, md: 10 } }}>
-          <Box sx={{ textAlign: 'center', maxWidth: 960, mx: 'auto', mb: { xs: 4, md: 6 } }}>
-            <SectionTitle>Seves Imperial Line Product Catalogue</SectionTitle>
-            <SubCopy sx={{ mt: 1 }}>
-              Select a category to view high-resolution pattern details, light transmission percentages, privacy ratings, and available nominal dimensions.
-            </SubCopy>
-
-            {/* Filter Tabs */}
-            <Box
-              role="tablist"
-              sx={{
-                mt: 4,
-                display: 'flex',
-                justifyContent: 'center',
-                flexWrap: 'wrap',
-                gap: 1,
-              }}
-            >
-              {([
-                ['all', 'All Imperial Products'],
-                ['thinline', `3" THINLINE® Series (${thinlinePatterns.length})`],
-                ['premiere', `4" PREMIERE® Series (${premierePatterns.length})`],
-                ['shapes', `4" Premiere Shapes (${premiereShapes.length})`],
-                ['fire', `Fire-Rated Blocks (${fireRatedBlocks.length})`],
-                ['accessories', `Installation Hardware (${accessoriesList.length})`],
-              ] as const).map(([k, label]) => {
-                const active = tab === k;
-                return (
-                  <ButtonBase
-                    key={k}
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setTab(k)}
-                    sx={{
-                      px: 2.25,
-                      py: 1.25,
-                      bgcolor: active ? colors.primary : colors.surfaceAlt,
-                      color: active ? '#fff' : colors.heading,
-                      fontFamily: fonts.ui,
-                      fontWeight: 700,
-                      fontSize: 14,
-                      border: `1.5px solid ${active ? colors.primary : 'rgba(0,0,0,.08)'}`,
-                      transition: 'all .25s',
-                      '&:hover': { bgcolor: active ? colors.primaryDark : '#ebebeb' },
-                    }}
-                  >
-                    {label}
-                  </ButtonBase>
-                );
-              })}
-            </Box>
-          </Box>
-
-          {/* 3" THINLINE® Series Grid */}
-          {(tab === 'all' || tab === 'thinline') && (
-            <Box sx={{ mb: 8 }}>
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center', justifyContent: 'space-between', mb: 2.5, borderBottom: `2px solid ${colors.primary}`, pb: 1.5 }}>
-                <Box>
-                  <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, textTransform: 'uppercase' }}>
-                    {thinlineSeriesInfo.title}
-                  </Typography>
-                  <Typography sx={{ fontFamily: fonts.ui, fontSize: 14, color: colors.body }}>
-                    Actual thickness: 3⅛" · Lightweight & energy saving · Sized for 8×8, 6×8, 6×6, 4×8
-                  </Typography>
-                </Box>
-                <Chip label="Residential & Light Commercial" sx={{ bgcolor: 'rgba(0,74,173,.08)', color: colors.primary, fontFamily: fonts.ui, fontWeight: 700 }} />
-              </Box>
-
-              {/* Official Series Description & Options */}
-              <Box sx={{ bgcolor: colors.surfaceAlt, border: `1px solid ${colors.border}`, p: { xs: 2, md: 2.5 }, mb: 3.5 }}>
-                <Typography sx={{ fontFamily: fonts.body, fontSize: 14.5, color: colors.body, lineHeight: 1.55, mb: 1.5 }}>
-                  {thinlineSeriesInfo.description}
-                </Typography>
-                <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1 }}>
-                  <Typography sx={{ fontFamily: fonts.ui, fontSize: 12.5, fontWeight: 700, color: colors.label, mr: 0.5 }}>
-                    Options may include:
-                  </Typography>
-                  {thinlineSeriesInfo.options.map((opt) => (
-                    <Chip
-                      key={opt}
-                      icon={<CheckCircleRounded sx={{ fontSize: 15, color: `${colors.primary} !important` }} />}
-                      label={opt}
-                      size="small"
-                      sx={{ borderRadius: 0, bgcolor: '#fff', border: `1px solid ${colors.border}`, fontFamily: fonts.ui, fontWeight: 600, fontSize: 12 }}
-                    />
-                  ))}
-                </Box>
-              </Box>
-
-              <Grid container spacing={{ xs: 2.5, md: 3.5 }}>
-                {thinlinePatterns.map((p) => (
-                  <Grid key={p.id} size={{ xs: 12, sm: 6, lg: 4 }}>
-                    <ProductCard pattern={p} />
-                  </Grid>
-                ))}
-              </Grid>
-            </Box>
-          )}
-
-          {/* 4" PREMIERE® Series Grid */}
-          {(tab === 'all' || tab === 'premiere') && (
-            <Box sx={{ mb: 8 }}>
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center', justifyContent: 'space-between', mb: 2.5, borderBottom: `2px solid ${colors.primary}`, pb: 1.5 }}>
-                <Box>
-                  <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, textTransform: 'uppercase' }}>
-                    {premiereSeriesInfo.title}
-                  </Typography>
-                  <Typography sx={{ fontFamily: fonts.ui, fontSize: 14, color: colors.body }}>
-                    Actual thickness: 3⅞" · Maximum commercial structural stability, sound deadening, and shape compatibility
-                  </Typography>
-                </Box>
-                <Chip label="Commercial & Architectural" sx={{ bgcolor: 'rgba(0,74,173,.08)', color: colors.primary, fontFamily: fonts.ui, fontWeight: 700 }} />
-              </Box>
-
-              {/* Official Series Description & Options */}
-              <Box sx={{ bgcolor: colors.surfaceAlt, border: `1px solid ${colors.border}`, p: { xs: 2, md: 2.5 }, mb: 3.5 }}>
-                <Typography sx={{ fontFamily: fonts.body, fontSize: 14.5, color: colors.body, lineHeight: 1.55, mb: 1.5 }}>
-                  {premiereSeriesInfo.description}
-                </Typography>
-                <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1 }}>
-                  <Typography sx={{ fontFamily: fonts.ui, fontSize: 12.5, fontWeight: 700, color: colors.label, mr: 0.5 }}>
-                    Options may include:
-                  </Typography>
-                  {premiereSeriesInfo.options.map((opt) => (
-                    <Chip
-                      key={opt}
-                      icon={<CheckCircleRounded sx={{ fontSize: 15, color: `${colors.primary} !important` }} />}
-                      label={opt}
-                      size="small"
-                      sx={{ borderRadius: 0, bgcolor: '#fff', border: `1px solid ${colors.border}`, fontFamily: fonts.ui, fontWeight: 600, fontSize: 12 }}
-                    />
-                  ))}
-                </Box>
-              </Box>
-
-              <Grid container spacing={{ xs: 2.5, md: 3.5 }}>
-                {premierePatterns.map((p) => (
-                  <Grid key={p.id} size={{ xs: 12, sm: 6, lg: 4 }}>
-                    <ProductCard pattern={p} />
-                  </Grid>
-                ))}
-              </Grid>
-            </Box>
-          )}
-
-          {/* 4" PREMIERE® Shapes Grid */}
-          {(tab === 'all' || tab === 'shapes') && (
-            <Box sx={{ mb: 8 }}>
-              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 3, borderBottom: `2px solid ${colors.primary}`, pb: 1.5 }}>
-                <Box>
-                  <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, textTransform: 'uppercase' }}>
-                    4" PREMIERE® Series Shapes
-                  </Typography>
-                  <Typography sx={{ fontFamily: fonts.ui, fontSize: 14, color: colors.body }}>
-                    Architectural units for rounded ends, stepped walls, smooth 22.5° curves, 45° angles, and 90° corners
-                  </Typography>
-                </Box>
-                <Chip label="Available in Nubio & Cortina" sx={{ bgcolor: '#e8f5e9', color: '#2e7d32', fontFamily: fonts.ui, fontWeight: 700 }} />
-              </Box>
-
-              <Grid container spacing={{ xs: 2.5, md: 3.5 }}>
-                {premiereShapes.map((s) => (
-                  <Grid key={s.id} size={{ xs: 12, sm: 6, lg: 4 }}>
-                    <Box
-                      sx={{
-                        p: 3,
-                        bgcolor: colors.surfaceAlt,
-                        border: `1.5px solid ${colors.border}`,
-                        height: '100%',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'space-between',
-                        transition: 'transform .35s, box-shadow .35s',
-                        '&:hover': { transform: 'translateY(-6px)', boxShadow: '0 18px 36px -12px rgba(0,0,0,.15)' },
-                      }}
-                    >
-                      <Box>
-                        <Box sx={{ position: 'relative', width: '100%', height: 210, bgcolor: '#fff', mb: 2, overflow: 'hidden' }}>
-                          <Image src={s.image} alt={s.name} fill style={{ objectFit: 'contain', padding: '12px' }} sizes="360px" />
-                        </Box>
-                        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
-                          <Typography variant="h3" sx={{ fontFamily: fonts.heading, fontSize: 22, color: colors.heading, fontWeight: 600 }}>
-                            {s.name}
-                          </Typography>
-                          {s.degree && (
-                            <Chip label={s.degree} size="small" sx={{ bgcolor: colors.primary, color: '#fff', fontWeight: 800, fontFamily: fonts.ui }} />
-                          )}
-                        </Box>
-                        <Typography sx={{ fontFamily: fonts.ui, fontSize: 14, lineHeight: 1.5, color: colors.body, mb: 1.5 }}>
-                          {s.description}
-                        </Typography>
-                      </Box>
-                      <Box sx={{ borderTop: '1px solid rgba(0,0,0,.08)', pt: 1.5, mt: 1 }}>
-                        <Typography sx={{ fontFamily: fonts.ui, fontSize: 12.5, color: colors.label, mb: 0.5 }}>
-                          <strong>Application:</strong> {s.application}
-                        </Typography>
-                        <Typography sx={{ fontFamily: fonts.ui, fontSize: 12.5, color: colors.primary, fontWeight: 600, mb: 2 }}>
-                          Patterns: {s.patternsAvailable.join(' & ')}
-                        </Typography>
-                        <Button
-                          component={Link}
-                          href={`/products/imperial-line/${s.slug}`}
-                          variant="outlined"
-                          size="small"
-                          fullWidth
-                          sx={{
-                            fontFamily: fonts.ui,
-                            fontWeight: 700,
-                            borderRadius: 0,
-                            borderColor: colors.border,
-                            color: colors.primary,
-                            '&:hover': { borderColor: colors.primary, bgcolor: 'rgba(0,74,173,0.04)' },
-                          }}
-                        >
-                          View Shape Specs & 3D
-                        </Button>
-                      </Box>
-                    </Box>
-                  </Grid>
-                ))}
-              </Grid>
-            </Box>
-          )}
-
-          {/* 4" Fire-Rated Glass Blocks Grid */}
-          {(tab === 'all' || tab === 'fire') && (
-            <Box sx={{ mb: 8 }}>
-              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 3, borderBottom: `2px solid ${colors.primary}`, pb: 1.5 }}>
-                <Box>
-                  <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, textTransform: 'uppercase' }}>
-                    4" Fire-Rated Glass Blocks
-                  </Typography>
-                  <Typography sx={{ fontFamily: fonts.ui, fontSize: 14, color: colors.body }}>
-                    UL tested 60-Minute & 90-Minute fire-resistive assemblies with hose stream compliance
-                  </Typography>
-                </Box>
-                <Chip icon={<LocalFireDepartmentRounded sx={{ color: '#d84315 !important' }} />} label="Code Approved Fire Barrier" sx={{ bgcolor: '#fbe9e7', color: '#d84315', fontFamily: fonts.ui, fontWeight: 700 }} />
-              </Box>
-
-              <Grid container spacing={{ xs: 2.5, md: 3 }}>
-                {fireRatedBlocks.map((f, i) => (
-                  <Grid key={i} size={{ xs: 12, sm: 6, lg: 4 }}>
-                    <Box
-                      sx={{
-                        p: 3,
-                        bgcolor: '#fff',
-                        border: `1.5px solid ${colors.border}`,
-                        borderTop: '4px solid #d84315',
-                        boxShadow: '0 4px 12px rgba(0,0,0,.05)',
-                        height: '100%',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'space-between',
-                      }}
-                    >
-                      <Box>
-                        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', mb: 1.5 }}>
-                          <Typography variant="h3" sx={{ fontFamily: fonts.heading, fontSize: 24, fontWeight: 600, color: colors.heading }}>
-                            {f.pattern} Fire Block
-                          </Typography>
-                          <Typography sx={{ fontFamily: fonts.ui, fontWeight: 700, fontSize: 14, color: colors.primary }}>
-                            {f.size}
-                          </Typography>
-                        </Box>
-                        <Typography sx={{ fontFamily: fonts.ui, fontSize: 13, color: colors.label, mb: 2 }}>
-                          Actual dimensions: {f.actualSize}
-                        </Typography>
-                        <Typography sx={{ fontFamily: fonts.ui, fontSize: 14, color: colors.body, lineHeight: 1.5 }}>
-                          {f.notes}
-                        </Typography>
-                      </Box>
-
-                      <Box sx={{ mt: 2.5 }}>
-                        <Box sx={{ display: 'flex', gap: 1, mb: 2 }}>
-                          <Chip
-                            label="60 MIN"
-                            color={f.rating60Min ? 'error' : 'default'}
-                            variant={f.rating60Min ? 'filled' : 'outlined'}
-                            size="small"
-                            sx={{ fontFamily: fonts.ui, fontWeight: 700 }}
-                          />
-                          <Chip
-                            label="90 MIN"
-                            color={f.rating90Min ? 'error' : 'default'}
-                            variant={f.rating90Min ? 'filled' : 'outlined'}
-                            size="small"
-                            sx={{ fontFamily: fonts.ui, fontWeight: 700 }}
-                          />
-                        </Box>
-                        <Button
-                          component={Link}
-                          href={`/products/imperial-line/${f.slug}`}
-                          variant="outlined"
-                          size="small"
-                          fullWidth
-                          sx={{
-                            fontFamily: fonts.ui,
-                            fontWeight: 700,
-                            borderRadius: 0,
-                            borderColor: colors.border,
-                            color: '#d84315',
-                            '&:hover': { borderColor: '#d84315', bgcolor: 'rgba(216,67,21,0.04)' },
-                          }}
-                        >
-                          View Fire Rating Specs & 3D
-                        </Button>
-                      </Box>
-                    </Box>
-                  </Grid>
-                ))}
-              </Grid>
-            </Box>
-          )}
-
-          {/* Installation Accessories Hardware */}
-          {(tab === 'all' || tab === 'accessories') && (
-            <Box sx={{ mb: 6 }}>
-              <Box sx={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', mb: 3, borderBottom: `2px solid ${colors.primary}`, pb: 1.5 }}>
-                <Box>
-                  <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, textTransform: 'uppercase' }}>
-                    Installation Systems & Accessories
-                  </Typography>
-                  <Typography sx={{ fontFamily: fonts.ui, fontSize: 14, color: colors.body }}>
-                    Official Seves ProVantage Silicone system hardware and traditional mortar reinforcement ties
-                  </Typography>
-                </Box>
-                <Chip label="Complete Kit Supply" sx={{ bgcolor: 'rgba(0,74,173,.08)', color: colors.primary, fontFamily: fonts.ui, fontWeight: 700 }} />
-              </Box>
-
-              <Grid container spacing={{ xs: 2.5, md: 3 }}>
-                {accessoriesList.map((a, i) => (
-                  <Grid key={i} size={{ xs: 12, sm: 6, lg: 3 }}>
-                    <Box
-                      sx={{
-                        p: 2.5,
-                        bgcolor: colors.surfaceAlt,
-                        border: `1.5px solid ${colors.border}`,
-                        height: '100%',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'space-between',
-                      }}
-                    >
-                      <Box>
-                        <Chip
-                          label={a.system}
-                          size="small"
-                          sx={{
-                            mb: 1.5,
-                            bgcolor: a.system.includes('Silicone') ? 'rgba(0,74,173,.1)' : '#efebe9',
-                            color: a.system.includes('Silicone') ? colors.primary : '#5d4037',
-                            fontFamily: fonts.ui,
-                            fontWeight: 700,
-                            fontSize: 11,
-                          }}
-                        />
-                        <Typography variant="h3" sx={{ fontFamily: fonts.heading, fontSize: 19, color: colors.heading, fontWeight: 600, mb: 1 }}>
-                          {a.name}
-                        </Typography>
-                        <Typography sx={{ fontFamily: fonts.ui, fontSize: 13.5, color: colors.body, lineHeight: 1.45 }}>
-                          {a.description}
-                        </Typography>
-                      </Box>
-                      <Box sx={{ mt: 2, pt: 1, borderTop: '1px solid rgba(0,0,0,.08)' }}>
-                        <Typography sx={{ fontFamily: fonts.ui, fontSize: 12, color: colors.label }}>
-                          Role: <strong>{a.role}</strong>
-                        </Typography>
-                      </Box>
-                    </Box>
-                  </Grid>
-                ))}
-              </Grid>
-            </Box>
-          )}
-        </Section>
+        <ProductCatalog category="thinline" />
+        <ProductCatalog category="premiere" band="grey" />
 
         {/* Engineering Tables: Nominal & Actual Size Matrices */}
-        <Section id="size-matrices" sx={{ bgcolor: colors.surfaceAlt, py: { xs: 7, md: 9.5 } }}>
+        <Section id="size-matrices" sx={{ bgcolor: colors.surface, py: { xs: 7, md: 9.5 } }}>
           <Box sx={{ textAlign: 'center', maxWidth: 960, mx: 'auto', mb: 6 }}>
             <Box sx={{ display: 'inline-flex', alignItems: 'center', gap: 1, bgcolor: 'rgba(0,74,173,.08)', px: 1.5, py: 0.5, mb: 1 }}>
               <ArchitectureOutlined sx={{ color: colors.primary, fontSize: 18 }} />
@@ -800,88 +422,9 @@ export default function ImperialLineClient() {
           </Box>
         </Section>
 
-        {/* Brochure Gallery High-Res Section */}
-        <Section sx={{ bgcolor: '#fff', py: { xs: 7, md: 9 } }}>
-          <Box sx={{ textAlign: 'center', maxWidth: 960, mx: 'auto', mb: 5 }}>
-            <SectionTitle>Official Seves Glass Block Imperial Brochure & Applications</SectionTitle>
-            <SubCopy sx={{ mt: 0.5 }}>
-              Referenced directly from Seves Glass Block North America documentation. First Impression Glass maintains direct factory stocking distribution for all showcased series.
-            </SubCopy>
-          </Box>
-
-          <Grid container spacing={4}>
-            <Grid size={{ xs: 12, md: 6 }}>
-              <Box sx={{ p: 2, border: `1.5px solid ${colors.border}`, bgcolor: colors.surfaceAlt }}>
-                <Typography sx={{ fontFamily: fonts.heading, fontSize: 18, color: colors.heading, mb: 1.5, fontWeight: 600 }}>
-                  3" Thinline® Series Specification Sheet
-                </Typography>
-                <Box sx={{ position: 'relative', width: '100%', aspectRatio: '844 / 616', bgcolor: '#fff', overflow: 'hidden' }}>
-                  <Image
-                    src="/images/imperial/thinline-series-page.jpg"
-                    alt='Seves Glass Block 3" Thinline Series patterns and options'
-                    fill
-                    style={{ objectFit: 'contain' }}
-                    sizes="(max-width: 900px) 100vw, 580px"
-                  />
-                </Box>
-              </Box>
-            </Grid>
-
-            <Grid size={{ xs: 12, md: 6 }}>
-              <Box sx={{ p: 2, border: `1.5px solid ${colors.border}`, bgcolor: colors.surfaceAlt }}>
-                <Typography sx={{ fontFamily: fonts.heading, fontSize: 18, color: colors.heading, mb: 1.5, fontWeight: 600 }}>
-                  4" Premiere™ Series Specification Sheet
-                </Typography>
-                <Box sx={{ position: 'relative', width: '100%', aspectRatio: '802 / 866', bgcolor: '#fff', overflow: 'hidden' }}>
-                  <Image
-                    src="/images/imperial/premiere-series-page.jpg"
-                    alt='Seves Glass Block 4" Premiere Series patterns and options'
-                    fill
-                    style={{ objectFit: 'contain' }}
-                    sizes="(max-width: 900px) 100vw, 580px"
-                  />
-                </Box>
-              </Box>
-            </Grid>
-
-            <Grid size={{ xs: 12, md: 6 }}>
-              <Box sx={{ p: 2, border: `1.5px solid ${colors.border}`, bgcolor: colors.surfaceAlt }}>
-                <Typography sx={{ fontFamily: fonts.heading, fontSize: 18, color: colors.heading, mb: 1.5, fontWeight: 600 }}>
-                  Architectural Applications & Project Showcase
-                </Typography>
-                <Box sx={{ position: 'relative', width: '100%', aspectRatio: '828 / 895', bgcolor: '#fff', overflow: 'hidden' }}>
-                  <Image
-                    src="/images/imperial/imperial-applications.jpg"
-                    alt="Seves Glass Block architectural installations including ENLACE Chicago"
-                    fill
-                    style={{ objectFit: 'contain' }}
-                    sizes="(max-width: 900px) 100vw, 580px"
-                  />
-                </Box>
-              </Box>
-            </Grid>
-
-            <Grid size={{ xs: 12, md: 6 }}>
-              <Box sx={{ p: 2, border: `1.5px solid ${colors.border}`, bgcolor: colors.surfaceAlt }}>
-                <Typography sx={{ fontFamily: fonts.heading, fontSize: 18, color: colors.heading, mb: 1.5, fontWeight: 600 }}>
-                  Patterns, Sizes & Accessories Reference Chart
-                </Typography>
-                <Box sx={{ position: 'relative', width: '100%', aspectRatio: '1024 / 792', bgcolor: '#fff', overflow: 'hidden' }}>
-                  <Image
-                    src="/images/seves-imperial-patterns-chart.jpg"
-                    alt="Seves Glass Block Imperial Line Patterns and Sizes official catalog chart"
-                    fill
-                    style={{ objectFit: 'contain' }}
-                    sizes="(max-width: 900px) 100vw, 580px"
-                  />
-                </Box>
-              </Box>
-            </Grid>
-          </Grid>
-        </Section>
 
         {/* FAQs */}
-        <Section sx={{ bgcolor: colors.surfaceAlt, py: { xs: 7, md: 9 } }}>
+        <Section sx={{ bgcolor: colors.surface, py: { xs: 7, md: 9 } }}>
           <Box sx={{ maxWidth: 880, mx: 'auto' }}>
             <Box sx={{ textAlign: 'center', mb: 5 }}>
               <SectionTitle>Frequently Asked Questions · Imperial Line</SectionTitle>
@@ -906,7 +449,7 @@ export default function ImperialLineClient() {
         </Section>
 
         {/* Quote Form Section */}
-        <Section id="quote-section" sx={{ bgcolor: '#fff', py: { xs: 7, md: 10 } }}>
+        <Section id="quote-section" sx={{ bgcolor: colors.surfaceAlt, py: { xs: 7, md: 10 } }}>
           <Container maxWidth="md">
             <Box sx={{ textAlign: 'center', mb: 4 }}>
               <SectionTitle>Get an Estimate for Your Imperial Project</SectionTitle>
@@ -936,153 +479,6 @@ export default function ImperialLineClient() {
       <FloatingActions />
       <MotionController />
     </>
-  );
-}
-
-function ProductCard({ pattern }: { pattern: ImperialPattern }) {
-  return (
-    <Box
-      sx={{
-        bgcolor: '#fff',
-        border: `1.5px solid ${colors.border}`,
-        p: { xs: 2.5, md: 3 },
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'space-between',
-        transition: 'transform .35s cubic-bezier(.2,.8,.2,1), box-shadow .35s',
-        '&:hover': { transform: 'translateY(-6px)', boxShadow: '0 20px 40px -16px rgba(4,22,39,.2)' },
-      }}
-    >
-      <Box>
-        <Box
-          sx={{
-            position: 'relative',
-            width: '100%',
-            aspectRatio: '1 / 1',
-            bgcolor: '#f8f9fa',
-            overflow: 'hidden',
-            mb: 2,
-            border: '1px solid rgba(0,0,0,0.06)',
-          }}
-        >
-          <Image
-            src={pattern.image}
-            alt={`${pattern.name} glass block pattern - Seves Imperial Line`}
-            fill
-            style={{ objectFit: 'contain', padding: '16px' }}
-            sizes="(max-width: 600px) 100vw, (max-width: 1200px) 50vw, 360px"
-          />
-          {pattern.energySavingsAvailable && (
-            <Chip
-              label="Energy Saving"
-              size="small"
-              sx={{ position: 'absolute', top: 10, left: 10, bgcolor: '#2e7d32', color: '#fff', fontWeight: 700, fontSize: 10, borderRadius: 0 }}
-            />
-          )}
-          {pattern.fireRatedAvailable && (
-            <Chip
-              label="Fire-Rated (ThickSet)"
-              size="small"
-              sx={{ position: 'absolute', top: 10, right: 10, bgcolor: '#d84315', color: '#fff', fontWeight: 700, fontSize: 10, borderRadius: 0 }}
-            />
-          )}
-        </Box>
-
-        <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', mb: 1 }}>
-          <Typography
-            component={Link}
-            href={`/products/imperial-line/${pattern.slug}`}
-            variant="h3"
-            sx={{
-              fontFamily: fonts.heading,
-              fontSize: 24,
-              fontWeight: 600,
-              color: colors.heading,
-              textDecoration: 'none',
-              '&:hover': { color: colors.primary, textDecoration: 'underline' },
-            }}
-          >
-            {pattern.name}
-          </Typography>
-          <Chip label={`${pattern.thickness} Thickness`} size="small" sx={{ fontFamily: fonts.ui, fontWeight: 700, bgcolor: 'rgba(0,74,173,.08)', color: colors.primary }} />
-        </Box>
-
-        <Typography sx={{ fontFamily: fonts.ui, fontSize: 14, color: colors.body, lineHeight: 1.5, mb: 2 }}>
-          {pattern.description}
-        </Typography>
-
-        {/* Specs bars */}
-        <Box sx={{ bgcolor: colors.surfaceAlt, p: 1.5, mb: 2, display: 'grid', gap: 1 }}>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
-              <VisibilityOutlined sx={{ fontSize: 16, color: colors.primary }} />
-              <Typography sx={{ fontFamily: fonts.ui, fontSize: 12.5, color: colors.label }}>Privacy Rating:</Typography>
-            </Box>
-            <Typography sx={{ fontFamily: fonts.ui, fontSize: 12.5, fontWeight: 700, color: colors.heading }}>
-              {pattern.privacyLevel}
-            </Typography>
-          </Box>
-          <Box sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
-            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.75 }}>
-              <WbSunnyOutlined sx={{ fontSize: 16, color: '#f57c00' }} />
-              <Typography sx={{ fontFamily: fonts.ui, fontSize: 12.5, color: colors.label }}>Light Transmission:</Typography>
-            </Box>
-            <Typography sx={{ fontFamily: fonts.ui, fontSize: 12.5, fontWeight: 700, color: colors.heading }}>
-              ~{pattern.lightTransmission}%
-            </Typography>
-          </Box>
-        </Box>
-      </Box>
-
-      <Box>
-        <Typography sx={{ fontFamily: fonts.ui, fontSize: 12, color: colors.label, mb: 0.5 }}>Available Sizes:</Typography>
-        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mb: 2 }}>
-          {pattern.sizes.map((s) => (
-            <Chip key={s} label={s} size="small" variant="outlined" sx={{ borderRadius: 0, fontSize: 11, fontFamily: fonts.ui }} />
-          ))}
-        </Box>
-        <Box sx={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 1 }}>
-          <Button
-            component={Link}
-            href={`/products/imperial-line/${pattern.slug}`}
-            variant="outlined"
-            size="small"
-            sx={{
-              borderColor: colors.border,
-              color: colors.primary,
-              fontFamily: fonts.ui,
-              fontWeight: 700,
-              fontSize: 12.5,
-              py: 0.9,
-              borderRadius: 0,
-              '&:hover': { borderColor: colors.primary, bgcolor: 'rgba(0,74,173,.04)' },
-            }}
-          >
-            Product Page
-          </Button>
-          <Button
-            variant="contained"
-            href="#imperial-visualizer"
-            endIcon={<AutoAwesomeRounded sx={{ fontSize: 14 }} />}
-            size="small"
-            sx={{
-              bgcolor: colors.primaryAlt,
-              color: '#fff',
-              fontFamily: fonts.ui,
-              fontWeight: 700,
-              fontSize: 12.5,
-              py: 0.9,
-              borderRadius: 0,
-              boxShadow: 'none',
-              '&:hover': { bgcolor: colors.primary },
-            }}
-          >
-            3D Wall
-          </Button>
-        </Box>
-      </Box>
-    </Box>
   );
 }
 

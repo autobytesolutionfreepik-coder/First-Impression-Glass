@@ -25,19 +25,13 @@ import Footer from '@/components/layout/Footer';
 import FloatingActions from '@/components/layout/FloatingActions';
 import MotionController from '@/components/ui/MotionController';
 import LeadForm from '@/components/ui/LeadForm';
+import ProductCatalog from '@/components/products/ProductCatalog';
 import { Section } from '@/components/ui/Section';
 import { SectionTitle, SubCopy } from '@/components/ui/Typo';
 import {
   highPerformanceOverview,
-  thicksetOverview,
-  thicksetProducts,
-  vistabrikOverview,
-  vistabrikProducts,
-  solidGlassBrickOverview,
-  solidGlassBrickProducts,
   highPerformancePhysicalDataGroups,
   fireRatingCodeInfo,
-  type HighPerformanceProduct,
 } from '@/data/highPerformance';
 import { physicalDataFootnotes } from '@/data/imperialLine';
 import { company } from '@/data/content';
@@ -94,121 +88,8 @@ export default function HighPerformanceClient() {
         </Box>
 
         {/* Catalogue Tabs */}
-        <Section sx={{ bgcolor: '#fff', py: { xs: 6, md: 9 } }}>
-          <Box role="tablist" sx={{ display: 'flex', justifyContent: 'center', flexWrap: 'wrap', gap: 1, mb: 6 }}>
-            {([
-              ['all', 'All High Performance & Solid Brick'],
-              ['thickset', `THICKSET® 60 & 90 (${thicksetProducts.length})`],
-              ['vistabrik', `VISTABRIK® Solid Block (${vistabrikProducts.length})`],
-              ['vetropieno', `Solid Glass Brick · VETROPIENO™ (${solidGlassBrickProducts.length})`],
-            ] as const).map(([k, label]) => {
-              const active = tab === k;
-              return (
-                <ButtonBase
-                  key={k}
-                  role="tab"
-                  aria-selected={active}
-                  onClick={() => setTab(k)}
-                  sx={{
-                    px: 2.5,
-                    py: 1.25,
-                    bgcolor: active ? colors.primary : colors.surfaceAlt,
-                    color: active ? '#fff' : colors.heading,
-                    fontFamily: fonts.ui,
-                    fontWeight: 700,
-                    fontSize: 14,
-                    border: `1.5px solid ${active ? colors.primary : 'rgba(0,0,0,.08)'}`,
-                  }}
-                >
-                  {label}
-                </ButtonBase>
-              );
-            })}
-          </Box>
-
-          {/* THICKSET® Products */}
-          {(tab === 'all' || tab === 'thickset') && (
-            <Box id="thickset" sx={{ mb: 8 }}>
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center', justifyContent: 'space-between', mb: 2, borderBottom: `2px solid ${colors.primary}`, pb: 1.5 }}>
-                <Box>
-                  <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, textTransform: 'uppercase' }}>
-                    {thicksetOverview.title}
-                  </Typography>
-                  <Typography sx={{ fontFamily: fonts.ui, fontSize: 13.5, fontWeight: 700, color: colors.primary }}>
-                    {thicksetOverview.standards}
-                  </Typography>
-                </Box>
-                <Chip label="60 & 90 Min Fire + Hurricane" sx={{ bgcolor: '#fbe9e7', color: '#d84315', fontFamily: fonts.ui, fontWeight: 700, borderRadius: 0 }} />
-              </Box>
-              <Box sx={{ bgcolor: colors.surfaceAlt, border: `1px solid ${colors.border}`, p: { xs: 2, md: 3 }, mb: 3.5, display: 'grid', gap: 1 }}>
-                <Typography sx={{ fontFamily: fonts.body, fontSize: 14.5, color: colors.body, lineHeight: 1.55 }}>
-                  {thicksetOverview.description}
-                </Typography>
-                <Typography sx={{ fontFamily: fonts.ui, fontSize: 13.5, fontWeight: 600, color: colors.heading }}>
-                  {thicksetOverview.hurricaneNote}
-                </Typography>
-                <Typography sx={{ fontFamily: fonts.ui, fontSize: 12.5, fontWeight: 700, color: colors.primary }}>
-                  {thicksetOverview.certifications}
-                </Typography>
-              </Box>
-              <Grid container spacing={{ xs: 2.5, md: 3.5 }}>
-                {thicksetProducts.map((p) => (
-                  <Grid key={p.id} size={{ xs: 12, sm: 6, lg: 4 }}>
-                    <HPProductCard product={p} />
-                  </Grid>
-                ))}
-              </Grid>
-            </Box>
-          )}
-
-          {/* VISTABRIK® Solid Glass Block */}
-          {(tab === 'all' || tab === 'vistabrik') && (
-            <Box id="vistabrik" sx={{ mb: 8 }}>
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center', justifyContent: 'space-between', mb: 2, borderBottom: `2px solid ${colors.primary}`, pb: 1.5 }}>
-                <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, textTransform: 'uppercase' }}>
-                  {vistabrikOverview.title}
-                </Typography>
-                <Chip label="3&quot; Solid Ballistic & Security" sx={{ bgcolor: 'rgba(0,74,173,.08)', color: colors.primary, fontFamily: fonts.ui, fontWeight: 700, borderRadius: 0 }} />
-              </Box>
-              <Box sx={{ bgcolor: colors.surfaceAlt, border: `1px solid ${colors.border}`, p: { xs: 2, md: 3 }, mb: 3.5 }}>
-                <Typography sx={{ fontFamily: fonts.body, fontSize: 14.5, color: colors.body, lineHeight: 1.55 }}>
-                  {vistabrikOverview.description}
-                </Typography>
-              </Box>
-              <Grid container spacing={{ xs: 2.5, md: 3.5 }}>
-                {vistabrikProducts.map((p) => (
-                  <Grid key={p.id} size={{ xs: 12, sm: 6, lg: 3 }}>
-                    <HPProductCard product={p} />
-                  </Grid>
-                ))}
-              </Grid>
-            </Box>
-          )}
-
-          {/* Solid Glass Brick (VETROPIENO™) */}
-          {(tab === 'all' || tab === 'vetropieno') && (
-            <Box id="solid-glass-brick" sx={{ mb: 4 }}>
-              <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 2, alignItems: 'center', justifyContent: 'space-between', mb: 2, borderBottom: `2px solid ${colors.primary}`, pb: 1.5 }}>
-                <Typography variant="h2" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, textTransform: 'uppercase' }}>
-                  {solidGlassBrickOverview.title}
-                </Typography>
-                <Chip label="100% Solid Glass Brick · 90 Min Fire" sx={{ bgcolor: 'rgba(0,74,173,.08)', color: colors.primary, fontFamily: fonts.ui, fontWeight: 700, borderRadius: 0 }} />
-              </Box>
-              <Box sx={{ bgcolor: colors.surfaceAlt, border: `1px solid ${colors.border}`, p: { xs: 2, md: 3 }, mb: 3.5 }}>
-                <Typography sx={{ fontFamily: fonts.body, fontSize: 14.5, color: colors.body, lineHeight: 1.55 }}>
-                  {solidGlassBrickOverview.description}
-                </Typography>
-              </Box>
-              <Grid container spacing={{ xs: 2.5, md: 3.5 }}>
-                {solidGlassBrickProducts.map((p) => (
-                  <Grid key={p.id} size={{ xs: 12, sm: 6 }}>
-                    <HPProductCard product={p} />
-                  </Grid>
-                ))}
-              </Grid>
-            </Box>
-          )}
-        </Section>
+        <ProductCatalog category="high-performance" hideIntro />
+        <ProductCatalog category="solid-glass-brick" band="grey" />
 
         {/* Physical & Design Data Master Table */}
         <Section id="hp-data" sx={{ bgcolor: colors.surfaceAlt, py: { xs: 7, md: 9.5 } }}>
@@ -438,59 +319,5 @@ export default function HighPerformanceClient() {
       <FloatingActions />
       <MotionController />
     </>
-  );
-}
-
-function HPProductCard({ product }: { product: HighPerformanceProduct }) {
-  return (
-    <Box
-      sx={{
-        bgcolor: '#fff',
-        border: `1.5px solid ${colors.border}`,
-        p: { xs: 2.5, md: 3 },
-        height: '100%',
-        display: 'flex',
-        flexDirection: 'column',
-        justifyContent: 'space-between',
-        transition: 'transform .35s, box-shadow .35s',
-        '&:hover': { transform: 'translateY(-6px)', boxShadow: '0 20px 40px -16px rgba(4,22,39,.2)' },
-      }}
-    >
-      <Box>
-        <Box sx={{ position: 'relative', width: '100%', aspectRatio: '4 / 3', bgcolor: '#f8f9fa', overflow: 'hidden', mb: 2, border: '1px solid rgba(0,0,0,0.06)' }}>
-          <Image src={product.image} alt={product.name} fill style={{ objectFit: 'contain', padding: '12px' }} sizes="(max-width: 600px) 100vw, 400px" />
-          <Chip
-            label={product.fireRating}
-            size="small"
-            sx={{ position: 'absolute', top: 8, right: 8, bgcolor: '#d84315', color: '#fff', fontWeight: 700, fontSize: 10.5, borderRadius: 0 }}
-          />
-        </Box>
-        <Typography variant="h3" sx={{ fontFamily: fonts.heading, fontSize: 21, fontWeight: 600, color: colors.heading, mb: 1 }}>
-          {product.name}
-        </Typography>
-        <Typography sx={{ fontFamily: fonts.ui, fontSize: 13.5, color: colors.body, lineHeight: 1.5, mb: 1.5 }}>
-          {product.description}
-        </Typography>
-        {product.note && (
-          <Typography sx={{ fontFamily: fonts.ui, fontSize: 12, fontWeight: 600, color: colors.primary, mb: 1.5 }}>
-            {product.note}
-          </Typography>
-        )}
-      </Box>
-      <Box sx={{ pt: 1.5, borderTop: '1px solid rgba(0,0,0,.08)' }}>
-        <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mb: product.colors ? 1 : 0 }}>
-          {product.sizes.map((s) => (
-            <Chip key={s} label={s} size="small" variant="outlined" sx={{ borderRadius: 0, fontSize: 11.5, fontFamily: fonts.ui, fontWeight: 600 }} />
-          ))}
-        </Box>
-        {product.colors && (
-          <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5, mt: 1 }}>
-            {product.colors.map((c) => (
-              <Chip key={c} label={c} size="small" sx={{ borderRadius: 0, fontSize: 11, fontFamily: fonts.ui, bgcolor: colors.surfaceAlt, fontWeight: 600 }} />
-            ))}
-          </Box>
-        )}
-      </Box>
-    </Box>
   );
 }
