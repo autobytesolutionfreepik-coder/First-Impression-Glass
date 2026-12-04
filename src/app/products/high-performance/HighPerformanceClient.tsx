@@ -36,6 +36,7 @@ import {
   solidGlassBrickOverview,
   solidGlassBrickProducts,
   highPerformancePhysicalDataGroups,
+  fireRatingCodeInfo,
   type HighPerformanceProduct,
 } from '@/data/highPerformance';
 import { physicalDataFootnotes } from '@/data/imperialLine';
@@ -292,8 +293,123 @@ export default function HighPerformanceClient() {
           </Paper>
         </Section>
 
+        {/* Fire Ratings & Code Information */}
+        <Section id="fire-ratings" sx={{ bgcolor: '#fff', py: { xs: 7, md: 9.5 } }}>
+          <Box sx={{ textAlign: 'center', maxWidth: 960, mx: 'auto', mb: 5 }}>
+            <SectionTitle>{fireRatingCodeInfo.title}</SectionTitle>
+            <Typography sx={{ fontFamily: fonts.heading, fontSize: fluid(18, 24), color: colors.primary, mt: 0.5, fontWeight: 600 }}>
+              {fireRatingCodeInfo.subtitle}
+            </Typography>
+            <SubCopy sx={{ mt: 1 }}>{fireRatingCodeInfo.intro}</SubCopy>
+          </Box>
+
+          <Paper sx={{ p: { xs: 2, md: 3.5 }, borderRadius: 0, boxShadow: shadows.card, mb: 6 }}>
+            <TableContainer sx={{ maxWidth: '100%', overflowX: 'auto' }}>
+              <Table size="small" sx={{ minWidth: 920 }}>
+                <TableHead>
+                  <TableRow sx={{ bgcolor: '#143066' }}>
+                    <TableCell colSpan={6} align="center" sx={{ fontFamily: fonts.heading, fontWeight: 700, fontSize: 16, color: '#ffd54f', borderRight: '2px solid rgba(255,255,255,0.25)' }}>
+                      Masonry Wall Construction
+                    </TableCell>
+                    <TableCell colSpan={5} align="center" sx={{ fontFamily: fonts.heading, fontWeight: 700, fontSize: 16, color: '#ffd54f' }}>
+                      Non-Masonry Wall Construction
+                    </TableCell>
+                  </TableRow>
+                  <TableRow sx={{ bgcolor: '#f5c518' }}>
+                    <TableCell colSpan={3} align="center" sx={{ fontFamily: fonts.ui, fontWeight: 700, fontSize: 12, color: '#143066' }}>
+                      Panel Limitations
+                    </TableCell>
+                    <TableCell colSpan={3} align="center" sx={{ fontFamily: fonts.ui, fontWeight: 700, fontSize: 12, color: '#143066', borderRight: '2px solid #143066' }}>
+                      Fire Rating
+                    </TableCell>
+                    <TableCell colSpan={3} align="center" sx={{ fontFamily: fonts.ui, fontWeight: 700, fontSize: 12, color: '#143066' }}>
+                      Panel Limitations
+                    </TableCell>
+                    <TableCell colSpan={2} align="center" sx={{ fontFamily: fonts.ui, fontWeight: 700, fontSize: 12, color: '#143066' }}>
+                      Fire Rating
+                    </TableCell>
+                  </TableRow>
+                  <TableRow sx={{ bgcolor: '#143066' }}>
+                    {['Product', 'Max. Area / Panel', 'Max Ht. or Width', '45 Min.', '60 Min.', '90 Min.', 'Product', 'Max. Area / Panel', 'Max Ht. or Width', '45 Min.', '60 Min.'].map((h, i) => (
+                      <TableCell
+                        key={`${h}-${i}`}
+                        align={i === 0 || i === 6 ? 'left' : 'center'}
+                        sx={{
+                          fontFamily: fonts.ui,
+                          fontWeight: 700,
+                          fontSize: 12,
+                          color: '#fff',
+                          borderRight: i === 5 ? '2px solid rgba(255,255,255,0.3)' : undefined,
+                          whiteSpace: 'nowrap',
+                        }}
+                      >
+                        {h}
+                      </TableCell>
+                    ))}
+                  </TableRow>
+                </TableHead>
+                <TableBody>
+                  {fireRatingCodeInfo.rows.map((r, i) => (
+                    <TableRow key={r.product} hover sx={{ bgcolor: i % 2 === 1 ? '#f5f6f8' : '#fff' }}>
+                      <TableCell sx={{ fontFamily: fonts.ui, fontWeight: 700, fontSize: 12.5, color: colors.heading, whiteSpace: 'nowrap' }}>{r.product}</TableCell>
+                      <TableCell align="center" sx={{ fontFamily: fonts.ui, fontSize: 12 }}>{r.masonryMaxArea}</TableCell>
+                      <TableCell align="center" sx={{ fontFamily: fonts.ui, fontSize: 12 }}>{r.masonryMaxDim}</TableCell>
+                      <TableCell align="center" sx={{ fontFamily: fonts.ui, fontWeight: 700 }}>{r.masonry45 ? '✦' : ''}</TableCell>
+                      <TableCell align="center" sx={{ fontFamily: fonts.ui, fontWeight: 700 }}>{r.masonry60 ? '✦' : ''}</TableCell>
+                      <TableCell align="center" sx={{ fontFamily: fonts.ui, fontWeight: 700, borderRight: '2px solid rgba(0,0,0,0.12)' }}>{r.masonry90 === 'yes*' ? '✦*' : ''}</TableCell>
+                      <TableCell sx={{ fontFamily: fonts.ui, fontWeight: 700, fontSize: 12.5, color: colors.heading, whiteSpace: 'nowrap' }}>{r.product}</TableCell>
+                      <TableCell align="center" sx={{ fontFamily: fonts.ui, fontSize: 12 }}>{r.nonMasonryMaxArea}</TableCell>
+                      <TableCell align="center" sx={{ fontFamily: fonts.ui, fontSize: 12 }}>{r.nonMasonryMaxDim}</TableCell>
+                      <TableCell align="center" sx={{ fontFamily: fonts.ui, fontWeight: 700 }}>{r.nonMasonry45 ? '✦' : ''}</TableCell>
+                      <TableCell align="center" sx={{ fontFamily: fonts.ui, fontWeight: 700 }}>{r.nonMasonry60 ? '✦' : ''}</TableCell>
+                    </TableRow>
+                  ))}
+                </TableBody>
+              </Table>
+            </TableContainer>
+            <Typography sx={{ mt: 1.5, fontFamily: fonts.ui, fontSize: 12, color: colors.label, fontWeight: 600 }}>
+              {fireRatingCodeInfo.footnote}
+            </Typography>
+          </Paper>
+
+          {/* Glass Block Fire Rating Facts + Test Photography */}
+          <Grid container spacing={4} sx={{ alignItems: 'center' }}>
+            <Grid size={{ xs: 12, lg: 6 }}>
+              <Typography variant="h3" sx={{ fontFamily: fonts.heading, fontSize: fluid(24, 32), color: colors.heading, mb: 2 }}>
+                {fireRatingCodeInfo.factsTitle}
+              </Typography>
+              <Box sx={{ display: 'grid', gap: 1.5, mb: 2.5 }}>
+                {fireRatingCodeInfo.facts.map((fact) => (
+                  <Typography key={fact} sx={{ fontFamily: fonts.body, fontSize: 15, color: colors.body, lineHeight: 1.6 }}>
+                    {fact}
+                  </Typography>
+                ))}
+              </Box>
+              <Box sx={{ bgcolor: 'rgba(0,74,173,0.06)', borderLeft: `4px solid ${colors.primary}`, p: 2 }}>
+                <Typography sx={{ fontFamily: fonts.heading, fontWeight: 700, fontSize: 17, color: colors.primary }}>
+                  {fireRatingCodeInfo.wallAssemblyStandard}
+                </Typography>
+              </Box>
+            </Grid>
+            <Grid size={{ xs: 12, lg: 6 }}>
+              <Grid container spacing={2}>
+                <Grid size={{ xs: 12, sm: 6 }}>
+                  <Box sx={{ position: 'relative', width: '100%', aspectRatio: '4 / 3', border: `1px solid ${colors.border}`, overflow: 'hidden' }}>
+                    <Image src="/images/high-performance/fire-rated-flames.jpg" alt="Fire-rated glass block resisting active flames" fill style={{ objectFit: 'cover' }} sizes="420px" />
+                  </Box>
+                </Grid>
+                <Grid size={{ xs: 12, sm: 6 }}>
+                  <Box sx={{ position: 'relative', width: '100%', aspectRatio: '4 / 3', border: `1px solid ${colors.border}`, overflow: 'hidden' }}>
+                    <Image src="/images/high-performance/fire-rating-test-wall.jpg" alt="UL-9 / NFPA 257 fire endurance furnace test wall" fill style={{ objectFit: 'cover' }} sizes="420px" />
+                  </Box>
+                </Grid>
+              </Grid>
+            </Grid>
+          </Grid>
+        </Section>
+
         {/* Quote Form */}
-        <Section id="hp-quote" sx={{ bgcolor: '#fff', py: { xs: 7, md: 10 } }}>
+        <Section id="hp-quote" sx={{ bgcolor: colors.surfaceAlt, py: { xs: 7, md: 10 } }}>
           <Container maxWidth="md">
             <Box sx={{ textAlign: 'center', mb: 4 }}>
               <SectionTitle>Request High Performance & Solid Brick Pricing</SectionTitle>

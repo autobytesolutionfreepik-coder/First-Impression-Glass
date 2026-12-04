@@ -245,3 +245,106 @@ export const highPerformancePhysicalDataGroups: HighPerformanceDataGroup[] = [
     ],
   },
 ];
+
+export type FireRatingCodeRow = {
+  product: string;
+  masonryMaxArea: string;
+  masonryMaxDim: string;
+  masonry45: boolean;
+  masonry60: boolean;
+  masonry90: 'yes*' | false;
+  nonMasonryMaxArea: string;
+  nonMasonryMaxDim: string;
+  nonMasonry45: boolean;
+  nonMasonry60: boolean;
+};
+
+export const fireRatingCodeInfo = {
+  title: 'Fire Ratings & Code Information',
+  subtitle: 'Fire-Rated Glass Block Window Assemblies',
+  intro:
+    'Premiere™ Series, THICKSET® 60, THICKSET® 90, VISTABRIK®, and Vetropieno™ Solid Glass Brick units are UL-9 and/or NFPA 257 tested and classified for fire-rated window assemblies subject to the maximum panel areas and dimensions below.',
+  footnote:
+    '* ¼" steel channel, ¼" thick expansion material at head and jambs, and fire retardant sealant are required.',
+  rows: [
+    {
+      product: 'Thinline® Series',
+      masonryMaxArea: '120 sq. ft.',
+      masonryMaxDim: '12 ft.',
+      masonry45: true,
+      masonry60: false,
+      masonry90: false,
+      nonMasonryMaxArea: '94 sq. ft.',
+      nonMasonryMaxDim: '10.75 ft.',
+      nonMasonry45: true,
+      nonMasonry60: false,
+    },
+    {
+      product: 'Premiere™ Series',
+      masonryMaxArea: '120 sq. ft.',
+      masonryMaxDim: '12 ft.',
+      masonry45: true,
+      masonry60: false,
+      masonry90: false,
+      nonMasonryMaxArea: '94 sq. ft.',
+      nonMasonryMaxDim: '10.75 ft.',
+      nonMasonry45: true,
+      nonMasonry60: false,
+    },
+    {
+      product: 'THICKSET® 60',
+      masonryMaxArea: '100 sq. ft.',
+      masonryMaxDim: '10 ft.',
+      masonry45: true,
+      masonry60: true,
+      masonry90: false,
+      nonMasonryMaxArea: '94 sq. ft.',
+      nonMasonryMaxDim: '10.75 ft.',
+      nonMasonry45: true,
+      nonMasonry60: true,
+    },
+    {
+      product: 'THICKSET® 90',
+      masonryMaxArea: '100 sq. ft.',
+      masonryMaxDim: '10 ft.',
+      masonry45: true,
+      masonry60: true,
+      masonry90: 'yes*',
+      nonMasonryMaxArea: '94 sq. ft.',
+      nonMasonryMaxDim: '10.75 ft.',
+      nonMasonry45: true,
+      nonMasonry60: true,
+    },
+    {
+      product: 'VISTABRIK®',
+      masonryMaxArea: '100 sq. ft.',
+      masonryMaxDim: '10 ft.',
+      masonry45: true,
+      masonry60: true,
+      masonry90: 'yes*',
+      nonMasonryMaxArea: '94 sq. ft.',
+      nonMasonryMaxDim: '10.75 ft.',
+      nonMasonry45: true,
+      nonMasonry60: true,
+    },
+    {
+      product: 'Vetropieno™',
+      masonryMaxArea: '100 sq. ft.',
+      masonryMaxDim: '10 ft.',
+      masonry45: true,
+      masonry60: true,
+      masonry90: 'yes*',
+      nonMasonryMaxArea: '94 sq. ft.',
+      nonMasonryMaxDim: '10.75 ft.',
+      nonMasonry45: true,
+      nonMasonry60: true,
+    },
+  ] as FireRatingCodeRow[],
+  factsTitle: 'Glass Block Fire Rating Facts',
+  facts: [
+    'Fire-rated glass block assemblies have been tested and certified for over 70 years under UL-9 and NFPA 257 standards as Fire-Rated Window Assemblies (including fire endurance and hose stream tests).',
+    'Because UL-9 and NFPA 257 do not measure radiant heat transmission, glass block is classified as Fire Protective glazing and carries IBC area and dimension limits.',
+    'In 1-hour fire partitions/corridors, smoke barriers, incidental use areas, and mixed occupancy separations, interior openings are limited to 45 minutes, exterior openings to 90 minutes, and both to 25% of the wall area (with IBC separation distance rules).',
+  ],
+  wallAssemblyStandard: 'Fire Rated WALL assemblies are tested to ASTM E-119 or UL 263 Standards.',
+};
