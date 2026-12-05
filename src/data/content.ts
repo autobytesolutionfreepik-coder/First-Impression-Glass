@@ -37,7 +37,7 @@ export const productMenu = [
   { label: 'MYMINIGLASS™ (6"×6"×3" 7 Types)', href: '/products/myminiglass' },
   { label: 'Horizontal Pavers & Orbis', href: '/products/pavers-orbis' },
   { label: 'LightWise® Hurricane, Tornado, Blast & Security', href: '/products/lightwise-systems' },
-  { label: 'Pre-Assembled Glass Block Windows', href: '/products/pre-assembled' },
+  { label: 'Pre-Assembled Glass Block For Windows', href: '/products/pre-assembled' },
   { label: 'DECOBLOC™ (Crafting & Decor)', href: '/products/decobloc' },
   { label: 'Fancy Patterns & Colors', href: '#fancy-patterns' },
   { label: 'Accessories & DIY Kits', href: '#accessories' },
@@ -300,7 +300,7 @@ export const lightWiseLine = {
 
 export const preAssembledLine = {
   id: 'pre-assembled',
-  title: 'Pre-Assembled Glass Block Windows',
+  title: 'Pre-Assembled Glass Block For Windows',
   intro:
     'LightWise® Residential Series — Full 3" thick real glass block pre-assembled in thermally enhanced powder-coated aluminum frames (8 standard two-color options, 79 sizes, 6,000+ combinations, 5 patterns).',
   products: [

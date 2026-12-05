@@ -3,6 +3,7 @@ import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import FloatingActions from '@/components/layout/FloatingActions';
 import MotionController from '@/components/ui/MotionController';
+import HashScroll from '@/components/ui/HashScroll';
 import SplitFeature from '@/components/ui/SplitFeature';
 import Hero from '@/components/sections/Hero';
 import Solutions from '@/components/sections/Solutions';
@@ -42,6 +43,7 @@ export default function HomePage() {
       <Footer />
       <FloatingActions />
       <MotionController />
+      <HashScroll />
     </>
   );
 }

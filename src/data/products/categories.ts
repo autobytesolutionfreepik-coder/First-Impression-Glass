@@ -120,8 +120,8 @@ export const categories: Category[] = [
   {
     id: 'pre-assembled',
     order: 11,
-    title: 'Pre-Assembled Glass Block Windows',
-    shortTitle: 'Pre-Assembled Windows',
+    title: 'Pre-Assembled Glass Block For Windows',
+    shortTitle: 'Pre-Assembled For Windows',
     route: '/products/pre-assembled',
     anchor: 'pre-assembled',
     intro:

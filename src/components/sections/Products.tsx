@@ -132,7 +132,7 @@ export default function Products() {
         card="white"
         framedImage
         ctaHref="/products/pre-assembled"
-        ctaLabel="Explore Pre-Assembled Windows"
+        ctaLabel="Explore Pre-Assembled Glass Block For Windows"
       />
       <ProductLineSection
         {...decoblocLine}

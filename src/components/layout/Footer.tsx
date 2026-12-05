@@ -11,7 +11,7 @@ import Logo from '@/components/ui/Logo';
 import { YelpIcon } from '@/components/ui/BrandIcons';
 import { company, footer } from '@/data/content';
 import { colors, fluid, fonts, gutter } from '@/theme/tokens';
-import { scrollToHash } from '@/lib/gsap';
+import { goToHash, gsap } from '@/lib/gsap';
 
 const headSx = { fontFamily: fonts.body, fontWeight: 700, fontSize: fluid(14, 18), letterSpacing: '0.1em', textTransform: 'uppercase', color: '#000' } as const;
 const linkSx = {
@@ -36,7 +36,7 @@ function NavCol({ title, links }: { title: string; links: { label: string; href:
       <Box component="ul" sx={{ listStyle: 'none', p: 0, m: 0, mt: { xs: 2.5, md: 6 }, display: 'grid', gap: { xs: 1.25, md: 3 } }}>
         {links.map((l) => (
           <li key={l.label}>
-            <Box component="a" href={l.href} onClick={(e: React.MouseEvent) => { if (l.href.length > 1) { e.preventDefault(); scrollToHash(l.href); } }} sx={linkSx}>
+            <Box component="a" href={l.href} onClick={(e: React.MouseEvent) => { if (l.href.length > 1) { e.preventDefault(); goToHash(l.href); } }} sx={linkSx}>
               {l.label}
             </Box>
           </li>
@@ -97,7 +97,7 @@ export default function Footer() {
 
       <Box sx={{ maxWidth: 1853, mx: 'auto', mt: { xs: 5, md: 4 }, borderTop: `1.33px solid ${colors.divider}`, pt: 2.5, display: 'flex', flexDirection: { xs: 'column', md: 'row' }, alignItems: 'center', justifyContent: 'space-between', gap: 1.5, fontFamily: fonts.footer, fontSize: fluid(14, 24), letterSpacing: '-0.02em', color: colors.divider, textAlign: 'center' }}>
         <span>{footer.copyright}</span>
-        <Box component="button" onClick={() => scrollToHash('#home')} sx={{ all: 'unset', cursor: 'pointer', textDecoration: 'underline', '&:hover': { color: colors.primary } }}>
+        <Box component="button" onClick={() => gsap.to(window, { duration: 1, ease: 'power3.inOut', scrollTo: { y: 0 } })} sx={{ all: 'unset', cursor: 'pointer', textDecoration: 'underline', '&:hover': { color: colors.primary } }}>
           Back to Top
         </Box>
         <Box sx={{ display: 'flex', gap: 2.5 }}>

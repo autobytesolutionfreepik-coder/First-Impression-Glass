@@ -155,7 +155,8 @@ export default function Visualizer({ only, id = 'visualizer', initialSlug }: Pro
     const pSlug = params.get('product') ?? initialSlug ?? null;
     const fromSlug = pSlug ? products.find((p) => p.slug === pSlug && cats.some((c) => c.id === p.category)) : undefined;
     // the splash screen resets scroll on the home page, so jump to the visualizer once it is gone
-    const off = window.location.hash === `#${id}` ? onSplashDone(() => setTimeout(() => scrollToHash(`#${id}`), 150)) : undefined;
+    // (home page anchors are handled by <HashScroll />; inner pages scroll here once the list has rendered)
+    const off = window.location.hash === `#${id}` && window.location.pathname !== '/' ? onSplashDone(() => setTimeout(() => scrollToHash(`#${id}`), 150)) : undefined;
     if (fromSlug) {
       setCatId(fromSlug.category);
       setSlug(fromSlug.slug);

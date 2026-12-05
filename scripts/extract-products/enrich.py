@@ -75,6 +75,12 @@ LW = {
 for slug, s in LW.items():
     by[slug]['sizes'] = s
 
+# Pre-Assembled: client wants the 'For Windows' wording on every product (slugs stay the same)
+for p in P:
+    if p['category'] == 'pre-assembled' and p['name'].startswith('LightWise® Residential Window – '):
+        p['name'] = 'Pre-Assembled Glass Block For Windows – ' + p['name'].split('– ', 1)[1]
+        p['group'] = 'Pre-Assembled Glass Block For Windows'
+
 missing = [p['slug'] for p in P if not p.get('sizes') or not p.get('description')]
 json.dump(P, open(f'{OUT}/catalog.json', 'w'), indent=1, ensure_ascii=False)
 print('enriched; still missing sizes/description:', missing)

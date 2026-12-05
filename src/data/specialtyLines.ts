@@ -330,7 +330,7 @@ export const lightWiseSystems = [
 /* ===================== PRE-ASSEMBLED GLASS BLOCK (LIGHTWISE® RESIDENTIAL) ===================== */
 
 export const preAssembledInfo = {
-  title: 'Pre-Assembled Glass Block Windows',
+  title: 'Pre-Assembled Glass Block For Windows',
   subtitle: 'LightWise® Residential Series · 100% Real Glass Block',
   description:
     'Full 3" thick real Seves Thinline® glass block windows pre-assembled in powder-coated, thermally enhanced extruded aluminum frames with anti-fungal silicone joints and integrated nailing fins — weather sealed on both sides with over 6,000 window combinations.',
