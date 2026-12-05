@@ -11,7 +11,6 @@ import { categoryById, groupsOf, productsByCategory, type CategoryId, type Produ
 import { colors, fluid, fonts, gutter, maxContent } from '@/theme/tokens';
 import { gsap, useGSAP } from '@/lib/gsap';
 import ProductCard from './ProductCard';
-import ProductQuickView from './ProductQuickView';
 
 type Props = {
   category: CategoryId;
@@ -31,7 +30,6 @@ export default function ProductCatalog({ category, band = 'white', hideIntro }: 
   const groups = useMemo(() => groupsOf(category), [category]);
   const [group, setGroup] = useState<string>('All');
   const [query, setQuery] = useState('');
-  const [open, setOpen] = useState<Product | null>(null);
   const root = useRef<HTMLElement>(null);
 
   const list = useMemo(() => {
@@ -163,7 +161,7 @@ export default function ProductCatalog({ category, band = 'white', hideIntro }: 
           }}
         >
           {list.map((p) => (
-            <ProductCard key={p.id} product={p} onOpen={setOpen} />
+            <ProductCard key={p.id} product={p} />
           ))}
         </Box>
         {list.length === 0 && (
@@ -174,7 +172,6 @@ export default function ProductCatalog({ category, band = 'white', hideIntro }: 
           <Typography key={n} sx={{ mt: 2.5, fontFamily: fonts.ui, fontSize: 13, color: colors.label, lineHeight: 1.55 }}>* {n}</Typography>
         ))}
       </Box>
-      <ProductQuickView product={open} onClose={() => setOpen(null)} />
     </Box>
   );
 }

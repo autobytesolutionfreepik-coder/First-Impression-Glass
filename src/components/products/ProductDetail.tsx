@@ -1,5 +1,5 @@
 'use client';
-import { useRef, useState } from 'react';
+import { useRef } from 'react';
 import Box from '@mui/material/Box';
 import Breadcrumbs from '@mui/material/Breadcrumbs';
 import Button from '@mui/material/Button';
@@ -7,19 +7,19 @@ import Typography from '@mui/material/Typography';
 import Link from 'next/link';
 import ViewInArRounded from '@mui/icons-material/ViewInArRounded';
 import type { Product } from '@/data/products';
-import { categoryById, relatedProducts, visualizerHref } from '@/data/products';
+import { categoryById, relatedProducts } from '@/data/products';
 import { colors, fluid, fonts, gutter, maxContent } from '@/theme/tokens';
-import { gsap, useGSAP } from '@/lib/gsap';
+import { gsap, scrollToHash, useGSAP } from '@/lib/gsap';
+import Visualizer from '@/components/visualizer/Visualizer';
 import ProductCard from './ProductCard';
 import ProductMedia from './ProductMedia';
-import ProductQuickView, { quoteHref } from './ProductQuickView';
+import { quoteHref } from './ProductQuickView';
 import ProductSpecs from './ProductSpecs';
 
-/** Full page for one glass block: /products/[category]/[slug] */
+/** Full page for one glass block: /product/[slug] — photo, PDF description, all sizes, specs and its own 3D visualizer. */
 export default function ProductDetail({ product: p }: { product: Product }) {
   const cat = categoryById[p.category];
   const related = relatedProducts(p, 4);
-  const [open, setOpen] = useState<Product | null>(null);
   const root = useRef<HTMLDivElement>(null);
 
   useGSAP(
@@ -33,8 +33,8 @@ export default function ProductDetail({ product: p }: { product: Product }) {
   );
 
   return (
-    <Box ref={root} sx={{ px: gutter, pt: { xs: 12, md: 16 }, pb: { xs: 6, md: 10 } }}>
-      <Box sx={{ maxWidth: maxContent, mx: 'auto' }}>
+    <Box ref={root} sx={{ pt: { xs: 12, md: 16 }, pb: { xs: 6, md: 10 } }}>
+      <Box sx={{ maxWidth: maxContent, mx: 'auto', px: gutter, boxSizing: 'content-box' }}>
         <Breadcrumbs aria-label="Breadcrumb" className="pd-in" sx={{ fontFamily: fonts.ui, fontSize: 14, '& a': { color: colors.body, textDecoration: 'none', '&:hover': { color: colors.primary } } }}>
           <Link href="/">Home</Link>
           <Link href="/products">Products</Link>
@@ -62,7 +62,13 @@ export default function ProductDetail({ product: p }: { product: Product }) {
             </Box>
             <Box className="pd-in" sx={{ mt: 4, display: 'flex', flexWrap: 'wrap', gap: 1.5 }}>
               <Button variant="contained" href={quoteHref(p)} sx={{ minHeight: 52, px: 4 }}>Get a Quote</Button>
-              <Button variant="outlined" component={Link} href={visualizerHref(p)} startIcon={<ViewInArRounded />} sx={{ minHeight: 52, px: 4 }}>
+              <Button
+                variant="outlined"
+                href="#visualizer"
+                onClick={(e: React.MouseEvent) => { e.preventDefault(); scrollToHash('#visualizer'); }}
+                startIcon={<ViewInArRounded />}
+                sx={{ minHeight: 52, px: 4 }}
+              >
                 View in 3D Visualizer
               </Button>
               <Button variant="text" component={Link} href={`${cat.route}#${cat.anchor}`} sx={{ minHeight: 52, px: 2 }}>
@@ -71,19 +77,24 @@ export default function ProductDetail({ product: p }: { product: Product }) {
             </Box>
           </Box>
         </Box>
+      </Box>
 
+      {/* this block on a real 3D wall — same category, block pre-selected */}
+      <Box sx={{ mt: { xs: 8, md: 12 } }}>
+        <Visualizer only={[p.category]} initialSlug={p.slug} id="visualizer" />
+      </Box>
+      <Box sx={{ maxWidth: maxContent, mx: 'auto', px: gutter, boxSizing: 'content-box' }}>
         {related.length > 0 && (
           <Box component="section" aria-labelledby="related-title" sx={{ mt: { xs: 8, md: 12 } }}>
             <Typography id="related-title" component="h2" sx={{ fontFamily: fonts.heading, fontWeight: 700, fontSize: fluid(22, 32), textTransform: 'uppercase', color: colors.primary }}>
               More from {p.group}
             </Typography>
             <Box sx={{ mt: 3, display: 'grid', gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', md: 'repeat(4, minmax(0, 1fr))' }, gap: { xs: 1.25, md: 2.5 } }}>
-              {related.map((r) => <ProductCard key={r.id} product={r} onOpen={setOpen} />)}
+              {related.map((r) => <ProductCard key={r.id} product={r} />)}
             </Box>
           </Box>
         )}
       </Box>
-      <ProductQuickView product={open} onClose={() => setOpen(null)} />
     </Box>
   );
 }

@@ -28,7 +28,7 @@ export function productHref(p: Product): string {
   return `/product/${p.slug}`;
 }
 
-/** Open this block in the 3D visualizer on the home page. */
+/** The block's own page, scrolled to its 3D visualizer. */
 export function visualizerHref(p: Product): string {
-  return `/?product=${p.slug}#visualizer`;
+  return `/product/${p.slug}#visualizer`;
 }

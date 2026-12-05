@@ -1026,6 +1026,10 @@ export const products: Product[] = [
     "group": "Special Shapes & Finishing Units",
     "image": "/images/products/premiere/premiere-allbend.webp",
     "face": "/images/products/premiere/premiere-allbend-face.webp",
+    "diagram": "/images/products/premiere/premiere-allbend-diagram.webp",
+    "sizes": [
+      "7 ¾” high · 22.5° · 3” / 4 ⅛” faces · 3 ⅞” deep"
+    ],
     "description": "With its 22.5˚ design, this block is a brilliant way to create smooth graceful curves and columns with a consistency of mortar joint spacing.",
     "availableIn": "Nubio / Cortina",
     "viz": {
@@ -1058,6 +1062,10 @@ export const products: Product[] = [
     "group": "Special Shapes & Finishing Units",
     "image": "/images/products/premiere/premiere-90-radius-corner.webp",
     "face": "/images/products/premiere/premiere-90-radius-corner-face.webp",
+    "diagram": "/images/products/premiere/premiere-90-radius-corner-diagram.webp",
+    "sizes": [
+      "7 ¾” high · 4 ¾” x 3 ⅞”"
+    ],
     "description": "This 90 Radius edged corner block results in a gentle rounded continuous glass face.",
     "availableIn": "Nubio / Cortina",
     "viz": {
@@ -1090,15 +1098,19 @@ export const products: Product[] = [
     "group": "Special Shapes & Finishing Units",
     "image": "/images/products/premiere/premiere-endblock.webp",
     "face": "/images/products/premiere/premiere-endblock-face.webp",
+    "diagram": "/images/products/premiere/premiere-endblock-diagram.webp",
+    "sizes": [
+      "7 ¾” x 7 ¾” x 3 ⅞”"
+    ],
     "description": "Rounded finishing block ideal for vertical and horizontal applications of panels, walls and dividers.",
     "availableIn": "Nubio / Cortina",
     "viz": {
       "sizes": [
         {
-          "label": "8×8×4\"",
+          "label": "7.75×7.75×3.875\"",
           "w": 7.75,
           "h": 7.75,
-          "depth": 3.875,
+          "depth": 3.75,
           "id": "s0"
         }
       ],
@@ -1123,15 +1135,18 @@ export const products: Product[] = [
     "image": "/images/products/premiere/premiere-double-end.webp",
     "face": "/images/products/premiere/premiere-double-end-face.webp",
     "diagram": "/images/products/premiere/premiere-double-end-diagram.webp",
+    "sizes": [
+      "7 ¾” x 7 ¾” x 3 ⅞”"
+    ],
     "description": "Curved block intended to transition EndBlock™ used in horizontal and vertical applications, or for step-down designs. (Used with 8x8x4 EndBlock™)",
     "availableIn": "Nubio / Cortina",
     "viz": {
       "sizes": [
         {
-          "label": "8×8×4\"",
+          "label": "7.75×7.75×3.875\"",
           "w": 7.75,
           "h": 7.75,
-          "depth": 3.875,
+          "depth": 3.75,
           "id": "s0"
         }
       ],
@@ -1156,7 +1171,11 @@ export const products: Product[] = [
     "image": "/images/products/premiere/premiere-90-sharp-corner-4-premiere.webp",
     "face": "/images/products/premiere/premiere-90-sharp-corner-4-premiere-face.webp",
     "diagram": "/images/products/premiere/premiere-90-sharp-corner-4-premiere-diagram.webp",
+    "sizes": [
+      "7 ¾” high · 5 ⅝” x 5 ⅝” · 3 ⅞” deep"
+    ],
     "description": "The 90º ‘Sharp’ edged corner block is a design alternative to the 90º radius edged corner block. Intended for interior use only.",
+    "availableIn": "Nubio / Cortina / Clarity",
     "viz": {
       "sizes": [
         {
@@ -1187,6 +1206,10 @@ export const products: Product[] = [
     "group": "Special Shapes & Finishing Units",
     "image": "/images/products/premiere/premiere-tridron.webp",
     "face": "/images/products/premiere/premiere-tridron-face.webp",
+    "diagram": "/images/products/premiere/premiere-tridron-diagram.webp",
+    "sizes": [
+      "7 ¾” high · 45° · 2 ¼” face · 3 ⅞” deep"
+    ],
     "description": "This unique block lets you design walls with 45˚ increments. Intended for interior use only.",
     "availableIn": "Nubio / Cortina / Clarity",
     "viz": {
@@ -1219,15 +1242,19 @@ export const products: Product[] = [
     "group": "Special Shapes & Finishing Units",
     "image": "/images/products/premiere/premiere-radial-tartan.webp",
     "face": "/images/products/premiere/premiere-radial-tartan-face.webp",
+    "diagram": "/images/products/premiere/premiere-radial-tartan-diagram.webp",
+    "sizes": [
+      "7 ¾” x 7 ¾” x 3 ⅞” · 12.5°"
+    ],
     "description": "Made with the same classic historic pattern from the 1930s as the Tartan™. This block’s unique 12.5° design allow it to create a smooth 90° radius corner while utilizing a minimum of 7-block.",
     "availableIn": "Tartan™",
     "viz": {
       "sizes": [
         {
-          "label": "8×8×4\"",
+          "label": "7.75×7.75×3.875\"",
           "w": 7.75,
           "h": 7.75,
-          "depth": 3.875,
+          "depth": 3.75,
           "id": "s0"
         }
       ],
@@ -1979,6 +2006,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2019,6 +2047,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2059,6 +2088,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2099,6 +2129,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2139,6 +2170,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2179,6 +2211,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2219,6 +2252,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2259,6 +2293,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2299,6 +2334,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2339,6 +2375,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2379,6 +2416,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2419,6 +2457,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2459,6 +2498,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2499,6 +2539,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2539,6 +2580,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2579,6 +2621,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2619,6 +2662,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2659,6 +2703,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2699,6 +2744,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2739,6 +2785,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2779,6 +2826,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2819,6 +2867,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2859,6 +2908,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2899,6 +2949,7 @@ export const products: Product[] = [
       "19cm x 19cm x 8cm",
       "7.5” x 7.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2939,6 +2990,7 @@ export const products: Product[] = [
       "19cm x 9cm x 8cm",
       "7.5” x 3.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines. Half blocks (19cm x 9cm x 8cm) finish walls and make running-bond layouts possible.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -2979,6 +3031,7 @@ export const products: Product[] = [
       "19cm x 9cm x 8cm",
       "7.5” x 3.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines. Half blocks (19cm x 9cm x 8cm) finish walls and make running-bond layouts possible.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -3019,6 +3072,7 @@ export const products: Product[] = [
       "19cm x 9cm x 8cm",
       "7.5” x 3.5” x 3”"
     ],
+    "description": "The Basic Line is ideal for applications where glass block are chosen mainly for their prime function in design – the passage of light. With over 25+ patterns to choose from, this line offers the most diversity of any collection in the Seves Lines. Half blocks (19cm x 9cm x 8cm) finish walls and make running-bond layouts possible.",
     "options": [
       "Energy Saving",
       "Solar Reflective",
@@ -3059,6 +3113,7 @@ export const products: Product[] = [
       "19cm x 19cm x 5cm",
       "7.5” x 7.5” x 2”"
     ],
+    "description": "By adding additional sizes, we help extend our customers’ vision. Intermix patterns and sizes using modularity to create one-of-a-kind walls and windows. Running bond designs with glass block are now available.",
     "viz": {
       "sizes": [
         {
@@ -3093,6 +3148,7 @@ export const products: Product[] = [
       "19cm x 19cm x 5cm",
       "7.5” x 7.5” x 2”"
     ],
+    "description": "By adding additional sizes, we help extend our customers’ vision. Intermix patterns and sizes using modularity to create one-of-a-kind walls and windows. Running bond designs with glass block are now available.",
     "viz": {
       "sizes": [
         {
@@ -3127,6 +3183,7 @@ export const products: Product[] = [
       "24cm x 24cm x 8cm",
       "9.5” x 9.5” x 3”"
     ],
+    "description": "By adding additional sizes, we help extend our customers’ vision. Intermix patterns and sizes using modularity to create one-of-a-kind walls and windows. Running bond designs with glass block are now available.",
     "viz": {
       "sizes": [
         {
@@ -3161,6 +3218,7 @@ export const products: Product[] = [
       "24cm x 24cm x 8cm",
       "9.5” x 9.5” x 3”"
     ],
+    "description": "By adding additional sizes, we help extend our customers’ vision. Intermix patterns and sizes using modularity to create one-of-a-kind walls and windows. Running bond designs with glass block are now available.",
     "viz": {
       "sizes": [
         {
@@ -3195,6 +3253,7 @@ export const products: Product[] = [
       "24cm x 24cm x 8cm",
       "9.5” x 9.5” x 3”"
     ],
+    "description": "By adding additional sizes, we help extend our customers’ vision. Intermix patterns and sizes using modularity to create one-of-a-kind walls and windows. Running bond designs with glass block are now available.",
     "viz": {
       "sizes": [
         {
@@ -3229,6 +3288,7 @@ export const products: Product[] = [
       "11cm x 24cm x 8cm",
       "4.5” x 9.5” x 3”"
     ],
+    "description": "By adding additional sizes, we help extend our customers’ vision. Intermix patterns and sizes using modularity to create one-of-a-kind walls and windows. Running bond designs with glass block are now available.",
     "viz": {
       "sizes": [
         {
@@ -3263,6 +3323,7 @@ export const products: Product[] = [
       "11cm x 24cm x 8cm",
       "4.5” x 9.5” x 3”"
     ],
+    "description": "By adding additional sizes, we help extend our customers’ vision. Intermix patterns and sizes using modularity to create one-of-a-kind walls and windows. Running bond designs with glass block are now available.",
     "viz": {
       "sizes": [
         {
@@ -3297,6 +3358,7 @@ export const products: Product[] = [
       "11cm x 11cm x 8cm",
       "4.5” x 4.5” x 3”"
     ],
+    "description": "By adding additional sizes, we help extend our customers’ vision. Intermix patterns and sizes using modularity to create one-of-a-kind walls and windows. Running bond designs with glass block are now available.",
     "viz": {
       "sizes": [
         {
@@ -3331,6 +3393,7 @@ export const products: Product[] = [
       "11cm x 11cm x 8cm",
       "4.5” x 4.5” x 3”"
     ],
+    "description": "By adding additional sizes, we help extend our customers’ vision. Intermix patterns and sizes using modularity to create one-of-a-kind walls and windows. Running bond designs with glass block are now available.",
     "viz": {
       "sizes": [
         {
@@ -8875,6 +8938,9 @@ export const products: Product[] = [
     "group": "Orbis",
     "image": "/images/products/pavers-orbis/orbis-bg-r19-10.webp",
     "face": "/images/products/pavers-orbis/orbis-bg-r19-10-face.webp",
+    "sizes": [
+      "Ø 19cm x 10cm"
+    ],
     "description": "Orbis is a unique option for both horizontal and vertical applications — maximum strength with a flair for design. Metric sizes.",
     "viz": {
       "sizes": [
@@ -8906,6 +8972,9 @@ export const products: Product[] = [
     "group": "Orbis",
     "image": "/images/products/pavers-orbis/orbis-bg-r19-10-sahara-2s.webp",
     "face": "/images/products/pavers-orbis/orbis-bg-r19-10-sahara-2s-face.webp",
+    "sizes": [
+      "Ø 19cm x 10cm"
+    ],
     "description": "Orbis is a unique option for both horizontal and vertical applications — maximum strength with a flair for design. Metric sizes.",
     "viz": {
       "sizes": [
@@ -8937,6 +9006,9 @@ export const products: Product[] = [
     "group": "Orbis",
     "image": "/images/products/pavers-orbis/orbis-bg-r19-10-sahara-1s.webp",
     "face": "/images/products/pavers-orbis/orbis-bg-r19-10-sahara-1s-face.webp",
+    "sizes": [
+      "Ø 19cm x 10cm"
+    ],
     "description": "Orbis is a unique option for both horizontal and vertical applications — maximum strength with a flair for design. Metric sizes.",
     "viz": {
       "sizes": [
@@ -8968,6 +9040,9 @@ export const products: Product[] = [
     "group": "Orbis",
     "image": "/images/products/pavers-orbis/orbis-br-19-5.webp",
     "face": "/images/products/pavers-orbis/orbis-br-19-5-face.webp",
+    "sizes": [
+      "Ø 19cm x 5cm"
+    ],
     "description": "Orbis is a unique option for both horizontal and vertical applications — maximum strength with a flair for design. Metric sizes.",
     "viz": {
       "sizes": [
@@ -8999,6 +9074,9 @@ export const products: Product[] = [
     "group": "Orbis",
     "image": "/images/products/pavers-orbis/orbis-br19-5-sahara-1s.webp",
     "face": "/images/products/pavers-orbis/orbis-br19-5-sahara-1s-face.webp",
+    "sizes": [
+      "Ø 19cm x 5cm"
+    ],
     "description": "Orbis is a unique option for both horizontal and vertical applications — maximum strength with a flair for design. Metric sizes.",
     "viz": {
       "sizes": [
@@ -9030,11 +9108,14 @@ export const products: Product[] = [
     "group": "Orbis",
     "image": "/images/products/pavers-orbis/orbis-br11-6-clearview.webp",
     "face": "/images/products/pavers-orbis/orbis-br11-6-clearview-face.webp",
+    "sizes": [
+      "11cm x 11cm x 6cm"
+    ],
     "description": "Orbis is a unique option for both horizontal and vertical applications — maximum strength with a flair for design. Metric sizes.",
     "viz": {
       "sizes": [
         {
-          "label": "Ø11 cm",
+          "label": "11×11×6 cm",
           "w": 4.331,
           "h": 4.331,
           "depth": 2.362,
@@ -9061,11 +9142,14 @@ export const products: Product[] = [
     "group": "Orbis",
     "image": "/images/products/pavers-orbis/orbis-br11-6-clearview-sahara-1s.webp",
     "face": "/images/products/pavers-orbis/orbis-br11-6-clearview-sahara-1s-face.webp",
+    "sizes": [
+      "11cm x 11cm x 6cm"
+    ],
     "description": "Orbis is a unique option for both horizontal and vertical applications — maximum strength with a flair for design. Metric sizes.",
     "viz": {
       "sizes": [
         {
-          "label": "Ø11 cm",
+          "label": "11×11×6 cm",
           "w": 4.331,
           "h": 4.331,
           "depth": 2.362,
@@ -9509,6 +9593,11 @@ export const products: Product[] = [
     "group": "LightWise® Architectural Systems",
     "image": "/images/products/lightwise-systems/hurricane-resistant-glass-block-windows.webp",
     "face": "/images/products/lightwise-systems/hurricane-resistant-glass-block-windows-face.webp",
+    "sizes": [
+      "Custom sizes in 8” increments",
+      "6” base increment (Clarity only)",
+      "6’ x 6’ · 4’ x 8’ · 4’ x 4’ tested"
+    ],
     "description": "Prefabricated glass block windows framed by a 2-piece aluminum channel that protect buildings and occupants from hurricane winds and flying debris.",
     "certifications": [
       "Miami/Dade NOA 20-1110.06",
@@ -9556,6 +9645,10 @@ export const products: Product[] = [
     "group": "LightWise® Architectural Systems",
     "image": "/images/products/lightwise-systems/tornado-resistant-glass-block-windows.webp",
     "face": "/images/products/lightwise-systems/tornado-resistant-glass-block-windows-face.webp",
+    "sizes": [
+      "Various sizes",
+      "Steel frame with 8” x 8” laminated VISTABRIK®"
+    ],
     "description": "Laminated VISTABRIK® solid glass block in a steel frame and grid — resists wind speeds of 250 MPH for safe rooms, shelters, schools and government facilities.",
     "certifications": [
       "FEMA 361 & FEMA 320",
@@ -9597,6 +9690,10 @@ export const products: Product[] = [
     "group": "LightWise® Architectural Systems",
     "image": "/images/products/lightwise-systems/blast-resistant-glass-block-panels.webp",
     "face": "/images/products/lightwise-systems/blast-resistant-glass-block-panels-face.webp",
+    "sizes": [
+      "4’ x 4’ to 8’ x 8’ panels",
+      "Smaller and larger windows on request"
+    ],
     "description": "Glass block panels that let in light while protecting occupants from blast — for military facilities, airports, government offices, embassies and courthouses.",
     "certifications": [
       "ASTM F 1642",
@@ -9638,6 +9735,12 @@ export const products: Product[] = [
     "group": "LightWise® Architectural Systems",
     "image": "/images/products/lightwise-systems/security-detention-windows.webp",
     "face": "/images/products/lightwise-systems/security-detention-windows-face.webp",
+    "sizes": [
+      "4” x 8” x 3”",
+      "6” x 8” x 3”",
+      "8” x 8” x 3”",
+      "8” x 8” x 3” Stippled"
+    ],
     "description": "VISTABRIK® solid glass block in steel frames and grids for prisons, detention centers, correctional facilities, jails and police departments.",
     "certifications": [
       "UL-752 Levels 1–6 (laminated)",
@@ -9652,11 +9755,25 @@ export const products: Product[] = [
     "viz": {
       "sizes": [
         {
-          "label": "8×8×4\"",
+          "label": "4×8×3\"",
+          "w": 3.75,
+          "h": 7.75,
+          "depth": 2.875,
+          "id": "s0"
+        },
+        {
+          "label": "6×8×3\"",
+          "w": 5.75,
+          "h": 7.75,
+          "depth": 2.875,
+          "id": "s1"
+        },
+        {
+          "label": "8×8×3\"",
           "w": 7.75,
           "h": 7.75,
-          "depth": 3.875,
-          "id": "s0"
+          "depth": 2.875,
+          "id": "s2"
         }
       ],
       "style": {
@@ -9679,6 +9796,10 @@ export const products: Product[] = [
     "group": "LightWise® Architectural Systems",
     "image": "/images/products/lightwise-systems/commercial-glass-block-panels.webp",
     "face": "/images/products/lightwise-systems/commercial-glass-block-panels-face.webp",
+    "sizes": [
+      "Custom panel sizes",
+      "2-piece aluminum framing system"
+    ],
     "description": "Prefabricated commercial glass block panels designed to be set in a 2-piece aluminum framing system. Numerous pattern options from the Imperial Line let you select various levels of light transmission and privacy.",
     "viz": {
       "sizes": [
@@ -9710,6 +9831,11 @@ export const products: Product[] = [
     "group": "LightWise® Architectural Systems",
     "image": "/images/products/lightwise-systems/solar-wall-tubes.webp",
     "face": "/images/products/lightwise-systems/solar-wall-tubes-face.webp",
+    "sizes": [
+      "8” modules",
+      "16” modules",
+      "Varying depths"
+    ],
     "description": "Solar Wall Tubes are perfect for commercial buildings with multi-width walls where daylighting, light transmission and overall well-being of occupants is important. Available in 8” and 16” modules in varying depths.",
     "viz": {
       "sizes": [
@@ -9741,6 +9867,9 @@ export const products: Product[] = [
     "group": "LightWise® Architectural Systems",
     "image": "/images/products/lightwise-systems/horizontal-precast-concrete-panels.webp",
     "face": "/images/products/lightwise-systems/horizontal-precast-concrete-panels-face.webp",
+    "sizes": [
+      "Custom precast panel sizes"
+    ],
     "description": "Horizontal concrete & glass paver panels allow light to be shared between levels of a building. Light travels down through the floor by day to lighten the space below and glows from underfoot by night.",
     "viz": {
       "sizes": [

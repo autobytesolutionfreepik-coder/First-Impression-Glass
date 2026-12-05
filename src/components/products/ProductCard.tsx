@@ -1,18 +1,17 @@
 'use client';
 import Box from '@mui/material/Box';
-import ButtonBase from '@mui/material/ButtonBase';
 import Typography from '@mui/material/Typography';
 import ViewInArRounded from '@mui/icons-material/ViewInArRounded';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Product } from '@/data/products';
-import { visualizerHref } from '@/data/products';
+import { productHref, visualizerHref } from '@/data/products';
 import { colors, fonts } from '@/theme/tokens';
 
-type Props = { product: Product; onOpen: (p: Product) => void };
+type Props = { product: Product };
 
-/** One glass block tile: square photo, collection, name, size. Opens the quick view; footer link opens the 3D visualizer. */
-export default function ProductCard({ product: p, onOpen }: Props) {
+/** One glass block tile: square photo, collection, name, size. Opens the block's own page; footer link jumps to its 3D visualizer. */
+export default function ProductCard({ product: p }: Props) {
   const badge = p.interiorOnly ? 'Interior' : p.fireRating ? `${p.fireRating.replace(' (UL-9 / NFPA 257)', '')} fire` : null;
   return (
     <Box
@@ -33,10 +32,11 @@ export default function ProductCard({ product: p, onOpen }: Props) {
         '&:hover .pc-img': { transform: 'scale(1.06)' },
       }}
     >
-      <ButtonBase
-        onClick={() => onOpen(p)}
-        aria-label={`${p.name} — quick view`}
-        sx={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', textAlign: 'left', flex: 1 }}
+      <Box
+        component={Link}
+        href={productHref(p)}
+        aria-label={`${p.name} — sizes, description and details`}
+        sx={{ display: 'flex', flexDirection: 'column', alignItems: 'stretch', textAlign: 'left', flex: 1, color: 'inherit', textDecoration: 'none', '&:focus-visible': { outline: `3px solid ${colors.primary}`, outlineOffset: -3 } }}
       >
         <Box sx={{ position: 'relative', aspectRatio: '1 / 1', overflow: 'hidden', bgcolor: colors.surface }}>
           <Image
@@ -88,7 +88,7 @@ export default function ProductCard({ product: p, onOpen }: Props) {
             </Typography>
           )}
         </Box>
-      </ButtonBase>
+      </Box>
       <Box
         component={Link}
         href={visualizerHref(p)}

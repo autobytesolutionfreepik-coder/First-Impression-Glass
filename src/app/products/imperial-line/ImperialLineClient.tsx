@@ -239,7 +239,7 @@ export default function ImperialLineClient() {
                   </Typography>
                   <Box sx={{ mt: 2, display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: 1 }}>
                     {imperialHeroBlocks.map((p) => (
-                      <Box key={p.slug} sx={{ position: 'relative', aspectRatio: '1 / 1', bgcolor: colors.surface }}>
+                      <Box key={p.slug} component={Link} href={`/product/${p.slug}`} aria-label={`${p.name} details`} sx={{ display: 'block', position: 'relative', aspectRatio: '1 / 1', bgcolor: colors.surface, transition: 'transform .3s', '&:hover': { transform: 'translateY(-3px)' } }}>
                         <Image src={p.image} alt={p.name} fill quality={90} sizes="120px" style={{ objectFit: 'contain' }} />
                       </Box>
                     ))}
