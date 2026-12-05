@@ -3,6 +3,7 @@ import { notFound } from 'next/navigation';
 import Header from '@/components/layout/Header';
 import Footer from '@/components/layout/Footer';
 import FloatingActions from '@/components/layout/FloatingActions';
+import MotionController from '@/components/ui/MotionController';
 import ProductCatalog from '@/components/products/ProductCatalog';
 import { categories, categoryById, type CategoryId } from '@/data/products';
 
@@ -34,6 +35,7 @@ export default async function CategoryPage({ params }: { params: Promise<Params>
       </main>
       <Footer />
       <FloatingActions />
+      <MotionController />
     </>
   );
 }

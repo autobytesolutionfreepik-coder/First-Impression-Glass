@@ -66,10 +66,10 @@ Test at **360, 390, 768, 1024, 1280, 1440, 1920, 2560** widths. Rules:
 
 ## 7. Visualiser ("Design Your Perfect Glass Block Layout")
 
-- Component: `src/components/visualizer/Visualizer.tsx`. Home page shows all 12 categories; the Imperial Line page uses `<Visualizer only={['thinline', 'premiere']} id="imperial-visualizer" />`.
+- Component: `src/components/visualizer/Visualizer.tsx`. Home page shows all 12 categories; the Imperial Line page uses `<Visualizer only={['thinline', 'premiere']} id="imperial-visualizer" />`; every product page uses `<Visualizer only={[p.category]} initialSlug={p.slug} id="visualizer" />`.
 - **It is driven by the real product catalog** (`src/data/products`), not by hand-made styles: category button → that category's blocks (real photos, collection chips) → that block's sizes → width/height → 3D wall.
 - Every product has a `viz` block (generated): `sizes` in inches, a procedural fallback `style`, `frame` (vinyl/mortar) and `face` — the block's front-face photo used as the texture on every block of the 3D wall.
-- Deep link: `/?product=<slug>#visualizer` (all "View in 3D" buttons use `visualizerHref(p)`). Old `?category=&style=` links still map to a category.
+- Product cards always open the block's own page (`productHref(p)` → `/product/<slug>`): photo, PDF description, all sizes, specs, and its 3D visualizer. "View in 3D" buttons use `visualizerHref(p)` → `/product/<slug>#visualizer` — never send a product click to the home page. The home page still accepts `/?product=<slug>#visualizer` and old `?category=&style=` links.
 - Grid maths: `computeGrid()` in `src/data/visualizer.ts` — `cols = floor(width / blockW)`, inputs clamped 12–240 in, max 40 × 40 blocks.
 - The 3D wall is one `InstancedMesh` — never one mesh per block. Canvas loads with `next/dynamic` (`ssr: false`) and shows a skeleton.
 

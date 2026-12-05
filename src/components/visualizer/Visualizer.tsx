@@ -109,21 +109,24 @@ type Props = {
   only?: CategoryId[];
   /** section id / anchor */
   id?: string;
+  /** start with this block selected (product pages) */
+  initialSlug?: string;
 };
 
 /**
  * "Design Your Perfect Glass Block Layout" — every real glass block from the catalog.
  * Category button → its blocks (real photos) → size → width/height → 3D wall built from that block.
  */
-export default function Visualizer({ only, id = 'visualizer' }: Props) {
+export default function Visualizer({ only, id = 'visualizer', initialSlug }: Props) {
   const cats = useMemo(() => (only ? allCategories.filter((c) => only.includes(c.id)) : allCategories), [only]);
   const root = useRef<HTMLDivElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
   const wall = useRef<WallHandle>(null);
 
-  const [catId, setCatId] = useState<CategoryId>(cats[0].id);
+  const initial = initialSlug ? products.find((p) => p.slug === initialSlug) : undefined;
+  const [catId, setCatId] = useState<CategoryId>(initial && cats.some((c) => c.id === initial.category) ? initial.category : cats[0].id);
   const catProducts = useMemo(() => products.filter((p) => p.category === catId), [catId]);
-  const [slug, setSlug] = useState<string>(catProducts[0].slug);
+  const [slug, setSlug] = useState<string>(initial?.slug ?? catProducts[0].slug);
   const [group, setGroup] = useState<string>('All');
   const [sizeIdx, setSizeIdx] = useState(0);
   const [width, setWidth] = useState(String(defaultDimensions.width));
@@ -149,7 +152,7 @@ export default function Visualizer({ only, id = 'visualizer' }: Props) {
   // deep link: /?product=<slug>#visualizer  (legacy: ?category=&style=&size=)
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    const pSlug = params.get('product');
+    const pSlug = params.get('product') ?? initialSlug ?? null;
     const fromSlug = pSlug ? products.find((p) => p.slug === pSlug && cats.some((c) => c.id === p.category)) : undefined;
     // the splash screen resets scroll on the home page, so jump to the visualizer once it is gone
     const off = window.location.hash === `#${id}` ? onSplashDone(() => setTimeout(() => scrollToHash(`#${id}`), 150)) : undefined;
@@ -170,7 +173,7 @@ export default function Visualizer({ only, id = 'visualizer' }: Props) {
       setSlug(products.find((p) => p.category === mapped)!.slug);
     }
     return off;
-  }, [cats, id]);
+  }, [cats, id, initialSlug]);
 
   // mount the WebGL canvas only when the section approaches the viewport
   useEffect(() => {

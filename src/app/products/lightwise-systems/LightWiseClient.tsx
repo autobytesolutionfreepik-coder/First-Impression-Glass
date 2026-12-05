@@ -24,22 +24,22 @@ import { colors, fluid, fonts, gutter, maxContent, shadows } from '@/theme/token
 const SYSTEM_MEDIA: Record<string, { image: string; visualizerHref: string; sizes: string[] }> = {
   hurricane: {
     image: '/images/products/lightwise-systems/hurricane-resistant-glass-block-windows.webp',
-    visualizerHref: '/?product=hurricane-resistant-glass-block-windows#visualizer',
+    visualizerHref: '/product/hurricane-resistant-glass-block-windows#visualizer',
     sizes: ['4\'×4\' (100 PSF)', '4\'×8\' (80 PSF)', '6\'×6\' (68 PSF)', 'Custom 8" Increments'],
   },
   tornado: {
     image: '/images/products/lightwise-systems/tornado-resistant-glass-block-windows.webp',
-    visualizerHref: '/?product=tornado-resistant-glass-block-windows#visualizer',
+    visualizerHref: '/product/tornado-resistant-glass-block-windows#visualizer',
     sizes: ['8" × 8" × 3" Laminated VISTABRIK®', 'Custom Steel-Framed Sizes'],
   },
   blast: {
     image: '/images/products/lightwise-systems/blast-resistant-glass-block-panels.webp',
-    visualizerHref: '/?product=blast-resistant-glass-block-panels#visualizer',
+    visualizerHref: '/product/blast-resistant-glass-block-panels#visualizer',
     sizes: ['4\' × 4\' to 8\' × 8\' Tested Panels', 'Custom Aluminum Frame Sizes'],
   },
   'security-detention': {
     image: '/images/products/lightwise-systems/security-detention-windows.webp',
-    visualizerHref: '/?product=security-detention-windows#visualizer',
+    visualizerHref: '/product/security-detention-windows#visualizer',
     sizes: ['4" × 8" × 3"', '6" × 8" × 3"', '8" × 8" × 3"', 'Custom Steel-Grid Panels'],
   },
 };
