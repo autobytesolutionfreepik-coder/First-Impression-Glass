@@ -18,4 +18,11 @@ export function scrollToHash(hash: string) {
   gsap.to(window, { duration: reduce ? 0 : 1.1, ease: 'power3.inOut', scrollTo: { y: el, offsetY: 80 } });
 }
 
+/** Anchor on this page → smooth scroll; anchor that only exists on the home page → open `/#id` (HashScroll lands it). */
+export function goToHash(hash: string) {
+  if (!hash.startsWith('#') || hash === '#') return;
+  if (document.querySelector(hash)) scrollToHash(hash);
+  else window.location.href = `/${hash}`;
+}
+
 export { gsap, ScrollTrigger, useGSAP };

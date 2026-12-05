@@ -31,7 +31,7 @@ export default function PreAssembledClient() {
               <span>/</span>
               <Link href="/#pre-assembled" style={{ color: '#90caf9', textDecoration: 'none' }}>Products</Link>
               <span>/</span>
-              <Typography component="span" sx={{ color: '#fff', fontWeight: 600, fontSize: 13 }}>Pre-Assembled Glass Block</Typography>
+              <Typography component="span" sx={{ color: '#fff', fontWeight: 600, fontSize: 13 }}>Pre-Assembled Glass Block For Windows</Typography>
             </Box>
             <Typography sx={{ fontFamily: fonts.ui, fontSize: 12, fontWeight: 700, letterSpacing: '0.12em', textTransform: 'uppercase', color: '#64B5F6', mb: 1.5 }}>
               {preAssembledInfo.subtitle}
@@ -101,7 +101,7 @@ export default function PreAssembledClient() {
 
         <Section id="preassembled-quote" sx={{ py: { xs: 6, md: 9 }, bgcolor: colors.surfaceAlt }}>
           <Box sx={{ maxWidth: 820, mx: 'auto' }}>
-            <SectionTitle>Request Pre-Assembled Window Quote</SectionTitle>
+            <SectionTitle>Request Pre-Assembled Glass Block For Windows Quote</SectionTitle>
             <SubCopy sx={{ mt: 1, mb: 3 }}>
               Choose your frame color combination, rough opening dimensions, and Thinline® glass pattern.
             </SubCopy>

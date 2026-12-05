@@ -9896,9 +9896,9 @@ export const products: Product[] = [
   {
     "id": "lightwise-residential-window-clearview",
     "slug": "lightwise-residential-window-clearview",
-    "name": "LightWise® Residential Window – Clearview",
+    "name": "Pre-Assembled Glass Block For Windows – Clearview",
     "category": "pre-assembled",
-    "group": "Block Patterns",
+    "group": "Pre-Assembled Glass Block For Windows",
     "image": "/images/products/pre-assembled/lightwise-residential-window-clearview.webp",
     "face": "/images/products/pre-assembled/lightwise-residential-window-clearview-face.webp",
     "sizes": [
@@ -9941,9 +9941,9 @@ export const products: Product[] = [
   {
     "id": "lightwise-residential-window-cross-small",
     "slug": "lightwise-residential-window-cross-small",
-    "name": "LightWise® Residential Window – Cross Small",
+    "name": "Pre-Assembled Glass Block For Windows – Cross Small",
     "category": "pre-assembled",
-    "group": "Block Patterns",
+    "group": "Pre-Assembled Glass Block For Windows",
     "image": "/images/products/pre-assembled/lightwise-residential-window-cross-small.webp",
     "face": "/images/products/pre-assembled/lightwise-residential-window-cross-small-face.webp",
     "sizes": [
@@ -9986,9 +9986,9 @@ export const products: Product[] = [
   {
     "id": "lightwise-residential-window-pyramid",
     "slug": "lightwise-residential-window-pyramid",
-    "name": "LightWise® Residential Window – Pyramid",
+    "name": "Pre-Assembled Glass Block For Windows – Pyramid",
     "category": "pre-assembled",
-    "group": "Block Patterns",
+    "group": "Pre-Assembled Glass Block For Windows",
     "image": "/images/products/pre-assembled/lightwise-residential-window-pyramid.webp",
     "face": "/images/products/pre-assembled/lightwise-residential-window-pyramid-face.webp",
     "sizes": [
@@ -10031,9 +10031,9 @@ export const products: Product[] = [
   {
     "id": "lightwise-residential-window-savona",
     "slug": "lightwise-residential-window-savona",
-    "name": "LightWise® Residential Window – Savona",
+    "name": "Pre-Assembled Glass Block For Windows – Savona",
     "category": "pre-assembled",
-    "group": "Block Patterns",
+    "group": "Pre-Assembled Glass Block For Windows",
     "image": "/images/products/pre-assembled/lightwise-residential-window-savona.webp",
     "face": "/images/products/pre-assembled/lightwise-residential-window-savona-face.webp",
     "sizes": [
@@ -10076,9 +10076,9 @@ export const products: Product[] = [
   {
     "id": "lightwise-residential-window-wave",
     "slug": "lightwise-residential-window-wave",
-    "name": "LightWise® Residential Window – Wave",
+    "name": "Pre-Assembled Glass Block For Windows – Wave",
     "category": "pre-assembled",
-    "group": "Block Patterns",
+    "group": "Pre-Assembled Glass Block For Windows",
     "image": "/images/products/pre-assembled/lightwise-residential-window-wave.webp",
     "face": "/images/products/pre-assembled/lightwise-residential-window-wave-face.webp",
     "sizes": [
