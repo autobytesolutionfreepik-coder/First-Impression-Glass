@@ -92,7 +92,7 @@ export const trusted = {
   eyebrow: 'Over 20 Years of Excellence',
   title: 'Trusted Residential Glass Block Work',
   paragraphs: [
-    'First Impression Glass is a Master Distributor of fine Seves Glass Block, Ultra Glass Block Vinyl Frame Windows, Moulded Glass for Windows, Doors, Cabinets, Showers and Moulded Glass Tiles.',
+    'First Impression Glass is a Master Distributor of Seves Glass Block, Ultra Glass Block Vinyl Frame Windows, Moulded Glass for Windows, Doors, Cabinets, Showers and Moulded Glass Tiles.',
     'Our Dallas location has been serving the Southwest since 1987 with all their Glass Block Needs. In 1995 with the addition of Ultra Glass Block Windows we now serve from coast to coast with a cost effective REAL GLASS Glass Block Window to better serve Home Builders.',
   ],
   cta: 'Call Today',
