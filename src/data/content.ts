@@ -92,7 +92,7 @@ export const trusted = {
   eyebrow: 'Over 20 Years of Excellence',
   title: 'Trusted Residential Glass Block Work',
   paragraphs: [
-    'First Impression Glass is a Master Distributor of fine Pittsburgh Corning Glass Block, Ultra Glass Block Vinyl Frame Windows, Moulded Glass for Windows, Doors, Cabinets, Showers and Moulded Glass Tiles.',
+    'First Impression Glass is a Master Distributor of fine Seves Glass Block, Ultra Glass Block Vinyl Frame Windows, Moulded Glass for Windows, Doors, Cabinets, Showers and Moulded Glass Tiles.',
     'Our Dallas location has been serving the Southwest since 1987 with all their Glass Block Needs. In 1995 with the addition of Ultra Glass Block Windows we now serve from coast to coast with a cost effective REAL GLASS Glass Block Window to better serve Home Builders.',
   ],
   cta: 'Call Today',
@@ -353,7 +353,7 @@ export const splits: Record<string, Split> = {
     eyebrow: 'Premier Glass',
     title: 'Glass Blocks Paver',
     paragraphs: [
-      'For over 20 years, we have been the premier distributor of Pittsburgh Corning glass blocks in North Texas, meeting the building needs of our clients. Pittsburgh Corning offers a wide range of glass block patterns and sizes, and our expert team is here to help you build with this unique and versatile product. On our website, you can explore various glass block shower layouts, pricing for glass block windows, and other features. You can also view genuine videos of installed glass blocks to see the privacy levels and get an accurate representation of your chosen block pattern.',
+      'For over 20 years, we have been the premier distributor of Seves glass blocks in North Texas, meeting the building needs of our clients. Seves offers a wide range of glass block patterns and sizes, and our expert team is here to help you build with this unique and versatile product. On our website, you can explore various glass block shower layouts, pricing for glass block windows, and other features. You can also view genuine videos of installed glass blocks to see the privacy levels and get an accurate representation of your chosen block pattern.',
     ],
     cta: 'Contact Us',
     ctaHref: '#contact',
@@ -439,7 +439,7 @@ export const faqs = [
   },
   {
     q: 'What services do you offer?',
-    a: 'Glass block supply (Seves and Pittsburgh Corning), pre-assembled glass block windows and panels, shower and partition fabrication, structural glass floors and stairs, thick multi-layered glass, accessories and DIY kits, plus delivery across Dallas–Fort Worth.',
+    a: 'Glass block supply (Seves and Seves), pre-assembled glass block windows and panels, shower and partition fabrication, structural glass floors and stairs, thick multi-layered glass, accessories and DIY kits, plus delivery across Dallas–Fort Worth.',
   },
   {
     q: 'How can I get in touch with you?',

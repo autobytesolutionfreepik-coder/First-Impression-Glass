@@ -6,7 +6,7 @@ export const metadata: Metadata = {
   metadataBase: new URL('https://www.firstimpressionglass.com'),
   title: 'First Impression Glass | Glass Block Distributor in Red Oak, TX',
   description:
-    'Master stocking distributor of Seves & Pittsburgh Corning glass block, glass block windows, showers, structural glass floors and stairs. Serving Dallas–Fort Worth since 1987.',
+    'Master stocking distributor of Seves & Seves glass block, glass block windows, showers, structural glass floors and stairs. Serving Dallas–Fort Worth since 1987.',
   icons: {
     icon: [
       { url: '/images/favicon.png', type: 'image/png' },
